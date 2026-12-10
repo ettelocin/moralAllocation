@@ -1,0 +1,12 @@
+Supplementary Table S13. Condition differences, model NA3 (blame minus praise). See real_cond_table.R.
+n = 87 blame, 85 praise; pooled-variance t, df = 170
+
+param  | two-stage (final): b, t, P | ML: b, t, P                | hierarchical: b [95% CrI]     
+p      |    5.182   1.95   0.053    |    9.305   1.62   0.107    |    1.100 [ -0.162,   2.523]
+q      |   20.454   2.84   0.005    |   26.047   1.91   0.058    |    1.486 [ -2.202,   4.997]
+alpha  |    0.021   0.32   0.749    |   -0.120  -1.16   0.247    |   -0.077 [ -0.179,   0.024]
+beta   |    0.230   2.05   0.042    |    0.326   1.68   0.095    |    0.347 [  0.190,   0.491] *
+theta  |   -0.011  -0.42   0.675    |   -0.066  -1.55   0.122    |   -0.025 [ -0.093,   0.044]
+r      |    0.665   0.80   0.424    |    1.245   1.13   0.259    |    0.384 [ -0.834,   1.985]
+
+(* = hierarchical 95% credible interval excludes zero)

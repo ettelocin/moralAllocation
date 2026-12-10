@@ -1,0 +1,84 @@
+EXPLORATORY. Recovery of condition differences (praiseworthy minus blameworthy), simulated N.3 data, 86 participants. See sim_cond_analyze.R.
+rep 0: observed labels (true differences exist); rep >= 1: labels permuted (true population difference 0). 'truth' = difference of the true parameters' group means (sample level).
+
+Hierarchical fit diagnostics:
+ rep divergences treedepth_hits rhat_max   ess_min
+   0         109            889 1.037514 184.09002
+   1          49           1273 1.012128 268.12869
+   2          97            706 1.021585 211.34316
+   3          47           1085 1.020900 176.38567
+   4          89           1485 1.058316  64.99789
+
+==== rep 0 ====
+param   | truth diff (Welch P)   | hier: pop. diff [95% CrI]      | jags two-stage: diff (Welch P; Wilcoxon P) | ML two-stage: diff (Welch P)
+p       |    -9.318 (0.258) |   -0.056 [ -1.743,   1.382]   |    -2.355 (0.551; 0.399)   |    -1.056 (0.870)
+q       |   -17.525 (0.014) |   -1.534 [ -6.124,   2.726]   |   -48.041 (0.000; 0.000) * |  -138.460 (0.143)
+alpha   |     0.094 (0.317) |    0.020 [ -0.144,   0.192]   |    -0.019 (0.875; 0.267)   |     0.058 (0.620)
+beta    |    -0.272 (0.294) |   -0.368 [ -0.639,  -0.107] * |    -0.056 (0.736; 0.497)   |    -0.167 (0.517)
+theta   |     0.118 (0.022) |    0.101 [ -0.017,   0.227]   |     0.036 (0.277; 0.399)   |     0.114 (0.049) *
+r       |    -0.223 (0.626) |   -0.186 [ -1.693,   1.174]   |    -1.113 (0.161; 0.565)   |    -1.304 (0.282)
+
+==== rep 1 ====
+param   | truth diff (Welch P)   | hier: pop. diff [95% CrI]      | jags two-stage: diff (Welch P; Wilcoxon P) | ML two-stage: diff (Welch P)
+p       |    -5.758 (0.486) |   -0.588 [ -2.134,   0.899]   |     3.914 (0.321; 0.497)   |     6.846 (0.287)
+q       |     3.811 (0.592) |    0.883 [ -3.982,   5.389]   |    22.457 (0.090; 0.016)   |   132.142 (0.162)
+alpha   |     0.054 (0.564) |    0.151 [ -0.008,   0.312]   |     0.121 (0.309; 0.731)   |     0.027 (0.817)
+beta    |    -0.114 (0.662) |   -0.020 [ -0.281,   0.221]   |    -0.078 (0.640; 0.837)   |    -0.252 (0.325)
+theta   |    -0.009 (0.867) |    0.026 [ -0.085,   0.145]   |     0.017 (0.603; 0.434)   |     0.035 (0.549)
+r       |     0.117 (0.798) |   -0.093 [ -1.792,   1.727]   |     1.054 (0.185; 0.884)   |     1.233 (0.309)
+
+==== rep 2 ====
+param   | truth diff (Welch P)   | hier: pop. diff [95% CrI]      | jags two-stage: diff (Welch P; Wilcoxon P) | ML two-stage: diff (Welch P)
+p       |     3.674 (0.657) |   -0.290 [ -1.892,   1.237]   |    -5.241 (0.182; 0.150)   |    -8.858 (0.168)
+q       |    11.052 (0.119) |    3.636 [ -1.061,   8.218]   |    10.886 (0.414; 0.414)   |     4.267 (0.964)
+alpha   |     0.107 (0.253) |    0.019 [ -0.135,   0.169]   |     0.127 (0.285; 0.105)   |     0.144 (0.219)
+beta    |     0.243 (0.349) |    0.045 [ -0.238,   0.318]   |    -0.082 (0.621; 0.810)   |    -0.409 (0.109)
+theta   |    -0.003 (0.955) |   -0.033 [ -0.144,   0.086]   |    -0.003 (0.923; 0.932)   |     0.072 (0.222)
+r       |     0.303 (0.508) |   -0.335 [ -2.331,   1.157]   |     0.450 (0.572; 0.492)   |     1.306 (0.282)
+
+==== rep 3 ====
+param   | truth diff (Welch P)   | hier: pop. diff [95% CrI]      | jags two-stage: diff (Welch P; Wilcoxon P) | ML two-stage: diff (Welch P)
+p       |     8.784 (0.287) |    0.427 [ -1.059,   1.897]   |     4.242 (0.281; 0.465)   |     7.657 (0.234)
+q       |     5.379 (0.450) |    1.525 [ -3.550,   6.314]   |    26.624 (0.045; 0.067) * |   138.688 (0.142)
+alpha   |     0.051 (0.584) |    0.012 [ -0.151,   0.193]   |     0.126 (0.290; 0.911)   |    -0.029 (0.805)
+beta    |    -0.058 (0.823) |   -0.083 [ -0.343,   0.139]   |    -0.207 (0.213; 0.143)   |    -0.342 (0.182)
+theta   |    -0.068 (0.185) |   -0.069 [ -0.184,   0.036]   |    -0.009 (0.788; 0.661)   |     0.019 (0.752)
+r       |    -0.046 (0.920) |    0.219 [ -0.998,   1.898]   |     0.678 (0.394; 0.286)   |     0.881 (0.468)
+
+==== rep 4 ====
+param   | truth diff (Welch P)   | hier: pop. diff [95% CrI]      | jags two-stage: diff (Welch P; Wilcoxon P) | ML two-stage: diff (Welch P)
+p       |    13.736 (0.094) |    0.456 [ -0.984,   2.152]   |     4.858 (0.217; 0.157)   |     2.050 (0.751)
+q       |     4.969 (0.485) |    0.901 [ -3.922,   6.017]   |    11.280 (0.397; 0.966)   |     9.404 (0.920)
+alpha   |    -0.092 (0.328) |   -0.092 [ -0.270,   0.068]   |    -0.112 (0.346; 0.160)   |    -0.048 (0.683)
+beta    |    -0.181 (0.486) |   -0.075 [ -0.346,   0.176]   |    -0.113 (0.497; 0.570)   |    -0.193 (0.452)
+theta   |     0.025 (0.624) |   -0.023 [ -0.136,   0.089]   |    -0.009 (0.796; 0.897)   |    -0.012 (0.838)
+r       |    -0.135 (0.769) |   -0.585 [ -2.811,   0.859]   |    -0.377 (0.635; 0.245)   |    -1.266 (0.296)
+
+(* = declares a difference: Welch P < .05, or 95% credible interval excluding 0)
+
+==== Across the 5 replicates: estimate versus truth, by parameter ====
+bias = mean(estimate - truth); rmse; slope = regression of estimate on truth across replicates (1 = unbiased, < 1 = difference shrunk); corr
+p      hier  bias    -2.234  rmse     8.654  slope   0.03  corr  0.74  (truth diff SD 9.677)
+p      jags  bias    -1.140  rmse     8.012  slope   0.19  corr  0.41  (truth diff SD 9.677)
+p      ml    bias    -0.896  rmse    10.218  slope   0.05  corr  0.07  (truth diff SD 9.677)
+q      hier  bias    -0.455  rmse     8.375  slope   0.15  corr  0.92  (truth diff SD 11.018)
+q      jags  bias     3.104  rmse    18.816  slope   2.49  corr  0.91  (truth diff SD 11.018)
+q      ml    bias    27.671  rmse    98.926  slope   7.30  corr  0.71  (truth diff SD 11.018)
+alpha  hier  bias    -0.021  rmse     0.069  slope   0.66  corr  0.60  (truth diff SD 0.079)
+alpha  jags  bias     0.006  rmse     0.068  slope   0.99  corr  0.71  (truth diff SD 0.079)
+alpha  ml    bias    -0.012  rmse     0.048  slope   0.75  corr  0.77  (truth diff SD 0.079)
+beta   hier  bias    -0.024  rmse     0.118  slope   0.61  corr  0.75  (truth diff SD 0.195)
+beta   jags  bias    -0.031  rmse     0.190  slope  -0.03  corr -0.09  (truth diff SD 0.195)
+beta   ml    bias    -0.196  rmse     0.327  slope  -0.49  corr -0.94  (truth diff SD 0.195)
+theta  hier  bias    -0.012  rmse     0.031  slope   0.86  corr  0.89  (truth diff SD 0.068)
+theta  jags  bias    -0.006  rmse     0.049  slope   0.22  corr  0.76  (truth diff SD 0.068)
+theta  ml    bias     0.033  rmse     0.057  slope   0.46  corr  0.64  (truth diff SD 0.068)
+r      hier  bias    -0.199  rmse     0.381  slope   0.01  corr  0.00  (truth diff SD 0.210)
+r      jags  bias     0.135  rmse     0.674  slope   2.99  corr  0.72  (truth diff SD 0.210)
+r      ml    bias     0.167  rmse     1.055  slope   5.46  corr  0.85  (truth diff SD 0.210)
+
+==== Permuted labels (4 replicates): share of tests declaring a difference where the true population difference is zero ====
+hier  all parameters: 0 of 24 (0%); by parameter: p 0/4, q 0/4, alpha 0/4, beta 0/4, theta 0/4, r 0/4
+jags  all parameters: 1 of 24 (4%); by parameter: p 0/4, q 1/4, alpha 0/4, beta 0/4, theta 0/4, r 0/4
+ml    all parameters: 0 of 24 (0%); by parameter: p 0/4, q 0/4, alpha 0/4, beta 0/4, theta 0/4, r 0/4
+jags, Wilcoxon P < .05: 1 of 24 ; trimmed P < .05: 5 

@@ -1,0 +1,50 @@
+# Model NA2 WITHOUT the sensitivity phi (strategy/make_models_nophi.R, derived from strategy/models/kidney_decisions_IND_NA2.txt).
+# The choice probability depended on phi only through phi*p, phi*q, phi*r, so phi was removed and p, q, r now stand for those products;
+# their prior ranges are the original ranges times 5, the original upper bound of phi.
+# Fits kidney decisions
+
+model
+
+{
+
+	for (j in 1:numSubject) #Subject-loop
+
+	{		
+		# We put group-level normal's on the individual parameters
+
+		p[j]    ~ dunif(-100,250)
+        q[j]    ~ dunif(-500,500)
+
+        alpha[j] ~ dunif(0,5)
+        beta[j] ~ dunif(0,5)
+        r[j]    ~ dunif(0,50)
+
+   		for (i in 1:numTrials) #Loop over trials
+
+   		{
+                # subjective value of outcome 1 in person A 
+     			vxa[i,j] <- pow(choiceAva[i,j],alpha[j])
+
+                # subjective probability of outcomes 2 in person A
+                wxa[i,j] <- pow((choiceAvb[i,j]),beta[j])/pow((pow(choiceAvb[i,j],beta[j])+pow((1-choiceAvb[i,j]),beta[j])),1/beta[j])
+
+                # value of person A
+                Vfa[i,j] <- p[j]*vxa[i,j] + q[j]*wxa[i,j] + r[j]*pApreSlct[i,j]
+
+                # subjective value of outcome 1 in person B
+     			vxb[i,j] <- pow(choiceBva[i,j],alpha[j])
+
+                # subjective probability of outcomes 2 in person B
+                wxb[i,j] <- pow((choiceBvb[i,j]),beta[j])/pow((pow(choiceBvb[i,j],beta[j])+pow((1-choiceBvb[i,j]),beta[j])),1/beta[j])
+
+                # value of person B
+                Vfb[i,j] <- p[j]*vxb[i,j] + q[j]*wxb[i,j] + r[j]*pBpreSlct[i,j]
+
+                # convert values into choice probabilities
+                binval[i,j] <- (1)/(1+exp(Vfb[i,j]-Vfa[i,j]))
+                choicedata[i,j] ~ dbern(binval[i,j])  
+                prdkdata[i,j] ~ dbern(binval[i,j])  
+
+   		}
+ 	}   
+}

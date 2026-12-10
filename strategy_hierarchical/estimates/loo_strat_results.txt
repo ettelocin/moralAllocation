@@ -1,0 +1,28 @@
+Hierarchical strategy models, leave-one-trial-out (PSIS-LOO), thinned draws: 400 
+NA0: divergences 0, max-treedepth hits 0, max R-hat 1.145, min bulk ESS 22 
+NA1: divergences 41, max-treedepth hits 0, max R-hat 1.048, min bulk ESS 119 
+NA2: divergences 35, max-treedepth hits 2, max R-hat 1.356, min bulk ESS 9 
+NA3: divergences 98, max-treedepth hits 0, max R-hat 1.018, min bulk ESS 76 
+NA4: divergences 0, max-treedepth hits 0, max R-hat 1.361, min bulk ESS 9 
+NA5: divergences 0, max-treedepth hits 0, max R-hat 1.036, min bulk ESS 100 
+
+Model comparison (elpd differences relative to the best; se of the difference):
+ model elpd_diff se_diff p_worse diag_diff          diag_elpd
+   NA3       0.0     0.0      NA           2389 k_psis > 0.62
+   NA2    -135.5    31.5    1.00           2361 k_psis > 0.62
+   NA1    -256.2    31.0    1.00           2054 k_psis > 0.62
+   NA5    -434.3    30.8    1.00           1373 k_psis > 0.62
+   NA4    -547.8    43.4    1.00           1274 k_psis > 0.62
+   NA0    -657.0    42.6    1.00           1232 k_psis > 0.62
+
+By participant: number of participants whose summed elpd_loo is highest for each model (and share):
+
+NA0 NA1 NA2 NA3 NA4 NA5 
+ 21  30  33  52  15  21 
+
+Summed elpd_loo difference NA3 minus each model, and number of participants favouring NA3:
+NA3 - NA0: 657.0; favours NA3 in 108 of 172 participants
+NA3 - NA1: 256.2; favours NA3 in 82 of 172 participants
+NA3 - NA2: 135.5; favours NA3 in 78 of 172 participants
+NA3 - NA4: 547.8; favours NA3 in 109 of 172 participants
+NA3 - NA5: 434.3; favours NA3 in 114 of 172 participants

@@ -1,0 +1,8 @@
+Collected 2026-12-09 13:57:16
+R 4.6.1, rstan 2.39.0.9000, StanHeaders 2.39.1, loo 2.10.1
+Trial table: ./paper_cache/stage/data_LR.csv (md5 4cd7b75255556f12aaa498056a523352)
+Fits collected: 1920. Largest R-hat: 9152479932511.932. Fits with R-hat >= 1.01: 3. Fits with divergent transitions: 7.
+Settings found among the collected fits (subset, chains, iter, warmup):
+all, 4, 4000, 2000
+odd, 4, 4000, 2000
+recovery, 4, 4000, 2000

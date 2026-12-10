@@ -1,0 +1,522 @@
+id,label,value,section
+0.01,Participants recruited (total),173,Methods: Participants
+0.02,Participants recruited (blameworthy),87,Methods: Participants
+0.03,Participants recruited (praiseworthy),86,Methods: Participants
+0.04,Participants excluded before behavioural analyses,1,Methods: Participants
+0.05,Trials completed by the excluded participant,61,Methods: Participants
+0.06,Final N for behavioural and eye-tracking analyses,172,Methods: Participants
+0.09,Trials per participant in the task,351,Methods: Allocation task
+0.10,Percent of trials removed,11.1,Methods: Participants
+0.11,Mean retained trials per participant,312.0,Methods: Participants
+0.12,SD retained trials per participant,39.2,Methods: Participants
+0.13,Participants excluded from process models,11,Methods: Participants
+0.14,Final N for process models,161,Methods: Participants
+0.15,Final N for process models (blameworthy),81,Methods: Participants
+0.16,Final N for process models (praiseworthy),80,Methods: Participants
+0.17,Age mean,25.29,Methods: Participants
+0.18,Age SD,6.05,Methods: Participants
+0.19,Age minimum,18,Methods: Participants
+0.20,Age maximum,50,Methods: Participants
+0.21,Percent female,69.36,Methods: Participants
+1.B1,"Choice regression: beta life expectancy difference [basic, no condition terms]",0.625,"Results: Gaze reflects both attributes and prior selection, regardless of framing"
+1.B3,"Choice regression: beta responsibility difference [basic, no condition terms]",0.074,"Results: Gaze reflects both attributes and prior selection, regardless of framing"
+1.B5,"Choice regression: beta preselection [basic, no condition terms]",1.29,"Results: Gaze reflects both attributes and prior selection, regardless of framing"
+1.B7,"Odds ratio for choosing the preselected candidate [basic, no condition terms]",3.6,"Results: Gaze reflects both attributes and prior selection, regardless of framing"
+5.01,Blame: mean BIC of model N.4 pwF,230.43,Supplementary Results: model selection
+5.02,Blame: mean BIC of model A.0 basic,229.21,Supplementary Results: model selection
+5.03,Blame: mean BIC of model N.2 PwF_valF,229.73,Supplementary Results: model selection
+5.04,Praise: mean BIC of model N.4 pwF,224.89,Supplementary Results: model selection
+5.05,Praise: mean BIC of model N.2 PwF_valF,226.16,Supplementary Results: model selection
+5.06,Praise: mean BIC of model N.5 rPwF,228.66,Supplementary Results: model selection
+5.10,Table 1: rho (weight on life expectancy) blame mean,24.0,Table 1
+5.11,Table 1: rho blame SD,18.7,Table 1
+5.12,Table 1: rho praise mean,18.8,Table 1
+5.13,Table 1: rho praise SD,16.0,Table 1
+5.14,Table 1: q (weight on responsibility) blame mean,45.3,Table 1
+5.15,Table 1: q blame SD,55.7,Table 1
+5.16,Table 1: q praise mean,24.9,Table 1
+5.17,Table 1: q praise SD,36.4,Table 1
+5.18,Table 1: alpha blame mean,0.44,Table 1
+5.19,Table 1: alpha blame SD,0.51,Table 1
+5.20,Table 1: alpha praise mean,0.42,Table 1
+5.21,Table 1: alpha praise SD,0.31,Table 1
+5.22,Table 1: beta blame mean,1.77,Table 1
+5.23,Table 1: beta blame SD,0.80,Table 1
+5.24,Table 1: beta praise mean,1.54,Table 1
+5.25,Table 1: beta praise SD,0.66,Table 1
+5.26,Table 1: tau blame mean,2.73,Table 1
+5.27,Table 1: tau blame SD,6.03,Table 1
+5.28,Table 1: tau praise mean,2.06,Table 1
+5.29,Table 1: tau praise SD,4.77,Table 1
+5.34,Table 1: beta praise vs rational P,0.001,Table 1
+5.40,Blame vs praise rho: b,5.2,Results: Framing changes how attention gates information
+5.41,Blame vs praise rho: SE,2.7,Results: Framing changes how attention gates information
+5.42,Blame vs praise rho: t,1.95,Results: Framing changes how attention gates information
+5.43,Blame vs praise rho: df,170,Results: Framing changes how attention gates information
+5.44,Blame vs praise rho: P,0.053,Results: Framing changes how attention gates information
+5.45,Blame vs praise q: b,20.5,Results: Framing changes how attention gates information
+5.46,Blame vs praise q: SE,7.2,Results: Framing changes how attention gates information
+5.47,Blame vs praise q: t,2.84,Results: Framing changes how attention gates information
+5.48,Blame vs praise q: P,0.005,Results: Framing changes how attention gates information
+5.49,Blame vs praise beta: b,0.23,Results: Framing changes how attention gates information
+5.50,Blame vs praise beta: SE,0.11,Results: Framing changes how attention gates information
+5.51,Blame vs praise beta: t,2.05,Results: Framing changes how attention gates information
+5.52,Blame vs praise beta: P,0.042,Results: Framing changes how attention gates information
+5.53,Blame vs praise alpha: b,0.02,Results: Framing changes how attention gates information
+5.54,Blame vs praise alpha: SE,0.06,Results: Framing changes how attention gates information
+5.55,Blame vs praise alpha: t,0.32,Results: Framing changes how attention gates information
+5.56,Blame vs praise alpha: P,0.75,Results: Framing changes how attention gates information
+5.57,Blame vs praise tau: b,0.66,Results: Framing changes how attention gates information
+5.58,Blame vs praise tau: SE,0.83,Results: Framing changes how attention gates information
+5.59,Blame vs praise tau: t,0.80,Results: Framing changes how attention gates information
+5.60,Blame vs praise tau: P,0.42,Results: Framing changes how attention gates information
+5.70,Upper bound of beta stated in the supplement,5,Supplemental Methods: CPT
+3.01,tDDM 1 baseline: summed WAIC,223221,Table 2 and Supplementary Table S3
+3.02,tDDM 2 life expectancy later: summed WAIC,223089,Table 2 and Supplementary Table S3
+3.03,tDDM 3 responsibility later: summed WAIC,222277,Table 2 and Supplementary Table S3
+3.04,Entry latency of responsibility after life expectancy (s),0.40,Table 2 and Supplementary Table S3
+2.01,Dwell proportion on life expectancy: mean (%),29.7,Results: Framing changes how attention gates information
+2.02,Dwell proportion on life expectancy: SD (%),15.2,Results: Framing changes how attention gates information
+2.03,Dwell proportion on responsibility: mean (%),27.6,Results: Framing changes how attention gates information
+2.04,Dwell proportion on responsibility: SD (%),14.9,Results: Framing changes how attention gates information
+2.05,Life expectancy vs responsibility dwell: t,2.71,Results: Framing changes how attention gates information
+2.06,Life expectancy vs responsibility dwell: df,171,Results: Framing changes how attention gates information
+2.07,Life expectancy vs responsibility dwell: P,0.007,Results: Framing changes how attention gates information
+2.20,Theta life expectancy by condition: Welch t,-4.34,Results: Framing changes how attention gates information
+2.21,Theta life expectancy by condition: df,156.7,Results: Framing changes how attention gates information
+2.22,Theta life expectancy by condition: P,3e-5,Results: Framing changes how attention gates information
+2.23,Theta responsibility by condition: Welch t,-0.13,Results: Framing changes how attention gates information
+2.24,Theta responsibility by condition: df,154.8,Results: Framing changes how attention gates information
+2.25,Theta responsibility by condition: P,0.90,Results: Framing changes how attention gates information
+2.30,DDM weight on life expectancy by condition: Welch t,-0.05,Results: Framing changes how attention gates information
+2.31,DDM weight on life expectancy by condition: df,155.5,Results: Framing changes how attention gates information
+2.32,DDM weight on life expectancy by condition: P,0.96,Results: Framing changes how attention gates information
+2.33,DDM weight on responsibility by condition: Welch t,2.22,Results: Framing changes how attention gates information
+2.34,DDM weight on responsibility by condition: df,116,Results: Framing changes how attention gates information
+2.35,DDM weight on responsibility by condition: P,0.028,Results: Framing changes how attention gates information
+2.50,Attribute index: framing coefficient,-0.0038,Supplement: Indices of attention allocation
+2.51,Attribute index: framing P,0.818,Supplement: Indices of attention allocation
+2.52,Attribute index: absolute life expectancy difference coefficient,0.0042,Supplement: Indices of attention allocation
+2.53,Attribute index: absolute responsibility difference coefficient,0.0001,Supplement: Indices of attention allocation
+2.54,Attribute index: absolute responsibility difference P,0.060,Supplement: Indices of attention allocation
+2.55,Payne index: framing coefficient,-0.0123,Supplement: Indices of attention allocation
+2.56,Payne index: framing P,0.327,Supplement: Indices of attention allocation
+2.57,Payne index: absolute life expectancy difference coefficient,0.0010,Supplement: Indices of attention allocation
+2.58,Payne index: absolute responsibility difference coefficient,0.0002,Supplement: Indices of attention allocation
+2.59,Chosen patient index: framing coefficient,0.0185,Supplement: Indices of attention allocation
+2.60,Chosen patient index: framing P,0.042,Supplement: Indices of attention allocation
+2.61,Chosen patient index: life expectancy difference coefficient,-0.00007,Supplement: Indices of attention allocation
+2.62,Chosen patient index: life expectancy difference P,0.838,Supplement: Indices of attention allocation
+2.63,Chosen patient index: responsibility difference coefficient,0.000002,Supplement: Indices of attention allocation
+2.64,Chosen patient index: responsibility difference P,0.976,Supplement: Indices of attention allocation
+2.65,Default bias index: framing coefficient,0.0119,Supplement: Indices of attention allocation
+2.66,Default bias index: framing P,0.508,Supplement: Indices of attention allocation
+2.67,Default bias index: life expectancy difference coefficient,0.0044,Supplement: Indices of attention allocation
+2.68,Default bias index: responsibility difference coefficient,0.0005,Supplement: Indices of attention allocation
+4.01,Gaze proportion on preselected candidate: beta,0.034,Results: Preselection influences the decision process
+4.02,Gaze proportion on preselected candidate: P,0.001,Results: Preselection influences the decision process
+4.03,Gaze proportion on preselected candidate by condition: beta,0.006,Results: Preselection influences the decision process
+4.04,Gaze proportion on preselected candidate by condition: P,0.53,Results: Preselection influences the decision process
+4.05,Choice of preselected candidate from gaze proportion: beta,2.36,Results: Preselection influences the decision process
+4.06,Choice of preselected candidate from gaze proportion: P,0.001,Results: Preselection influences the decision process
+4.10,Preselection DDM drift only: summed WAIC,224404,Results: Preselection influences the decision process
+4.11,Preselection DDM starting point only: summed WAIC,224628,Results: Preselection influences the decision process
+4.12,Preselection DDM both: summed WAIC,223600,Results: Preselection influences the decision process
+4.13,Exclusion sensitivity (4 participants removed) both: summed WAIC,218573,Supplementary Results: DDM Comparison
+4.14,Exclusion sensitivity (4 participants removed) drift only: summed WAIC,219370,Supplementary Results: DDM Comparison
+4.15,Exclusion sensitivity (4 participants removed) starting point only: summed WAIC,219598,Supplementary Results: DDM Comparison
+4.20,Classification: no influence (%),38,Results: Preselection influences the decision process
+4.21,Classification: any influence (%),62,Results: Preselection influences the decision process
+4.22,Classification: drift only (%),31,Results: Preselection influences the decision process
+4.23,Classification: starting point only (%),9,Results: Preselection influences the decision process
+4.24,Classification: both (%),21,Results: Preselection influences the decision process
+4.30,First-look probability and starting point: beta,0.030,Results: Preselection influences the decision process
+4.31,First-look probability and starting point: P,0.008,Results: Preselection influences the decision process
+4.32,First-look probability and drift rate: beta,0.057,Results: Preselection influences the decision process
+4.33,First-look probability and drift rate: P,0.004,Results: Preselection influences the decision process
+6.01,Odd/even: drift weight on preselection vs choosing preselected: r,0.526,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.02,Odd/even: drift weight on preselection vs choosing preselected: df,170,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.03,Odd/even: drift weight on preselection vs choosing preselected: P upper bound,1e-13,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.04,Odd/even: starting-point weight on preselection vs choosing preselected: r,0.299,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.05,Odd/even: starting-point weight on preselection vs choosing preselected: df,170,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.06,Odd/even: starting-point weight on preselection vs choosing preselected: P,7e-5,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.07,Odd/even maDDM: drift weight on life expectancy: beta,3.10,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.08,Odd/even maDDM: drift weight on life expectancy: P upper bound,1e-16,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.09,Odd/even maDDM: attentional discount on life expectancy: beta,0.099,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.10,Odd/even maDDM: attentional discount on life expectancy: P,0.14,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.11,Odd/even maDDM: drift weight on responsibility: beta,15.5,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.12,Odd/even maDDM: drift weight on responsibility: P upper bound,1e-16,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.13,Odd/even maDDM: attentional discount on responsibility: beta,0.244,Results: Model validation; Supplementary Results: DDM Predictive Validity
+6.14,Odd/even maDDM: attentional discount on responsibility: P,6e-5,Results: Model validation; Supplementary Results: DDM Predictive Validity
+0.30,Life expectancy after transplant: minimum (years),3,Methods: Allocation task
+0.31,Life expectancy after transplant: maximum (years),19,Methods: Allocation task
+0.32,Responsibility: minimum (%),0,Methods: Allocation task
+0.33,Responsibility: maximum (%),100,Methods: Allocation task
+0.34,Trials with a previously selected candidate (%),23,Methods: Allocation task
+6.G10,Gaze cascade: likelihood of gaze on the chosen candidate in the last 0.5 s before the response,0.625,Supplementary Results: gaze validation analyses
+6.G11,"Gaze cascade: likelihood of gaze on the chosen candidate, 2.5 to 2.0 s before the response",0.512,Supplementary Results: gaze validation analyses
+6.G12,"Gaze cascade: last 0.5 s against 0.5, t",18.35,Supplementary Results: gaze validation analyses
+6.G13,Gaze cascade: last 0.5 s minus 2.5 to 2.0 s earlier,0.113,Supplementary Results: gaze validation analyses
+6.G14,"Gaze cascade: last 0.5 s minus earlier window, paired t",16.52,Supplementary Results: gaze validation analyses
+6.G15,"Gaze cascade, blameworthy: likelihood in the last 0.5 s",0.615,Supplementary Results: gaze validation analyses
+6.G16,"Gaze cascade, praiseworthy: likelihood in the last 0.5 s",0.635,Supplementary Results: gaze validation analyses
+6.G17,"Gaze cascade, blameworthy: last 0.5 s minus earlier window",0.104,Supplementary Results: gaze validation analyses
+6.G18,"Gaze cascade, praiseworthy: last 0.5 s minus earlier window",0.122,Supplementary Results: gaze validation analyses
+6.G19,"Gaze cascade size, blameworthy minus praiseworthy: Welch t",-1.36,Supplementary Results: gaze validation analyses
+6.G19p,"Gaze cascade size, blameworthy minus praiseworthy: P",0.175,Supplementary Results: gaze validation analyses
+6.G20t,"Gaze cascade size, hard minus easy trials: paired t",1.49,Supplementary Results: gaze validation analyses
+6.G20p,"Gaze cascade size, hard minus easy trials: P",0.139,Supplementary Results: gaze validation analyses
+6.G21,"Gaze cascade, preselected trials, last 0.5 s: likelihood when the chosen candidate was the preselected one",0.633,Supplementary Results: gaze validation analyses
+6.G21b,"Gaze cascade, preselected trials, last 0.5 s: likelihood when the chosen candidate was the new one",0.614,Supplementary Results: gaze validation analyses
+6.G21p,"Gaze cascade, preselected trials: chosen preselected vs chosen new, paired P",0.149,Supplementary Results: gaze validation analyses
+6.G22,"Gaze cascade control, aligned to the start of the trial: likelihood 0 to 0.5 s",0.504,Supplementary Results: gaze validation analyses
+6.G23,"Gaze cascade control, aligned to the start of the trial: likelihood 2.0 to 2.5 s",0.542,Supplementary Results: gaze validation analyses
+6.G30,Last fixation: share of trials whose last dwell is on the chosen candidate (%),64.4,Supplementary Results: gaze validation analyses
+6.G31,Last fixation: participant mean share on the chosen candidate,0.640,Supplementary Results: gaze validation analyses
+6.G32,"Last fixation: share on the chosen candidate against 0.5, t",19.49,Supplementary Results: gaze validation analyses
+6.G33,"Last fixation, blameworthy: share on the chosen candidate",0.624,Supplementary Results: gaze validation analyses
+6.G34,"Last fixation, praiseworthy: share on the chosen candidate",0.656,Supplementary Results: gaze validation analyses
+6.G35,"Last fixation, blameworthy vs praiseworthy: Welch P",0.028,Supplementary Results: gaze validation analyses
+6.G36,"Last fixation: choice regression, last dwell on the left, beta",1.212,Supplementary Results: gaze validation analyses
+6.G36s,"Last fixation: choice regression, last dwell on the left, SE",0.030,Supplementary Results: gaze validation analyses
+6.G37,"Last fixation: odds ratio for choosing the left candidate, last dwell left vs right",3.36,Supplementary Results: gaze validation analyses
+6.G38,Last fixation: AIC of the main regression,33850.5,Supplementary Results: gaze validation analyses
+6.G39,Last fixation: AIC with the last-dwell term,32072.1,Supplementary Results: gaze validation analyses
+6.G39y,Last fixation: last-dwell coefficient in years of life expectancy,1.96,Supplementary Results: gaze validation analyses
+6.G40,Last fixation x condition (praiseworthy minus blameworthy): beta,0.287,Supplementary Results: gaze validation analyses
+6.G41,Last fixation x preselected trial: beta,0.087,Supplementary Results: gaze validation analyses
+6.G41p,Last fixation x preselected trial: P,0.234,Supplementary Results: gaze validation analyses
+6.G50,First fixation: share of trials whose first dwell is on the left candidate (%),84.0,Supplementary Results: gaze validation analyses
+6.G51,First fixation: participant mean share on the left candidate,0.831,Supplementary Results: gaze validation analyses
+6.G52,"First fixation: share on the left candidate against 0.5, t",22.79,Supplementary Results: gaze validation analyses
+6.G53,First fixation: participants with more than half of first dwells on the left,161,Supplementary Results: gaze validation analyses
+6.G54,"First fixation, blameworthy: share on the left candidate",0.807,Supplementary Results: gaze validation analyses
+6.G55,"First fixation, praiseworthy: share on the left candidate",0.856,Supplementary Results: gaze validation analyses
+6.G55p,"First fixation, blameworthy vs praiseworthy: Welch P",0.095,Supplementary Results: gaze validation analyses
+6.G56,First fixation: share of trials whose first dwell is on the chosen candidate (%),50.4,Supplementary Results: gaze validation analyses
+6.G56p,"First fixation: share on the chosen candidate against 0.5, P",0.055,Supplementary Results: gaze validation analyses
+6.G57,"First fixation: choice regression, first dwell on the left, beta",0.152,Supplementary Results: gaze validation analyses
+6.G57o,"First fixation: odds ratio for choosing the left candidate, first dwell left vs right",1.16,Supplementary Results: gaze validation analyses
+6.G58,"First fixation, preselected trials: share of first dwells on the preselected candidate",0.501,Supplementary Results: gaze validation analyses
+6.G58p,"First fixation, preselected trials: share on the preselected candidate against 0.5, P",0.815,Supplementary Results: gaze validation analyses
+2.42,"Traditional aDDM: summed WAIC, all fitted participants",222932,Supplementary Results: DDM Comparison
+2.43,"Two-theta aDDM: summed WAIC, all fitted participants",222778,Supplementary Results: DDM Comparison
+3.21,tDDM 3,945,Results: Framing changes how attention gates information
+3.21se,tDDM 3,179,Results: Framing changes how attention gates information
+3.22,tDDM 3,813,Results: Framing changes how attention gates information
+3.22se,tDDM 3,211,Results: Framing changes how attention gates information
+3.26c,tDDM 1,2,Results: Framing changes how attention gates information
+3.27c,tDDM 2,20,Results: Framing changes how attention gates information
+3.28c,tDDM 3,35,Results: Framing changes how attention gates information
+3.11,First gaze and entry-time difference,-0.35,Supplementary Results: first gaze
+3.11b,First gaze and entry-time difference,-0.21,Supplementary Results: first gaze
+3.13,First gaze and entry time of responsibility in tDDM 3: Spearman rho,-0.33,Results: Framing changes how attention gates information; Supplementary Results: first gaze
+3.15,Entry times of tDDM 2 and tDDM 3 across participants: Spearman rho,-0.56,Supplementary Results: first gaze
+4.41,Full vs drift only: summed WAIC advantage,804,Results: Preselection influences the decision process
+4.41se,Full vs drift only: SE of the summed advantage,314,Results: Preselection influences the decision process
+4.42,Full vs starting point only: summed WAIC advantage,1028,Results: Preselection influences the decision process
+4.42se,Full vs starting point only: SE of the summed advantage,190,Results: Preselection influences the decision process
+4.45,Drift only vs starting point only: summed WAIC advantage,224,Results: Preselection influences the decision process
+4.45se,Drift only vs starting point only: SE of the summed advantage,370,Results: Preselection influences the decision process
+4.51c,Preselection DDM null: participants clearly best fit,2,Results: Preselection influences the decision process
+4.52c,Preselection DDM drift only: participants clearly best fit,5,Results: Preselection influences the decision process
+4.53c,Preselection DDM starting point only: participants clearly best fit,2,Results: Preselection influences the decision process
+4.54c,Preselection DDM both: participants clearly best fit,12,Results: Preselection influences the decision process
+4.51w,Preselection DDM null: mean Akaike weight,0.22,Results: Preselection influences the decision process
+4.52w,Preselection DDM drift only: mean Akaike weight,0.30,Results: Preselection influences the decision process
+4.53w,Preselection DDM starting point only: mean Akaike weight,0.18,Results: Preselection influences the decision process
+4.54w,Preselection DDM both: mean Akaike weight,0.30,Results: Preselection influences the decision process
+5.100,Table 2: theta blame mean,0.69,Table 2
+5.101,Table 2: theta blame SD,0.17,Table 2
+5.102,Table 2: theta praise mean,0.70,Table 2
+5.103,Table 2: theta praise SD,0.16,Table 2
+5.104,Blame vs praise theta: b,-0.01,Results: Framing changes how attention gates information
+5.105,Blame vs praise theta: SE,0.03,Results: Framing changes how attention gates information
+5.106,Blame vs praise theta: t,-0.42,Results: Framing changes how attention gates information
+5.107,Blame vs praise theta: P,0.68,Table 2
+5.75,"Model NA3, Blameworthy: largest R-hat over the participant-level parameters",2.53,Supplementary Methods: strategy model convergence
+5.76,"Model NA3, Praiseworthy: largest R-hat over the participant-level parameters",2.14,Supplementary Methods: strategy model convergence
+1.B8,"AIC [basic, no condition terms]",33850.5,Supplementary Results: gaze validation analyses
+5.W1.AA0,"Model AA0, Blameworthy: summed WAIC (N = 87)",18582.4,Supplementary Table S4 (model comparison)
+5.81.AA0,"Model AA0, Blameworthy: DIC (summed over participants; WAIC 18582.4)",18494.3,Supplementary Table S4 (model comparison)
+5.91.AA0,"Model AA0, Blameworthy: mean individual BIC (N = 87)",229.21,Supplementary Table S4 (model comparison)
+5.W2.AA0,"Model AA0, Praiseworthy: summed WAIC (N = 85)",18439.7,Supplementary Table S4 (model comparison)
+5.82.AA0,"Model AA0, Praiseworthy: DIC (summed over participants; WAIC 18439.7)",18358.3,Supplementary Table S4 (model comparison)
+5.92.AA0,"Model AA0, Praiseworthy: mean individual BIC (N = 85)",234.08,Supplementary Table S4 (model comparison)
+5.W1.AA1,"Model AA1, Blameworthy: summed WAIC (N = 87)",18377.7,Supplementary Table S4 (model comparison)
+5.81.AA1,"Model AA1, Blameworthy: DIC (summed over participants; WAIC 18377.7)",18285.5,Supplementary Table S4 (model comparison)
+5.91.AA1,"Model AA1, Blameworthy: mean individual BIC (N = 87)",232.82,Supplementary Table S4 (model comparison)
+5.W2.AA1,"Model AA1, Praiseworthy: summed WAIC (N = 85)",18275.7,Supplementary Table S4 (model comparison)
+5.82.AA1,"Model AA1, Praiseworthy: DIC (summed over participants; WAIC 18275.7)",18195.6,Supplementary Table S4 (model comparison)
+5.92.AA1,"Model AA1, Praiseworthy: mean individual BIC (N = 85)",238.18,Supplementary Table S4 (model comparison)
+5.W1.AA2,"Model AA2, Blameworthy: summed WAIC (N = 87)",18241.2,Supplementary Table S4 (model comparison)
+5.81.AA2,"Model AA2, Blameworthy: DIC (summed over participants; WAIC 18241.2)",18133.4,Supplementary Table S4 (model comparison)
+5.91.AA2,"Model AA2, Blameworthy: mean individual BIC (N = 87)",236.10,Supplementary Table S4 (model comparison)
+5.W2.AA2,"Model AA2, Praiseworthy: summed WAIC (N = 85)",18148.1,Supplementary Table S4 (model comparison)
+5.82.AA2,"Model AA2, Praiseworthy: DIC (summed over participants; WAIC 18148.1)",18053.6,Supplementary Table S4 (model comparison)
+5.92.AA2,"Model AA2, Praiseworthy: mean individual BIC (N = 85)",240.57,Supplementary Table S4 (model comparison)
+5.W1.AA3,"Model AA3, Blameworthy: summed WAIC (N = 87)",18190.4,Supplementary Table S4 (model comparison)
+5.81.AA3,"Model AA3, Blameworthy: DIC (summed over participants; WAIC 18190.4)",18104.8,Supplementary Table S4 (model comparison)
+5.91.AA3,"Model AA3, Blameworthy: mean individual BIC (N = 87)",242.75,Supplementary Table S4 (model comparison)
+5.W2.AA3,"Model AA3, Praiseworthy: summed WAIC (N = 85)",18142.9,Supplementary Table S4 (model comparison)
+5.82.AA3,"Model AA3, Praiseworthy: DIC (summed over participants; WAIC 18142.9)",18052.4,Supplementary Table S4 (model comparison)
+5.92.AA3,"Model AA3, Praiseworthy: mean individual BIC (N = 85)",246.80,Supplementary Table S4 (model comparison)
+5.W1.AA4,"Model AA4, Blameworthy: summed WAIC (N = 87)",18479.5,Supplementary Table S4 (model comparison)
+5.81.AA4,"Model AA4, Blameworthy: DIC (summed over participants; WAIC 18479.5)",18372.3,Supplementary Table S4 (model comparison)
+5.91.AA4,"Model AA4, Blameworthy: mean individual BIC (N = 87)",232.60,Supplementary Table S4 (model comparison)
+5.W2.AA4,"Model AA4, Praiseworthy: summed WAIC (N = 85)",18309.7,Supplementary Table S4 (model comparison)
+5.82.AA4,"Model AA4, Praiseworthy: DIC (summed over participants; WAIC 18309.7)",18209.7,Supplementary Table S4 (model comparison)
+5.92.AA4,"Model AA4, Praiseworthy: mean individual BIC (N = 85)",236.46,Supplementary Table S4 (model comparison)
+5.W1.AA5,"Model AA5, Blameworthy: summed WAIC (N = 87)",18440.5,Supplementary Table S4 (model comparison)
+5.81.AA5,"Model AA5, Blameworthy: DIC (summed over participants; WAIC 18440.5)",18350.6,Supplementary Table S4 (model comparison)
+5.91.AA5,"Model AA5, Blameworthy: mean individual BIC (N = 87)",239.15,Supplementary Table S4 (model comparison)
+5.W2.AA5,"Model AA5, Praiseworthy: summed WAIC (N = 85)",18314.4,Supplementary Table S4 (model comparison)
+5.82.AA5,"Model AA5, Praiseworthy: DIC (summed over participants; WAIC 18314.4)",18220.3,Supplementary Table S4 (model comparison)
+5.92.AA5,"Model AA5, Praiseworthy: mean individual BIC (N = 85)",242.83,Supplementary Table S4 (model comparison)
+5.W1.AP0,"Model AP0, Blameworthy: summed WAIC (N = 87)",23645.1,Supplementary Table S4 (model comparison)
+5.81.AP0,"Model AP0, Blameworthy: DIC (summed over participants; WAIC 23645.1)",23571.9,Supplementary Table S4 (model comparison)
+5.91.AP0,"Model AP0, Blameworthy: mean individual BIC (N = 87)",286.32,Supplementary Table S4 (model comparison)
+5.W2.AP0,"Model AP0, Praiseworthy: summed WAIC (N = 85)",24281.6,Supplementary Table S4 (model comparison)
+5.82.AP0,"Model AP0, Praiseworthy: DIC (summed over participants; WAIC 24281.6)",24140.2,Supplementary Table S4 (model comparison)
+5.92.AP0,"Model AP0, Praiseworthy: mean individual BIC (N = 85)",293.92,Supplementary Table S4 (model comparison)
+5.W1.AP1,"Model AP1, Blameworthy: summed WAIC (N = 87)",20927.0,Supplementary Table S4 (model comparison)
+5.81.AP1,"Model AP1, Blameworthy: DIC (summed over participants; WAIC 20927.0)",20865.5,Supplementary Table S4 (model comparison)
+5.91.AP1,"Model AP1, Blameworthy: mean individual BIC (N = 87)",260.50,Supplementary Table S4 (model comparison)
+5.W2.AP1,"Model AP1, Praiseworthy: summed WAIC (N = 85)",21613.7,Supplementary Table S4 (model comparison)
+5.82.AP1,"Model AP1, Praiseworthy: DIC (summed over participants; WAIC 21613.7)",21536.4,Supplementary Table S4 (model comparison)
+5.92.AP1,"Model AP1, Praiseworthy: mean individual BIC (N = 85)",273.49,Supplementary Table S4 (model comparison)
+5.W1.AP2,"Model AP2, Blameworthy: summed WAIC (N = 87)",20099.1,Supplementary Table S4 (model comparison)
+5.81.AP2,"Model AP2, Blameworthy: DIC (summed over participants; WAIC 20099.1)",19839.9,Supplementary Table S4 (model comparison)
+5.91.AP2,"Model AP2, Blameworthy: mean individual BIC (N = 87)",249.50,Supplementary Table S4 (model comparison)
+5.W2.AP2,"Model AP2, Praiseworthy: summed WAIC (N = 85)",19896.3,Supplementary Table S4 (model comparison)
+5.82.AP2,"Model AP2, Praiseworthy: DIC (summed over participants; WAIC 19896.3)",19766.3,Supplementary Table S4 (model comparison)
+5.92.AP2,"Model AP2, Praiseworthy: mean individual BIC (N = 85)",255.42,Supplementary Table S4 (model comparison)
+5.W1.AP3,"Model AP3, Blameworthy: summed WAIC (N = 87)",19923.3,Supplementary Table S4 (model comparison)
+5.81.AP3,"Model AP3, Blameworthy: DIC (summed over participants; WAIC 19923.3)",19865.8,Supplementary Table S4 (model comparison)
+5.91.AP3,"Model AP3, Blameworthy: mean individual BIC (N = 87)",260.52,Supplementary Table S4 (model comparison)
+5.W2.AP3,"Model AP3, Praiseworthy: summed WAIC (N = 85)",19996.4,Supplementary Table S4 (model comparison)
+5.82.AP3,"Model AP3, Praiseworthy: DIC (summed over participants; WAIC 19996.4)",19902.8,Supplementary Table S4 (model comparison)
+5.92.AP3,"Model AP3, Praiseworthy: mean individual BIC (N = 85)",264.28,Supplementary Table S4 (model comparison)
+5.W1.AP4,"Model AP4, Blameworthy: summed WAIC (N = 87)",21754.2,Supplementary Table S4 (model comparison)
+5.81.AP4,"Model AP4, Blameworthy: DIC (summed over participants; WAIC 21754.2)",21673.2,Supplementary Table S4 (model comparison)
+5.91.AP4,"Model AP4, Blameworthy: mean individual BIC (N = 87)",267.31,Supplementary Table S4 (model comparison)
+5.W2.AP4,"Model AP4, Praiseworthy: summed WAIC (N = 85)",21006.9,Supplementary Table S4 (model comparison)
+5.82.AP4,"Model AP4, Praiseworthy: DIC (summed over participants; WAIC 21006.9)",20880.4,Supplementary Table S4 (model comparison)
+5.92.AP4,"Model AP4, Praiseworthy: mean individual BIC (N = 85)",261.18,Supplementary Table S4 (model comparison)
+5.W1.AP5,"Model AP5, Blameworthy: summed WAIC (N = 87)",20587.9,Supplementary Table S4 (model comparison)
+5.81.AP5,"Model AP5, Blameworthy: DIC (summed over participants; WAIC 20587.9)",20540.4,Supplementary Table S4 (model comparison)
+5.91.AP5,"Model AP5, Blameworthy: mean individual BIC (N = 87)",263.17,Supplementary Table S4 (model comparison)
+5.W2.AP5,"Model AP5, Praiseworthy: summed WAIC (N = 85)",20753.9,Supplementary Table S4 (model comparison)
+5.82.AP5,"Model AP5, Praiseworthy: DIC (summed over participants; WAIC 20753.9)",20676.8,Supplementary Table S4 (model comparison)
+5.92.AP5,"Model AP5, Praiseworthy: mean individual BIC (N = 85)",268.27,Supplementary Table S4 (model comparison)
+5.W1.NA0,"Model NA0, Blameworthy: summed WAIC (N = 87)",18910.2,Supplementary Table S4 (model comparison)
+5.81.NA0,"Model NA0, Blameworthy: DIC (summed over participants; WAIC 18910.2)",18878.8,Supplementary Table S4 (model comparison)
+5.91.NA0,"Model NA0, Blameworthy: mean individual BIC (N = 87)",227.95,Supplementary Table S4 (model comparison)
+5.W2.NA0,"Model NA0, Praiseworthy: summed WAIC (N = 85)",18559.1,Supplementary Table S4 (model comparison)
+5.82.NA0,"Model NA0, Praiseworthy: DIC (summed over participants; WAIC 18559.1)",18522.5,Supplementary Table S4 (model comparison)
+5.92.NA0,"Model NA0, Praiseworthy: mean individual BIC (N = 85)",228.86,Supplementary Table S4 (model comparison)
+5.W1.NA1,"Model NA1, Blameworthy: summed WAIC (N = 87)",18413.9,Supplementary Table S4 (model comparison)
+5.81.NA1,"Model NA1, Blameworthy: DIC (summed over participants; WAIC 18413.9)",18370.5,Supplementary Table S4 (model comparison)
+5.91.NA1,"Model NA1, Blameworthy: mean individual BIC (N = 87)",226.94,Supplementary Table S4 (model comparison)
+5.W2.NA1,"Model NA1, Praiseworthy: summed WAIC (N = 85)",18292.2,Supplementary Table S4 (model comparison)
+5.82.NA1,"Model NA1, Praiseworthy: DIC (summed over participants; WAIC 18292.2)",18243.4,Supplementary Table S4 (model comparison)
+5.92.NA1,"Model NA1, Praiseworthy: mean individual BIC (N = 85)",230.07,Supplementary Table S4 (model comparison)
+5.W1.NA2,"Model NA2, Blameworthy: summed WAIC (N = 87)",18306.8,Supplementary Table S4 (model comparison)
+5.81.NA2,"Model NA2, Blameworthy: DIC (summed over participants; WAIC 18306.8)",18244.7,Supplementary Table S4 (model comparison)
+5.91.NA2,"Model NA2, Blameworthy: mean individual BIC (N = 87)",229.73,Supplementary Table S4 (model comparison)
+5.W2.NA2,"Model NA2, Praiseworthy: summed WAIC (N = 85)",17628.6,Supplementary Table S4 (model comparison)
+5.82.NA2,"Model NA2, Praiseworthy: DIC (summed over participants; WAIC 17628.6)",17564.9,Supplementary Table S4 (model comparison)
+5.92.NA2,"Model NA2, Praiseworthy: mean individual BIC (N = 85)",226.16,Supplementary Table S4 (model comparison)
+5.W1.NA3,"Model NA3, Blameworthy: summed WAIC (N = 87)",18180.6,Supplementary Table S4 (model comparison)
+5.81.NA3,"Model NA3, Blameworthy: DIC (summed over participants; WAIC 18180.6)",18117.4,Supplementary Table S4 (model comparison)
+5.91.NA3,"Model NA3, Blameworthy: mean individual BIC (N = 87)",233.15,Supplementary Table S4 (model comparison)
+5.W2.NA3,"Model NA3, Praiseworthy: summed WAIC (N = 85)",17556.0,Supplementary Table S4 (model comparison)
+5.82.NA3,"Model NA3, Praiseworthy: DIC (summed over participants; WAIC 17556.0)",17475.3,Supplementary Table S4 (model comparison)
+5.92.NA3,"Model NA3, Praiseworthy: mean individual BIC (N = 85)",229.50,Supplementary Table S4 (model comparison)
+5.W1.NA4,"Model NA4, Blameworthy: summed WAIC (N = 87)",18773.6,Supplementary Table S4 (model comparison)
+5.81.NA4,"Model NA4, Blameworthy: DIC (summed over participants; WAIC 18773.6)",18725.2,Supplementary Table S4 (model comparison)
+5.91.NA4,"Model NA4, Blameworthy: mean individual BIC (N = 87)",230.43,Supplementary Table S4 (model comparison)
+5.W2.NA4,"Model NA4, Praiseworthy: summed WAIC (N = 85)",17885.1,Supplementary Table S4 (model comparison)
+5.82.NA4,"Model NA4, Praiseworthy: DIC (summed over participants; WAIC 17885.1)",17835.2,Supplementary Table S4 (model comparison)
+5.92.NA4,"Model NA4, Praiseworthy: mean individual BIC (N = 85)",224.89,Supplementary Table S4 (model comparison)
+5.W1.NA5,"Model NA5, Blameworthy: summed WAIC (N = 87)",18692.8,Supplementary Table S4 (model comparison)
+5.81.NA5,"Model NA5, Blameworthy: DIC (summed over participants; WAIC 18692.8)",18645.2,Supplementary Table S4 (model comparison)
+5.91.NA5,"Model NA5, Blameworthy: mean individual BIC (N = 87)",234.36,Supplementary Table S4 (model comparison)
+5.W2.NA5,"Model NA5, Praiseworthy: summed WAIC (N = 85)",17858.1,Supplementary Table S4 (model comparison)
+5.82.NA5,"Model NA5, Praiseworthy: DIC (summed over participants; WAIC 17858.1)",17790.5,Supplementary Table S4 (model comparison)
+5.92.NA5,"Model NA5, Praiseworthy: mean individual BIC (N = 85)",228.66,Supplementary Table S4 (model comparison)
+5.W1.NP0,"Model NP0, Blameworthy: summed WAIC (N = 87)",28398.3,Supplementary Table S4 (model comparison)
+5.81.NP0,"Model NP0, Blameworthy: DIC (summed over participants; WAIC 28398.3)",28388.4,Supplementary Table S4 (model comparison)
+5.W2.NP0,"Model NP0, Praiseworthy: summed WAIC (N = 85)",31822.4,Supplementary Table S4 (model comparison)
+5.82.NP0,"Model NP0, Praiseworthy: DIC (summed over participants; WAIC 31822.4)",31815.7,Supplementary Table S4 (model comparison)
+5.92.NP0,"Model NP0, Praiseworthy: mean individual BIC (N = 85)",382.55,Supplementary Table S4 (model comparison)
+5.W1.NP1,"Model NP1, Blameworthy: summed WAIC (N = 87)",22978.2,Supplementary Table S4 (model comparison)
+5.81.NP1,"Model NP1, Blameworthy: DIC (summed over participants; WAIC 22978.2)",22950.5,Supplementary Table S4 (model comparison)
+5.91.NP1,"Model NP1, Blameworthy: mean individual BIC (N = 87)",275.15,Supplementary Table S4 (model comparison)
+5.W2.NP1,"Model NP1, Praiseworthy: summed WAIC (N = 85)",26014.1,Supplementary Table S4 (model comparison)
+5.82.NP1,"Model NP1, Praiseworthy: DIC (summed over participants; WAIC 26014.1)",25986.8,Supplementary Table S4 (model comparison)
+5.92.NP1,"Model NP1, Praiseworthy: mean individual BIC (N = 85)",317.23,Supplementary Table S4 (model comparison)
+5.W1.NP2,"Model NP2, Blameworthy: summed WAIC (N = 87)",20653.7,Supplementary Table S4 (model comparison)
+5.81.NP2,"Model NP2, Blameworthy: DIC (summed over participants; WAIC 20653.7)",20597.2,Supplementary Table S4 (model comparison)
+5.91.NP2,"Model NP2, Blameworthy: mean individual BIC (N = 87)",251.01,Supplementary Table S4 (model comparison)
+5.W2.NP2,"Model NP2, Praiseworthy: summed WAIC (N = 85)",19973.1,Supplementary Table S4 (model comparison)
+5.82.NP2,"Model NP2, Praiseworthy: DIC (summed over participants; WAIC 19973.1)",19925.2,Supplementary Table S4 (model comparison)
+5.92.NP2,"Model NP2, Praiseworthy: mean individual BIC (N = 85)",249.59,Supplementary Table S4 (model comparison)
+5.W1.NP3,"Model NP3, Blameworthy: summed WAIC (N = 87)",19915.6,Supplementary Table S4 (model comparison)
+5.81.NP3,"Model NP3, Blameworthy: DIC (summed over participants; WAIC 19915.6)",19877.0,Supplementary Table S4 (model comparison)
+5.91.NP3,"Model NP3, Blameworthy: mean individual BIC (N = 87)",250.22,Supplementary Table S4 (model comparison)
+5.W2.NP3,"Model NP3, Praiseworthy: summed WAIC (N = 85)",20186.7,Supplementary Table S4 (model comparison)
+5.82.NP3,"Model NP3, Praiseworthy: DIC (summed over participants; WAIC 20186.7)",20145.9,Supplementary Table S4 (model comparison)
+5.92.NP3,"Model NP3, Praiseworthy: mean individual BIC (N = 85)",258.51,Supplementary Table S4 (model comparison)
+5.W1.NP4,"Model NP4, Blameworthy: summed WAIC (N = 87)",24149.9,Supplementary Table S4 (model comparison)
+5.81.NP4,"Model NP4, Blameworthy: DIC (summed over participants; WAIC 24149.9)",24118.6,Supplementary Table S4 (model comparison)
+5.91.NP4,"Model NP4, Blameworthy: mean individual BIC (N = 87)",287.53,Supplementary Table S4 (model comparison)
+5.W2.NP4,"Model NP4, Praiseworthy: summed WAIC (N = 85)",22573.0,Supplementary Table S4 (model comparison)
+5.82.NP4,"Model NP4, Praiseworthy: DIC (summed over participants; WAIC 22573.0)",22548.2,Supplementary Table S4 (model comparison)
+5.92.NP4,"Model NP4, Praiseworthy: mean individual BIC (N = 85)",276.39,Supplementary Table S4 (model comparison)
+5.W1.NP5,"Model NP5, Blameworthy: summed WAIC (N = 87)",20568.9,Supplementary Table S4 (model comparison)
+5.81.NP5,"Model NP5, Blameworthy: DIC (summed over participants; WAIC 20568.9)",20538.6,Supplementary Table S4 (model comparison)
+5.91.NP5,"Model NP5, Blameworthy: mean individual BIC (N = 87)",252.64,Supplementary Table S4 (model comparison)
+5.W2.NP5,"Model NP5, Praiseworthy: summed WAIC (N = 85)",20953.2,Supplementary Table S4 (model comparison)
+5.82.NP5,"Model NP5, Praiseworthy: DIC (summed over participants; WAIC 20953.2)",20912.5,Supplementary Table S4 (model comparison)
+5.92.NP5,"Model NP5, Praiseworthy: mean individual BIC (N = 85)",262.21,Supplementary Table S4 (model comparison)
+5.W1.RA0,"Model RA0, Blameworthy: summed WAIC (N = 87)",19472.3,Supplementary Table S4 (model comparison)
+5.81.RA0,"Model RA0, Blameworthy: DIC (summed over participants; WAIC 19472.3)",19370.7,Supplementary Table S4 (model comparison)
+5.91.RA0,"Model RA0, Blameworthy: mean individual BIC (N = 87)",239.16,Supplementary Table S4 (model comparison)
+5.W2.RA0,"Model RA0, Praiseworthy: summed WAIC (N = 85)",18602.7,Supplementary Table S4 (model comparison)
+5.82.RA0,"Model RA0, Praiseworthy: DIC (summed over participants; WAIC 18602.7)",18491.6,Supplementary Table S4 (model comparison)
+5.92.RA0,"Model RA0, Praiseworthy: mean individual BIC (N = 85)",234.07,Supplementary Table S4 (model comparison)
+5.W1.RA1,"Model RA1, Blameworthy: summed WAIC (N = 87)",18965.9,Supplementary Table S4 (model comparison)
+5.81.RA1,"Model RA1, Blameworthy: DIC (summed over participants; WAIC 18965.9)",18859.0,Supplementary Table S4 (model comparison)
+5.91.RA1,"Model RA1, Blameworthy: mean individual BIC (N = 87)",237.56,Supplementary Table S4 (model comparison)
+5.W2.RA1,"Model RA1, Praiseworthy: summed WAIC (N = 85)",18806.1,Supplementary Table S4 (model comparison)
+5.82.RA1,"Model RA1, Praiseworthy: DIC (summed over participants; WAIC 18806.1)",18708.2,Supplementary Table S4 (model comparison)
+5.W1.RA2,"Model RA2, Blameworthy: summed WAIC (N = 87)",19277.9,Supplementary Table S4 (model comparison)
+5.81.RA2,"Model RA2, Blameworthy: DIC (summed over participants; WAIC 19277.9)",19175.5,Supplementary Table S4 (model comparison)
+5.91.RA2,"Model RA2, Blameworthy: mean individual BIC (N = 87)",245.97,Supplementary Table S4 (model comparison)
+5.W2.RA2,"Model RA2, Praiseworthy: summed WAIC (N = 85)",18489.7,Supplementary Table S4 (model comparison)
+5.82.RA2,"Model RA2, Praiseworthy: DIC (summed over participants; WAIC 18489.7)",18364.6,Supplementary Table S4 (model comparison)
+5.92.RA2,"Model RA2, Praiseworthy: mean individual BIC (N = 85)",241.66,Supplementary Table S4 (model comparison)
+5.W1.RA3,"Model RA3, Blameworthy: summed WAIC (N = 87)",18271.4,Supplementary Table S4 (model comparison)
+5.81.RA3,"Model RA3, Blameworthy: DIC (summed over participants; WAIC 18271.4)",18158.2,Supplementary Table S4 (model comparison)
+5.91.RA3,"Model RA3, Blameworthy: mean individual BIC (N = 87)",240.16,Supplementary Table S4 (model comparison)
+5.W2.RA3,"Model RA3, Praiseworthy: summed WAIC (N = 85)",17668.0,Supplementary Table S4 (model comparison)
+5.82.RA3,"Model RA3, Praiseworthy: DIC (summed over participants; WAIC 17668.0)",17515.2,Supplementary Table S4 (model comparison)
+5.92.RA3,"Model RA3, Praiseworthy: mean individual BIC (N = 85)",237.79,Supplementary Table S4 (model comparison)
+5.W1.RA4,"Model RA4, Blameworthy: summed WAIC (N = 87)",19332.1,Supplementary Table S4 (model comparison)
+5.81.RA4,"Model RA4, Blameworthy: DIC (summed over participants; WAIC 19332.1)",19201.7,Supplementary Table S4 (model comparison)
+5.91.RA4,"Model RA4, Blameworthy: mean individual BIC (N = 87)",241.68,Supplementary Table S4 (model comparison)
+5.W2.RA4,"Model RA4, Praiseworthy: summed WAIC (N = 85)",18922.9,Supplementary Table S4 (model comparison)
+5.82.RA4,"Model RA4, Praiseworthy: DIC (summed over participants; WAIC 18922.9)",18794.6,Supplementary Table S4 (model comparison)
+5.92.RA4,"Model RA4, Praiseworthy: mean individual BIC (N = 85)",240.31,Supplementary Table S4 (model comparison)
+5.W1.RA5,"Model RA5, Blameworthy: summed WAIC (N = 87)",18607.4,Supplementary Table S4 (model comparison)
+5.81.RA5,"Model RA5, Blameworthy: DIC (summed over participants; WAIC 18607.4)",18487.8,Supplementary Table S4 (model comparison)
+5.91.RA5,"Model RA5, Blameworthy: mean individual BIC (N = 87)",238.75,Supplementary Table S4 (model comparison)
+5.W2.RA5,"Model RA5, Praiseworthy: summed WAIC (N = 85)",18331.4,Supplementary Table S4 (model comparison)
+5.82.RA5,"Model RA5, Praiseworthy: DIC (summed over participants; WAIC 18331.4)",18177.7,Supplementary Table S4 (model comparison)
+5.92.RA5,"Model RA5, Praiseworthy: mean individual BIC (N = 85)",238.27,Supplementary Table S4 (model comparison)
+5.W1.RP0,"Model RP0, Blameworthy: summed WAIC (N = 87)",25976.5,Supplementary Table S4 (model comparison)
+5.81.RP0,"Model RP0, Blameworthy: DIC (summed over participants; WAIC 25976.5)",25691.1,Supplementary Table S4 (model comparison)
+5.91.RP0,"Model RP0, Blameworthy: mean individual BIC (N = 87)",301.42,Supplementary Table S4 (model comparison)
+5.W2.RP0,"Model RP0, Praiseworthy: summed WAIC (N = 85)",25725.7,Supplementary Table S4 (model comparison)
+5.82.RP0,"Model RP0, Praiseworthy: DIC (summed over participants; WAIC 25725.7)",24925.8,Supplementary Table S4 (model comparison)
+5.92.RP0,"Model RP0, Praiseworthy: mean individual BIC (N = 85)",295.79,Supplementary Table S4 (model comparison)
+5.W1.RP1,"Model RP1, Blameworthy: summed WAIC (N = 87)",24832.3,Supplementary Table S4 (model comparison)
+5.81.RP1,"Model RP1, Blameworthy: DIC (summed over participants; WAIC 24832.3)",24655.7,Supplementary Table S4 (model comparison)
+5.91.RP1,"Model RP1, Blameworthy: mean individual BIC (N = 87)",296.11,Supplementary Table S4 (model comparison)
+5.W2.RP1,"Model RP1, Praiseworthy: summed WAIC (N = 85)",23041.9,Supplementary Table S4 (model comparison)
+5.82.RP1,"Model RP1, Praiseworthy: DIC (summed over participants; WAIC 23041.9)",22906.4,Supplementary Table S4 (model comparison)
+5.92.RP1,"Model RP1, Praiseworthy: mean individual BIC (N = 85)",284.84,Supplementary Table S4 (model comparison)
+5.W1.RP2,"Model RP2, Blameworthy: summed WAIC (N = 87)",23891.3,Supplementary Table S4 (model comparison)
+5.81.RP2,"Model RP2, Blameworthy: DIC (summed over participants; WAIC 23891.3)",23788.7,Supplementary Table S4 (model comparison)
+5.91.RP2,"Model RP2, Blameworthy: mean individual BIC (N = 87)",294.32,Supplementary Table S4 (model comparison)
+5.W2.RP2,"Model RP2, Praiseworthy: summed WAIC (N = 85)",22276.1,Supplementary Table S4 (model comparison)
+5.82.RP2,"Model RP2, Praiseworthy: DIC (summed over participants; WAIC 22276.1)",22172.7,Supplementary Table S4 (model comparison)
+5.92.RP2,"Model RP2, Praiseworthy: mean individual BIC (N = 85)",283.13,Supplementary Table S4 (model comparison)
+5.W1.RP3,"Model RP3, Blameworthy: summed WAIC (N = 87)",20090.9,Supplementary Table S4 (model comparison)
+5.81.RP3,"Model RP3, Blameworthy: DIC (summed over participants; WAIC 20090.9)",19986.2,Supplementary Table S4 (model comparison)
+5.91.RP3,"Model RP3, Blameworthy: mean individual BIC (N = 87)",259.31,Supplementary Table S4 (model comparison)
+5.W2.RP3,"Model RP3, Praiseworthy: summed WAIC (N = 85)",19630.9,Supplementary Table S4 (model comparison)
+5.82.RP3,"Model RP3, Praiseworthy: DIC (summed over participants; WAIC 19630.9)",19508.6,Supplementary Table S4 (model comparison)
+5.W1.RP4,"Model RP4, Blameworthy: summed WAIC (N = 87)",26034.8,Supplementary Table S4 (model comparison)
+5.81.RP4,"Model RP4, Blameworthy: DIC (summed over participants; WAIC 26034.8)",25610.5,Supplementary Table S4 (model comparison)
+5.91.RP4,"Model RP4, Blameworthy: mean individual BIC (N = 87)",304.65,Supplementary Table S4 (model comparison)
+5.W2.RP4,"Model RP4, Praiseworthy: summed WAIC (N = 85)",24741.6,Supplementary Table S4 (model comparison)
+5.82.RP4,"Model RP4, Praiseworthy: DIC (summed over participants; WAIC 24741.6)",24218.9,Supplementary Table S4 (model comparison)
+5.92.RP4,"Model RP4, Praiseworthy: mean individual BIC (N = 85)",295.04,Supplementary Table S4 (model comparison)
+5.W1.RP5,"Model RP5, Blameworthy: summed WAIC (N = 87)",21878.7,Supplementary Table S4 (model comparison)
+5.81.RP5,"Model RP5, Blameworthy: DIC (summed over participants; WAIC 21878.7)",21746.5,Supplementary Table S4 (model comparison)
+5.91.RP5,"Model RP5, Blameworthy: mean individual BIC (N = 87)",273.76,Supplementary Table S4 (model comparison)
+5.W2.RP5,"Model RP5, Praiseworthy: summed WAIC (N = 85)",20801.0,Supplementary Table S4 (model comparison)
+5.82.RP5,"Model RP5, Praiseworthy: DIC (summed over participants; WAIC 20801.0)",20554.4,Supplementary Table S4 (model comparison)
+5.92.RP5,"Model RP5, Praiseworthy: mean individual BIC (N = 85)",262.48,Supplementary Table S4 (model comparison)
+5.91.NP0,"Model NP0, Blameworthy: mean individual BIC (N = 87)",333.98,Supplementary Table S4 (model comparison)
+5.92.RA1,"Model RA1, Praiseworthy: mean individual BIC (N = 85)",241.20,Supplementary Table S4 (model comparison)
+5.92.RP3,"Model RP3, Praiseworthy: mean individual BIC (N = 85)",256.71,Supplementary Table S4 (model comparison)
+5.D1,Decoupled recovery of NA2: slope of log(recovered phi / source phi) on log(multiplier),0.20,Supplementary Methods: strategy models
+5.D2,Decoupled recovery of NA2: SE of the slope,0.11,Supplementary Methods: strategy models
+5.D3,Ordinary recovery of NA2 with phi: r of recovered phi with its source value,0.99,Supplementary Methods: strategy models
+5.T1,NA3 maximum-likelihood fits: participants with theta below 0.02 or above 0.98 (of 172),118,Supplementary Methods: strategy models
+5.T2,NA3 maximum-likelihood fits: percentage of participants with theta below 0.02 or above 0.98,69,Supplementary Methods: strategy models
+5.T3,NA3 maximum-likelihood fits: participants with theta exactly at the upper bound of 1,113,Supplementary Methods: strategy models
+5.C1.b,"Table S13: p, two-stage difference (blame minus praise)",5.18,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C1.t,"Table S13: p, two-stage t(170)",1.95,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C1.P,"Table S13: p, two-stage P",0.053,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C1.hb,"Table S13: p, hierarchical population difference",1.10,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C1.lo,"Table S13: p, hierarchical 95% credible interval, lower",-0.16,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C1.hi,"Table S13: p, hierarchical 95% credible interval, upper",2.52,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C2.b,"Table S13: q, two-stage difference (blame minus praise)",20.45,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C2.t,"Table S13: q, two-stage t(170)",2.84,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C2.P,"Table S13: q, two-stage P",0.005,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C2.hb,"Table S13: q, hierarchical population difference",1.49,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C2.lo,"Table S13: q, hierarchical 95% credible interval, lower",-2.20,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C2.hi,"Table S13: q, hierarchical 95% credible interval, upper",5.00,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C3.b,"Table S13: alpha, two-stage difference (blame minus praise)",0.02,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C3.t,"Table S13: alpha, two-stage t(170)",0.32,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C3.P,"Table S13: alpha, two-stage P",0.75,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C3.hb,"Table S13: alpha, hierarchical population difference",-0.08,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C3.lo,"Table S13: alpha, hierarchical 95% credible interval, lower",-0.18,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C3.hi,"Table S13: alpha, hierarchical 95% credible interval, upper",0.02,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C4.b,"Table S13: beta, two-stage difference (blame minus praise)",0.23,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C4.t,"Table S13: beta, two-stage t(170)",2.05,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C4.P,"Table S13: beta, two-stage P",0.042,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C4.hb,"Table S13: beta, hierarchical population difference",0.35,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C4.lo,"Table S13: beta, hierarchical 95% credible interval, lower",0.19,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C4.hi,"Table S13: beta, hierarchical 95% credible interval, upper",0.49,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C5.b,"Table S13: theta, two-stage difference (blame minus praise)",-0.01,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C5.t,"Table S13: theta, two-stage t(170)",-0.42,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C5.P,"Table S13: theta, two-stage P",0.68,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C5.hb,"Table S13: theta, hierarchical population difference",-0.03,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C5.lo,"Table S13: theta, hierarchical 95% credible interval, lower",-0.09,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C5.hi,"Table S13: theta, hierarchical 95% credible interval, upper",0.04,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C6.b,"Table S13: tau (r), two-stage difference (blame minus praise)",0.66,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C6.t,"Table S13: tau (r), two-stage t(170)",0.80,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C6.P,"Table S13: tau (r), two-stage P",0.42,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C6.hb,"Table S13: tau (r), hierarchical population difference",0.38,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C6.lo,"Table S13: tau (r), hierarchical 95% credible interval, lower",-0.83,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C6.hi,"Table S13: tau (r), hierarchical 95% credible interval, upper",1.98,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.C0.n,Table S13: parameters whose hierarchical 95% credible interval excludes zero (only beta),1,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.theta.hier,"Condition Test, theta, hier: correlation of the estimated with the true difference",0.89,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K2.theta.hier,"Condition Test, theta, hier: slope",0.86,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.beta.hier,"Condition Test, beta, hier: correlation",0.75,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K2.beta.hier,"Condition Test, beta, hier: slope",0.61,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.q.hier,"Condition Test, q, hier: correlation",0.92,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K2.q.hier,"Condition Test, q, hier: slope",0.15,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.q.jags,"Condition Test, q, jags: correlation",0.91,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K2.q.jags,"Condition Test, q, jags: slope",2.5,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K3.q.jags,"Condition Test, q, jags: root mean squared error",18.8,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K3.q.hier,"Condition Test, q, hier: root mean squared error",8.4,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.alpha.hier,"Condition Test, alpha, hier: correlation (SI: r = .6-.77 for all three approaches)",0.60,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.alpha.ml,"Condition Test, alpha, ml: correlation (SI: r = .6-.77 for all three approaches)",0.77,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.p.hier,"Condition Test, p, hier: correlation",0.74,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.r.jags,"Condition Test, tau (r), jags: correlation",0.72,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.r.ml,"Condition Test, tau (r), ml: correlation",0.85,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K2.r.jags,"Condition Test, tau (r), jags: slope",3.0,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K2.r.ml,"Condition Test, tau (r), ml: slope",5.5,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.r.hier,"Condition Test, tau (r), hier: correlation",0.00,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.beta.jags,"Condition Test, beta, jags: correlation",-0.09,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K1.beta.ml,"Condition Test, beta, ml: correlation",-0.94,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K4.hier,"Condition Test, permuted labels, hier: tests declaring a difference (of 24)",0,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K4.ml,"Condition Test, permuted labels, ml: tests declaring a difference (of 24)",0,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K4.jags,"Condition Test, permuted labels, jags: tests declaring a difference (of 24)",1,"Supplementary Information: condition differences (Table S13, Condition Test)"
+5.K5.1,"Condition Test, permuted labels, jags: P of the one test declaring a difference (q)",0.045,"Supplementary Information: condition differences (Table S13, Condition Test)"

@@ -1,0 +1,119 @@
+Shrinkage of extreme individuals in hierarchical N.3: winsorised truth (w) and raw ML truth (ml); normal vs multivariate-t population (see sim_n3_analyze2.R).
+Scale: raw for w; signed log (sign(x) log(1+|x|)) for ml, except lratio (raw). extremes_kept 1 = extremes recovered at full size, < 1 = shrunk toward the middle.
+
+==== w_normal: divergences 109, max-treedepth hits 889, max R-hat 1.038, min bulk ESS 184
+ quantity             method  n spearman    slope extremes_kept est_low10
+    Rlife       hierarchical 86     0.97     0.04          0.98      2.65
+    Rlife ML per participant 86     0.97 34442.71          1.32      2.66
+    Rresp       hierarchical 86     0.96     0.19          0.37     -0.83
+    Rresp ML per participant 86     0.96     6.13          0.99     -1.61
+   lratio       hierarchical 86     0.99     0.73          0.77     -2.79
+   lratio ML per participant 86     0.95     1.08          0.87     -5.05
+     sens       hierarchical 86     0.96     0.04          0.82      1.75
+     sens ML per participant 86     0.97 33757.94          1.36      1.73
+        r       hierarchical 86     0.88      0.7          0.89      0.19
+        r ML per participant 86      0.9     1.72          1.04      0.11
+ true_low10  est_high10 true_high10 sd_ratio cover_all cover_top10
+       2.71       97.29     1309.13     0.05      0.91        0.78
+       2.71 55019051.95     1309.13 38470.35      <NA>        <NA>
+      -0.62       20.97        59.7     0.33      0.84        0.22
+      -0.62      241.08        59.7     8.97      <NA>        <NA>
+      -3.11        1.52        2.39      0.8       0.8        0.56
+      -3.11        1.72        2.39     1.46      <NA>        <NA>
+       1.79       39.32      534.57     0.05      0.94        0.78
+       1.79 22117719.69      534.57 37774.97      <NA>        <NA>
+          0         5.1        6.83     0.79      0.81        0.78
+          0       11.09        6.83     2.64      <NA>        <NA>
+Truth, 5/50/95%:
+    Rlife Rresp lratio  sens    r
+5%   3.12 -0.93  -3.07  1.91 0.00
+50% 11.28  8.38  -0.28  4.85 0.57
+95% 28.25 46.64   1.66 11.23 6.24
+
+==== w_t: divergences 159, max-treedepth hits 1833, max R-hat 1.140, min bulk ESS 22; nu median 10.5 [4.2, 35.6]
+ quantity             method  n spearman    slope extremes_kept est_low10
+    Rlife       hierarchical 86     0.97     0.05          0.95      2.65
+    Rlife ML per participant 86     0.97 34442.71          1.32      2.66
+    Rresp       hierarchical 86     0.96      0.2          0.41     -0.83
+    Rresp ML per participant 86     0.96     6.13          0.99     -1.61
+   lratio       hierarchical 86     0.99     0.74          0.79     -2.86
+   lratio ML per participant 86     0.95     1.08          0.87     -5.05
+     sens       hierarchical 86     0.96     0.05          0.82      1.75
+     sens ML per participant 86     0.97 33757.94          1.36      1.73
+        r       hierarchical 86      0.9      0.7          0.88      0.17
+        r ML per participant 86      0.9     1.72          1.04      0.11
+ true_low10  est_high10 true_high10 sd_ratio cover_all cover_top10
+       2.71      117.51     1309.13     0.06      0.94        0.89
+       2.71 55019051.95     1309.13 38470.35      <NA>        <NA>
+      -0.62       21.58        59.7     0.33      0.81        0.22
+      -0.62      241.08        59.7     8.97      <NA>        <NA>
+      -3.11        1.54        2.39     0.81      0.78        0.56
+      -3.11        1.72        2.39     1.46      <NA>        <NA>
+       1.79       47.57      534.57     0.06      0.95        0.89
+       1.79 22117719.69      534.57 37774.97      <NA>        <NA>
+          0        5.13        6.83      0.8      0.79        0.78
+          0       11.09        6.83     2.64      <NA>        <NA>
+Truth, 5/50/95%:
+    Rlife Rresp lratio  sens    r
+5%   3.12 -0.93  -3.07  1.91 0.00
+50% 11.28  8.38  -0.28  4.85 0.57
+95% 28.25 46.64   1.66 11.23 6.24
+
+==== ml_normal: divergences 105, max-treedepth hits 99, max R-hat 1.014, min bulk ESS 153
+ quantity             method  n spearman slope extremes_kept est_low10
+    Rlife       hierarchical 86     0.97  0.32          0.93      0.78
+    Rlife ML per participant 86     0.97  1.17          1.01      0.83
+    Rresp       hierarchical 86     0.95  0.74          0.96     -0.88
+    Rresp ML per participant 86     0.97  1.13          1.09     -1.58
+   lratio       hierarchical 85     0.98  0.55          0.92        -3
+   lratio ML per participant 85     0.96  1.02          0.92     -4.32
+     sens       hierarchical 86     0.95  0.25          0.93      0.97
+     sens ML per participant 86     0.95  1.19          1.03      0.97
+        r       hierarchical 86      0.9  0.79          0.93      0.13
+        r ML per participant 86     0.91  1.01             1      0.03
+ true_low10 est_high10 true_high10 sd_ratio cover_all cover_top10
+       0.69       3.91        6.14     0.41      0.87        0.67
+       0.69       7.09        6.14     1.21      <NA>        <NA>
+      -0.83       2.72        4.02     0.83      0.84        0.78
+      -0.83        4.2        4.02     1.19      <NA>        <NA>
+       -4.3        1.7        2.08     0.66      0.89        0.78
+       -4.3       1.93        2.08      1.1      <NA>        <NA>
+       0.96       3.13        5.43      0.3      0.87        0.78
+       0.96       6.36        5.43     1.23      <NA>        <NA>
+          0       2.24        2.62     0.85      0.79        0.78
+          0       2.68        2.62     1.04      <NA>        <NA>
+Truth, 5/50/95%:
+    Rlife Rresp lratio  sens    r
+5%   1.15 -0.88  -3.20  1.91 0.00
+50% 11.49  7.79  -0.34  4.79 0.57
+95% 28.25 35.35   1.74 21.22 6.24
+
+==== ml_t: divergences 485, max-treedepth hits 438, max R-hat 1.059, min bulk ESS 79; nu median 4.7 [2.6, 12.3]
+ quantity             method  n spearman slope extremes_kept est_low10
+    Rlife       hierarchical 86     0.97  0.37          0.92      0.83
+    Rlife ML per participant 86     0.97  1.17          1.01      0.83
+    Rresp       hierarchical 86     0.96  0.77          0.96      -0.9
+    Rresp ML per participant 86     0.97  1.13          1.09     -1.58
+   lratio       hierarchical 85     0.98  0.59           0.9     -3.14
+   lratio ML per participant 85     0.96  1.02          0.92     -4.32
+     sens       hierarchical 86     0.95  0.31          0.93      0.97
+     sens ML per participant 86     0.95  1.19          1.03      0.97
+        r       hierarchical 86     0.91  0.86          0.92      0.14
+        r ML per participant 86     0.91  1.01             1      0.03
+ true_low10 est_high10 true_high10 sd_ratio cover_all cover_top10
+       0.69       4.12        6.14     0.44       0.9        0.89
+       0.69       7.09        6.14     1.21      <NA>        <NA>
+      -0.83       2.86        4.02     0.84      0.88        0.78
+      -0.83        4.2        4.02     1.19      <NA>        <NA>
+       -4.3        1.7        2.08     0.68      0.91        0.89
+       -4.3       1.93        2.08      1.1      <NA>        <NA>
+       0.96       3.44        5.43     0.37      0.93           1
+       0.96       6.36        5.43     1.23      <NA>        <NA>
+          0       2.42        2.62     0.92      0.81           1
+          0       2.68        2.62     1.04      <NA>        <NA>
+Truth, 5/50/95%:
+    Rlife Rresp lratio  sens    r
+5%   1.15 -0.88  -3.20  1.91 0.00
+50% 11.49  7.79  -0.34  4.79 0.57
+95% 28.25 35.35   1.74 21.22 6.24
+

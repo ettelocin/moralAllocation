@@ -1,0 +1,3 @@
+model,subset,param_csv
+addm_2theta_att_full_stan,recovery,ddm/estimates/addm_2theta_att_full_stan_param_ests.csv
+static_DDM_full_stan,recovery,ddm/estimates/static_DDM_full_stan_param_ests.csv

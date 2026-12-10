@@ -1,0 +1,5 @@
+Built 2026-10-31 12:30:49 by strategy/build_final_estimates_nophi.R
+36 models x 172 participants, all 351 recorded trials, JAGS. The 18 additive models are fitted WITHOUT the sensitivity parameter phi (not identified there; only phi*p, phi*q, phi*r matter); the 18 product models keep phi.
+Additive models: pass 1 (6 chains, dispersed starts, burn-in 1,000, 5,000 samples per chain), reruns with informed starts (a pilot of 24 chains with 1,000 draws finds the better mode, then 6 or 12 final chains started there; chains more than 10 deviance units above the best dropped, at least 3 kept).
+Product models: the unchanged earlier final fits (strategy/archive_with_phi/estimates_final).
+Fits by source: no-phi pass 1 (6 chains) 1840; no-phi rerun (informed start, 6 chains) 218; no-phi rerun 2 (informed start, 12 chains) 6; original 1788; rerun pass 1 168; rerun pass 2 108; theta refit pass 1 (informed-start pilot, 6 chains) 2059; theta refit rerun (informed start) 5.

@@ -1,0 +1,11 @@
+"family","gen","n_datasets","static_DDM_null_stan","static_DDM_vonly_stan","static_DDM_zonly_stan","static_DDM_full_stan","addm_1theta_stan_full","addm_2theta_att_full_stan","tddm_life_later_stan","tddm_prob_later_stan","correct","correct_by_gt2","median_margin"
+"preselection","static_DDM_null_stan",40,0.8,0.15,0.05,0,NA,NA,NA,NA,0.8,0.125,1.28039517927823
+"preselection","static_DDM_vonly_stan",40,0.55,0.3,0.075,0.075,NA,NA,NA,NA,0.3,0.1,-1.199540664447
+"preselection","static_DDM_zonly_stan",40,0.5,0.075,0.325,0.1,NA,NA,NA,NA,0.325,0.025,-1.19062941951643
+"preselection","static_DDM_full_stan",40,0.35,0.275,0.15,0.225,NA,NA,NA,NA,0.225,0.175,-1.5442839828134
+"attention","static_DDM_full_stan",40,NA,NA,NA,0.875,0.025,0.1,NA,NA,0.875,0.025,1.2969584208173
+"attention","addm_1theta_stan_full",40,NA,NA,NA,0.25,0.525,0.225,NA,NA,0.525,0.025,0.0814321612783715
+"attention","addm_2theta_att_full_stan",40,NA,NA,NA,0.225,0.5,0.275,NA,NA,0.275,0.075,-0.58562794684542
+"timing","static_DDM_full_stan",20,NA,NA,NA,0.65,NA,NA,0.15,0.2,0.65,0,0.983939214813972
+"timing","tddm_life_later_stan",20,NA,NA,NA,0.65,NA,NA,0.15,0.2,0.15,0.1,-1.43921872813502
+"timing","tddm_prob_later_stan",20,NA,NA,NA,0.35,NA,NA,0,0.65,0.65,0.4,0.663863630489573

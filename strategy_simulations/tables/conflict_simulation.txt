@@ -1,0 +1,56 @@
+participants 172 
+
+=== task range: L 3 to 19 years, R 0.05 to 0.95; 2000 conflict trials x 172 participants
+           disagree mean_abs_dP
+N.3 vs N.0      5.1         5.1
+N.3 vs N.1      3.8         3.8
+N.1 vs N.0      3.0         2.7
+share of choices of the higher-L candidate (%), by mean L of the pair (terciles) 
+        N.0  N.1  N.3
+low    51.5 55.8 56.5
+middle 68.1 67.8 68.1
+high   53.8 50.9 51.5
+share of choices of the higher-L candidate (%), by mean R of the pair (terciles) 
+        N.0  N.1  N.3
+low    60.7 61.0 59.2
+middle 50.8 51.3 51.3
+high   61.9 62.2 65.6
+
+=== extended range: L 1 to 40 years, R 0.01 to 0.99; 2000 conflict trials x 172 participants
+           disagree mean_abs_dP
+N.3 vs N.0      8.4         8.1
+N.3 vs N.1      3.6         3.5
+N.1 vs N.0      7.3         6.8
+share of choices of the higher-L candidate (%), by mean L of the pair (terciles) 
+        N.0  N.1  N.3
+low    68.8 69.7 70.0
+middle 82.4 77.3 77.3
+high   70.8 60.7 61.1
+share of choices of the higher-L candidate (%), by mean R of the pair (terciles) 
+        N.0  N.1  N.3
+low    76.4 71.8 70.0
+middle 68.8 63.7 63.5
+high   76.7 72.1 74.8
+
+2. extra years of L that offset 25 percentage points less R (median parameters); other candidate B has R = 0.5 and A has R = 0.25
+              N.0  N.1  N.3
+B = 2 years  3.72 1.41 1.45
+B = 5 years  3.72 1.94 2.00
+B = 10 years 3.72 2.50 2.59
+B = 20 years 3.72 3.25 3.37
+B = 30 years 3.72 3.79 3.94
+B = 40 years 3.72 4.23 4.40
+
+the same for R: extra years that offset a 25-point lower R at B's R = 0.9, 0.5, 0.3 (B at 10 years)
+              N.0 N.1  N.3
+R of B = 0.9 3.72 2.5 2.13
+R of B = 0.5 3.72 2.5 2.59
+R of B = 0.3 3.72 2.5 2.02
+
+3. panel data for Fig. 2b
+responsibility shortfall (points) at which the higher-L candidate stops being preferred (P < 0.5):
+ Blame (Fitted) Praise Baseline         Shift q 
+             40              54              50 
+probability of choosing the higher-L candidate at a 20-point shortfall:
+ Blame (Fitted) Praise Baseline         Shift q 
+          0.713           0.759           0.729 

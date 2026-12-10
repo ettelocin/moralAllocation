@@ -1,0 +1,49 @@
+# Model RA5 WITHOUT the sensitivity phi (strategy/make_models_nophi.R, derived from strategy/models/kidney_decisions_IND_RA5.txt).
+# The choice probability depended on phi only through phi*p, phi*q, phi*r, so phi was removed and p, q, r now stand for those products;
+# their prior ranges are the original ranges times 5, the original upper bound of phi.
+# Reference-point model: weight PR^beta / (PR^beta + theta^beta), WITHOUT the exponent 1/beta that the earlier file had (strategy/make_models_nophi.R; Table S2 is the intended definition).
+# Fits kidney decisions
+
+model
+
+{
+
+	for (j in 1:numSubject) #Subject-loop
+
+	{		
+		# We put group-level normal's on the individual parameters
+
+        le[j] ~ dunif(-19,19) #T(-18,18)
+        pct[j] ~ dunif(-0.99,0.99) #T(-0.99,0.99)
+
+        beta[j] ~ dunif(0,5)
+        theta[j] ~ dunif(0,1)
+
+        p[j]    ~ dunif(0,50)
+        q[j]    ~ dunif(0,500)
+
+        r[j]     ~ dunif(0,50)
+
+   		for (i in 1:numTrials) #Loop over trials
+
+   		{
+                # subjective probability of outcomes 2 in person A
+                wxa[i,j] <- pow((choiceAvb[i,j]),beta[j])/(pow(choiceAvb[i,j],beta[j])+pow(theta[j],beta[j]))
+
+                # overall subjective value of person A 
+      			Vfa[i,j]  <- p[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])*choiceAva[i,j] + q[j]*step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])*wxa[i,j] + pApreSlct[i,j]*r[j]
+
+                # subjective probability of outcomes 2 in person B
+                wxb[i,j] <- pow((choiceBvb[i,j]),beta[j])/(pow(choiceBvb[i,j],beta[j])+pow(theta[j],beta[j]))
+
+                # overall subjective value of person B
+      			Vfb[i,j]  <- p[j]*step(choiceBva[i,j]-choiceAva[i,j]-le[j])*choiceBva[i,j] + q[j]*step(choiceBvb[i,j] - choiceAvb[i,j] - pct[j])*wxb[i,j] + pBpreSlct[i,j]*r[j]
+
+                # convert values into choice probabilities
+                binval[i,j] <- (1)/(1+exp(Vfb[i,j]-Vfa[i,j]))
+                choicedata[i,j] ~ dbern(binval[i,j])  
+                prdkdata[i,j] ~ dbern(binval[i,j])  
+
+   		}
+ 	}   
+}

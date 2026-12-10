@@ -1,0 +1,1571 @@
+paper results
+Generated: 2026-12-09 13:57:10
+RUN_FITS = 0, SMOKE_TEST = 0, SEED = 20261011
+
+Line format: [id] label | computed value | manuscript value | match? | source
+  match?  YES / NO (within rounding of the manuscript value), MISSING IN DOCX (value garbled or absent in
+          the docx), NOT RUN: reason, or "no manuscript value".
+  source  ANALYSIS       the specification follows the Methods
+          DATA           counted or computed directly from the raw data files
+          DOCUMENT       read from a document or model file
+          RECONSTRUCTED  computed from the manuscript's description of the analysis
+          GUESS          the description leaves the specification open
+Manuscript values come from MANUSCRIPT_VALUES.csv (manuscript and supplement; the choice-regression rows (1.xx) follow the current manuscript).
+P values are printed exactly, with exponents.
+
+DATA POLICY: every analysis in Sections 0 to 7 runs on trial and dwell data built from the raw files
+(task record and eye-tracker samples) by pv1_build_trials.m.
+TRIAL SETS: the DDMs and all other analyses use the exclusion table (312 trials per participant on average). The strategy models use all 351 recorded trials per participant (cfg.strategyFits) because only those fits carry the stuck-chain refits.
+DDM ESTIMATES: fitted to the raw-derived data (ddm/fit_ddms.R, files in .\ddm\estimates).
+
+==============================================================================
+SECTION 0. SETUP, DATA LOADING, EXCLUSIONS
+==============================================================================
+    All counts in this section come from the raw files. Trial data: pv1_build_trials.m (see the data policy at the top).
+
+--- Participants recruited, excluded, retained ---
+[0.01] Participants recruited (total) | 173 | 173 | YES | DATA
+[0.02] Participants recruited (blameworthy) | 87 | 87 | YES | DATA
+[0.03] Participants recruited (praiseworthy) | 86 | 86 | YES | DATA
+[0.04] Participants excluded before behavioural analyses (rule: tracker fixations on fewer than 176 of the recorded trials) | 1 | 1 | YES | DATA
+    Excluded: participant 157 (B0160, praise). Behavioural trials recorded: 351. Trials with any tracker fixation: 61.
+[0.05] Excluded participant: trials with any tracker fixation (manuscript says trials completed) | 61 | 61 | YES | DATA
+[0.05b] Excluded participant: behavioural trials recorded | 351 | n/a | no manuscript value | DATA
+    Fewest trials with tracker fixations among the participants kept: [230 233 236 239 250].
+[0.06] Final N for behavioural and eye-tracking analyses | 172 | 172 | YES | DATA
+[0.07] Final N, blameworthy | 87 | n/a | no manuscript value | DATA
+[0.08] Final N, praiseworthy | 85 | n/a | no manuscript value | DATA
+
+--- Task design (Methods: Allocation task), from all recorded trials of the retained participants (raw files) ---
+[0.30] Life expectancy after transplant: minimum (years) | 3 | 3 | YES | DATA
+[0.31] Life expectancy after transplant: maximum (years) | 19 | 19 | YES | DATA
+[0.32] Responsibility: minimum (%) (as recorded in the raw files (probA, probB)) | 0 | 0 | YES | DATA
+[0.33] Responsibility: maximum (%) | 100 | 100 | YES | DATA
+[0.34] Trials with a previously selected candidate (%) (13932 of 60372 recorded trials; 22.88% of the 58214 non-catch trials; 22.68% of the 53661 retained trials) | 23.0769 | 23 | YES | DATA
+    Life expectancy values in the raw files: [3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19].
+    Responsibility values in the raw files run from 0 to 100 (101 distinct values).
+
+--- Process-model sample: per-participant logistic filter (on the raw-derived trials) ---
+[0.13] Participants excluded from process models | 11 | 11 | YES | ANALYSIS
+[0.14] Final N for process models (rule: both slopes P < 0.2) | 161 | 161 | YES | ANALYSIS
+[0.15] Final N for process models (blameworthy) | 81 | 81 | YES | ANALYSIS
+[0.16] Final N for process models (praiseworthy) | 80 | 80 | YES | ANALYSIS
+[0.16b] N under the stricter rule that the script defines and then overwrites (P < 0.2 and slope >= 0; blame 79, praise 67) | 146 | n/a | no manuscript value | ANALYSIS
+    Degrees of freedom of 170 in the manuscript (Table 2 comparisons, t(170)) correspond to N = 172, not 161.
+
+--- Trials removed and retained ---
+    Rules applied to the raw files (Methods): response time > 15 s or < 0.5 s; left + right dwell time < 25% of the response time.
+    Added rule, not in the Methods: catch trials are removed from every analysis (cfg.excl.catchTrials).
+[0.09] Trials per participant in the raw files (min 351, max 351) | 351 | 351 | YES | DATA
+[0.10] Percent of trials removed (53661 retained of 60372 recorded by 172 participants) | 11.1161 | 11.1 | YES | DATA
+[0.10b] Percent of trials removed, counting the excluded participant in the denominator | 11.6299 | n/a | no manuscript value | DATA
+[0.10c] Percent of non-catch trials removed by the response-time and dwell rules (53661 retained of 58214 non-catch trials) | 7.82114 | n/a | no manuscript value | DATA
+[0.11] Mean retained trials per participant (N = 172) | 311.983 | 312.0 | YES | DATA
+[0.12] SD retained trials per participant (min 91, max 340) | 39.239 | 39.2 | YES | DATA
+    Consistency check on the manuscript: 5.85% removed would leave 330.5 trials per participant; its 324.6 retained implies 7.52% removed.
+    The counts 0.22 to 0.26 are over the trials that are not removed as catch trials.
+[0.22] Removed trials with response time > 15 s | 988 | n/a | no manuscript value | DATA
+[0.23] Removed trials with response time < 0.5 s | 385 | n/a | no manuscript value | DATA
+[0.24] Removed by the dwell rule with a valid response time: no tracker fixation in the trial | 1055 | n/a | no manuscript value | DATA
+[0.25] Removed by the dwell rule with a valid response time: fixations present, dwell below 25% | 2125 | n/a | no manuscript value | DATA
+[0.26] Removed for another reason (no valid choice recorded) | 0 | n/a | no manuscript value | DATA
+[0.27] Retained trials: smallest left + right dwell share of the response time | 0.250032 | n/a | no manuscript value | DATA
+[0.28] Catch trials among the retained trials (2158 catch trials recorded, 1985 of them pass the response-time and dwell rules; removed: 2158 (cfg.excl.catchTrials = 1; the Methods do not mention catch trials)) | 0 | n/a | no manuscript value | DATA
+
+--- Demographics (from the raw CSV headers) ---
+    Invalid age entry: participant 42 (B0100) has Age = 1824 in the raw CSV and in the file name.
+[0.17] Age mean, invalid entries left out (N = 172) | 25.2907 | 25.29 | YES | DATA
+[0.18] Age SD, invalid entries left out | 6.04731 | 6.05 | YES | DATA
+[0.19] Age minimum | 18 | 18 | YES | DATA
+[0.20] Age maximum | 50 | 50 | YES | DATA
+[0.21] Percent female (N = 173) | 69.3642 | 69.36 | YES | DATA
+
+==============================================================================
+SECTION 1. CHOICES AND GAZE REFLECT BOTH ATTRIBUTES AND PRIOR SELECTION, REGARDLESS OF FRAMING
+==============================================================================
+
+--- Basic full mixed-effects logistic regression without condition terms: choice is driven by both attributes and by preselection ---
+    choseL ~ dL + dR + preSelect, random intercept and slopes by participant; pooled over the two framing conditions.
+    dL, dR = left minus right life expectancy (years) and responsibility (percentage points); preselection +1 left, -1 right, 0 none.
+[1.B0] Choice regression: beta intercept [basic, no condition terms] (N = 53661 trials, 172 participants; random effects (1 + lifeLR + probLR + preSelectLR | SubjectNumber); no condition terms; no convergence warnings) | 0.00325287 | n/a | no manuscript value | RECONSTRUCTED
+[1.B0se] Choice regression: SE intercept [basic, no condition terms] | 0.0161135 | n/a | no manuscript value | RECONSTRUCTED
+[1.B0z] Choice regression: z intercept [basic, no condition terms] | 0.201873 | n/a | no manuscript value | RECONSTRUCTED
+[1.B0p] Choice regression: P intercept [basic, no condition terms] | 8.400e-01 | n/a | no manuscript value | RECONSTRUCTED
+[1.B1] Choice regression: beta life expectancy difference [basic, no condition terms] (per year) | 0.625136 | 0.625 | YES | RECONSTRUCTED
+[1.B1se] Choice regression: SE life expectancy difference [basic, no condition terms] | 0.0356593 | n/a | no manuscript value | RECONSTRUCTED
+[1.B1z] Choice regression: z life expectancy difference [basic, no condition terms] | 17.5308 | n/a | no manuscript value | RECONSTRUCTED
+[1.B2] Choice regression: P life expectancy difference [basic, no condition terms] | 8.338e-69 | n/a | no manuscript value | RECONSTRUCTED
+[1.B3] Choice regression: beta responsibility difference [basic, no condition terms] (per percentage point) | 0.0742648 | 0.074 | YES | RECONSTRUCTED
+[1.B3se] Choice regression: SE responsibility difference [basic, no condition terms] | 0.00428944 | n/a | no manuscript value | RECONSTRUCTED
+[1.B3z] Choice regression: z responsibility difference [basic, no condition terms] | 17.3134 | n/a | no manuscript value | RECONSTRUCTED
+[1.B4] Choice regression: P responsibility difference [basic, no condition terms] | 3.727e-67 | n/a | no manuscript value | RECONSTRUCTED
+[1.B5] Choice regression: beta preselection [basic, no condition terms] | 1.29393 | 1.29 | YES | RECONSTRUCTED
+[1.B5se] Choice regression: SE preselection [basic, no condition terms] | 0.150851 | n/a | no manuscript value | RECONSTRUCTED
+[1.B5z] Choice regression: z preselection [basic, no condition terms] | 8.57756 | n/a | no manuscript value | RECONSTRUCTED
+[1.B6] Choice regression: P preselection [basic, no condition terms] | 9.691e-18 | n/a | no manuscript value | RECONSTRUCTED
+[1.B7] Odds ratio for choosing the preselected candidate [basic, no condition terms] (exp(beta_preselection)) | 3.6471 | 3.6 | YES | RECONSTRUCTED
+[1.B8] AIC [basic, no condition terms] | 33850.5 | 33850.5 | YES | RECONSTRUCTED
+
+--- Figure 1 ---
+[1.61] Fig. 1a: mean probability of choosing the preselected candidate, Blameworthy (N = 87, SD = 0.1202) | 0.685466 | n/a | no manuscript value | ANALYSIS
+[1.62] Fig. 1a: mean probability of choosing the preselected candidate, Praiseworthy (N = 85, SD = 0.1361) | 0.675413 | n/a | no manuscript value | ANALYSIS
+    Figure written: paper_figs\fig1_gaze (.pdf and .png). Panel a is plot_hist_preselect; panel b is plot_hist_gaze_preselect (its statistics are in Section 4).
+    The choice curves are written separately as paper_figs\choice_curves (.pdf and .png).
+    Colours: green = blameworthy, orange = praiseworthy.
+
+==============================================================================
+SECTION 2. FRAMING CHANGES HOW ATTENTION GATES INFORMATION
+==============================================================================
+
+--- Dwell proportions on life expectancy vs responsibility ---
+    Dwells are built from the raw eye-tracker data (pv1_build_trials.m). Proportion = time in dwells on the attribute
+    (both candidates) divided by the response time, per trial.
+[2.01] Dwell proportion on life expectancy: mean (%) (share of response time over 53661 trials of 172 participants, raw-derived dwells) | 29.6974 | 29.7 | YES | RECONSTRUCTED
+[2.02] Dwell proportion on life expectancy: SD (%) (across trials) | 15.1559 | 15.2 | YES | RECONSTRUCTED
+[2.03] Dwell proportion on responsibility: mean (%) | 27.5555 | 27.6 | YES | RECONSTRUCTED
+[2.04] Dwell proportion on responsibility: SD (%) (across trials) | 14.9331 | 14.9 | YES | RECONSTRUCTED
+[2.05] Life expectancy vs responsibility dwell: t (paired t test on participant means) | 2.70868 | 2.71 | YES | RECONSTRUCTED
+[2.06] Life expectancy vs responsibility dwell: df | 171 | 171 | YES | RECONSTRUCTED
+[2.07] Life expectancy vs responsibility dwell: P | 7.442e-03 | 0.007 | YES | RECONSTRUCTED
+[2.08] Condition effect on life expectancy dwell proportion: beta (lmer(dwell proportion ~ condition + (1 | participant)), trial level) | 0.00881041 | n/a | no manuscript value | RECONSTRUCTED
+[2.09] Condition effect on life expectancy dwell proportion: P | 4.034e-01 | n/a | no manuscript value | RECONSTRUCTED
+[2.10] Condition effect on responsibility dwell proportion: beta (lmer(dwell proportion ~ condition + (1 | participant)), trial level) | 4.73109e-05 | n/a | no manuscript value | RECONSTRUCTED
+[2.11] Condition effect on responsibility dwell proportion: P | 9.963e-01 | n/a | no manuscript value | RECONSTRUCTED
+[2.01s] Dwell proportion on life expectancy: mean of participant means (%) | 29.3817 | n/a | no manuscript value | RECONSTRUCTED
+[2.02s] Dwell proportion on life expectancy: SD across participants (%) | 6.89793 | n/a | no manuscript value | RECONSTRUCTED
+[2.03s] Dwell proportion on responsibility: mean of participant means (%) | 27.4393 | n/a | no manuscript value | RECONSTRUCTED
+[2.04s] Dwell proportion on responsibility: SD across participants (%) | 6.65242 | n/a | no manuscript value | RECONSTRUCTED
+
+--- Attentional discount theta by condition (two-theta aDDM), Welch t, blame minus praise ---
+    Participants: those kept by the process-model filter (N = 161: blame 81, praise 80).
+[2.20] Theta life expectancy by condition: Welch t (blame N = 81, M = 0.6729, SD = 0.1961; praise N = 80, M = 0.7988, SD = 0.1713) | -4.33737 | -4.34 | YES | RECONSTRUCTED
+[2.21] Theta life expectancy by condition: df | 156.7 | 156.7 | YES | RECONSTRUCTED
+[2.22] Theta life expectancy by condition: P | 2.572e-05 | 3e-5 | YES | RECONSTRUCTED
+[2.23] Theta responsibility by condition: Welch t (blame N = 81, M = 0.7277, SD = 0.1557; praise N = 80, M = 0.7311, SD = 0.1817) | -0.126681 | -0.13 | YES | RECONSTRUCTED
+[2.24] Theta responsibility by condition: df | 154.8 | 154.8 | YES | RECONSTRUCTED
+[2.25] Theta responsibility by condition: P | 8.994e-01 | 0.90 | YES | RECONSTRUCTED
+    Figure written: paper_figs\fig2_theta (.pdf and .png). Panel a = theta life expectancy, panel b = theta responsibility.
+    This is Fig. 2 in the manuscript.
+    Points and bars use ggplot2::mean_se (mean and standard error).
+
+--- Strategy-model attribute weights by condition ---
+    See Section 5, ids 5.40 to 5.48 (rho and q, blame vs praise). They need the JAGS fits.
+
+--- DDM attribute weights by condition (two-theta aDDM drift weights), Welch t, blame minus praise ---
+[2.30] DDM weight on life expectancy by condition: Welch t (blame N = 81, M = 0.1010, SD = 0.0456; praise N = 80, M = 0.1014, SD = 0.0523) | -0.0500833 | -0.05 | YES | RECONSTRUCTED
+[2.31] DDM weight on life expectancy by condition: df | 155.5 | 155.5 | YES | RECONSTRUCTED
+[2.32] DDM weight on life expectancy by condition: P | 9.601e-01 | 0.96 | YES | RECONSTRUCTED
+[2.33] DDM weight on responsibility by condition: Welch t (blame N = 81, M = 0.0151, SD = 0.0053; praise N = 80, M = 0.0122, SD = 0.0106) | 2.21923 | 2.22 | YES | RECONSTRUCTED
+[2.34] DDM weight on responsibility by condition: df | 116 | 116 | YES | RECONSTRUCTED
+[2.35] DDM weight on responsibility by condition: P | 2.842e-02 | 0.028 | YES | RECONSTRUCTED
+    Figure written: paper_figs\figS25_addm_parameters (.pdf and .png), all fitted aDDM parameters by condition.
+
+--- Traditional aDDM vs two-theta aDDM: summed WAIC ---
+[2.40] Traditional aDDM: summed WAIC (161 participants kept by the process-model filter that have both fits; chains 4, iterations 4000) | 213234 | n/a | no manuscript value | RECONSTRUCTED
+[2.41] Two-theta aDDM: summed WAIC (161 participants kept by the process-model filter that have both fits; chains 4, iterations 4000) | 213073 | n/a | no manuscript value | RECONSTRUCTED
+[2.42] Traditional aDDM: summed WAIC, all fitted participants (N = 172) | 222932 | 222932 | YES | RECONSTRUCTED
+[2.43] Two-theta aDDM: summed WAIC, all fitted participants (N = 172) | 222778 | 222778 | YES | RECONSTRUCTED
+    The one-theta model file is a reconstruction (the two-theta file with a single theta). The manuscript totals are
+    lower than those of the other DDMs, which fits the 161-participant sample, so ids 2.40 and 2.41 use that sample.
+
+--- Effect sizes for the aDDM WAIC comparison (161-participant sample) ---
+[2.70] Two-theta vs traditional aDDM: summed WAIC advantage (161 participants kept by the process-model filter that have both fits; chains 4, iterations 4000) | 160.646 | n/a | no manuscript value | ANALYSIS
+[2.70se] Two-theta vs traditional aDDM: SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 75.0509 | n/a | no manuscript value | ANALYSIS
+[2.70z] Two-theta vs traditional aDDM: advantage / SE | 2.14049 | n/a | no manuscript value | ANALYSIS
+[2.70m] Two-theta vs traditional aDDM: mean per-participant WAIC advantage (SD across participants = 5.915, n = 161) | 0.997801 | n/a | no manuscript value | ANALYSIS
+[2.70dz] Two-theta vs traditional aDDM: standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.168695 | n/a | no manuscript value | ANALYSIS
+[2.70pc] Two-theta vs traditional aDDM: participants whose WAIC favours the first model (%) (66 of 161) | 40.9938 | n/a | no manuscript value | ANALYSIS
+[2.71] Traditional aDDM: SE of the summed WAIC (sqrt(n) x SD across participants of the per-participant WAIC) | 3426.35 | n/a | no manuscript value | ANALYSIS
+[2.72] Two-theta aDDM: SE of the summed WAIC (sqrt(n) x SD across participants of the per-participant WAIC) | 3422.37 | n/a | no manuscript value | ANALYSIS
+    Effect sizes (added): standard errors treat participants as the independent units: SE = sqrt(n) x SD across participants of the per-participant WAIC (or of the per-participant difference).
+    Advantage of model A over B = WAIC_B - WAIC_A (positive = A better). dz = mean / SD of the per-participant advantage. Clearly best = WAIC lower by more than 2 than every other model in the set.
+
+--- Supplementary: four attention indices (attribute, Payne, chosen-candidate, default-bias) ---
+    Index definitions and regressions are in pipeline_lib/r/attention_indices.R; it runs on the trial and dwell data built from the raw files, so every line is RECONSTRUCTED.
+[2.50] Attribute index: framing coefficient (Attribute index model on raw-derived dwell data; N = 50107 trials, 172 participants) | -0.00378695 | -0.0038 | YES | RECONSTRUCTED
+[2.51] Attribute index: framing P | 8.180e-01 | 0.818 | YES | RECONSTRUCTED
+[2.52] Attribute index: absolute life expectancy difference coefficient | 0.00419597 | 0.0042 | YES | RECONSTRUCTED
+[2.52p] Attribute index: absolute life expectancy difference P | 1.255e-24 | n/a | no manuscript value | RECONSTRUCTED
+[2.53] Attribute index: absolute responsibility difference coefficient | 0.000142674 | 0.0001 | YES | RECONSTRUCTED
+[2.54] Attribute index: absolute responsibility difference P | 6.027e-02 | 0.060 | YES | RECONSTRUCTED
+[2.55] Payne index: framing coefficient (Payne index model on raw-derived dwell data; N = 49771 trials, 172 participants) | -0.0123135 | -0.0123 | YES | RECONSTRUCTED
+[2.56] Payne index: framing P | 3.275e-01 | 0.327 | YES | RECONSTRUCTED
+[2.57] Payne index: absolute life expectancy difference coefficient | 0.000983773 | 0.0010 | YES | RECONSTRUCTED
+[2.57p] Payne index: absolute life expectancy difference P | 4.125e-03 | n/a | no manuscript value | RECONSTRUCTED
+[2.58] Payne index: absolute responsibility difference coefficient | 0.000229476 | 0.0002 | YES | RECONSTRUCTED
+[2.58p] Payne index: absolute responsibility difference P | 3.083e-04 | n/a | no manuscript value | RECONSTRUCTED
+[2.59] Chosen patient index: framing coefficient (Chosen patient index model on raw-derived dwell data; N = 53661 trials, 172 participants) | 0.0184902 | 0.0185 | YES | RECONSTRUCTED
+[2.60] Chosen patient index: framing P | 4.164e-02 | 0.042 | YES | RECONSTRUCTED
+[2.61] Chosen patient index: life expectancy difference coefficient | -7.36137e-05 | -0.00007 | YES | RECONSTRUCTED
+[2.62] Chosen patient index: life expectancy difference P | 8.385e-01 | 0.838 | YES | RECONSTRUCTED
+[2.63] Chosen patient index: responsibility difference coefficient | 1.84696e-06 | 0.000002 | YES | RECONSTRUCTED
+[2.64] Chosen patient index: responsibility difference P | 9.758e-01 | 0.976 | YES | RECONSTRUCTED
+[2.65] Default bias index: framing coefficient (Default bias index model on raw-derived dwell data; N = 12172 trials, 172 participants) | 0.0118718 | 0.0119 | YES | RECONSTRUCTED
+[2.66] Default bias index: framing P | 5.082e-01 | 0.508 | YES | RECONSTRUCTED
+[2.67] Default bias index: life expectancy difference coefficient | 0.00444039 | 0.0044 | YES | RECONSTRUCTED
+[2.67p] Default bias index: life expectancy difference P | 2.729e-11 | n/a | no manuscript value | RECONSTRUCTED
+[2.68] Default bias index: responsibility difference coefficient | 0.000482218 | 0.0005 | YES | RECONSTRUCTED
+[2.68p] Default bias index: responsibility difference P | 6.637e-05 | n/a | no manuscript value | RECONSTRUCTED
+[2.69.att_idx] Index att_idx: trial-level mean (50107 trials with a value, SD = 0.3661) | 0.0166388 | n/a | no manuscript value | RECONSTRUCTED
+[2.69.payne_idx] Index payne_idx: trial-level mean (49771 trials with a value, SD = 0.3029) | -0.080503 | n/a | no manuscript value | RECONSTRUCTED
+[2.69.chsn_idx] Index chsn_idx: trial-level mean (53661 trials with a value, SD = 0.3672) | 0.0692417 | n/a | no manuscript value | RECONSTRUCTED
+[2.69.preSlt_idx] Index preSlt_idx: trial-level mean (12172 trials with a value, SD = 0.3923) | 0.0728395 | n/a | no manuscript value | RECONSTRUCTED
+    Figure written: paper_figs\figS27_blame_bayesian_attention_correlations (.pdf and .png).
+    Figure written: paper_figs\figS28_praise_bayesian_attention_correlations (.pdf and .png).
+    Figure written: paper_figs\figS30_blame_ddm_attention_correlations (.pdf and .png).
+    Figure written: paper_figs\figS31_praise_ddm_attention_correlations (.pdf and .png).
+
+==============================================================================
+SECTION 3. RESPONSIBILITY INFORMATION ENTERS THE DECISION PROCESS AFTER LIFE EXPECTANCY
+==============================================================================
+
+--- Time-dependent DDMs: summed WAIC (Supplementary Table S3) ---
+[3.01] tDDM 1 baseline: summed WAIC (N = 171 participants with all three fits, participant 166 excluded: tDDM 2 entry time not identified (Supplementary Information, 'Participant exclusion from tDDM'); chains 4, iterations 4000; tDDM 1 as written in the supplement is the full static DDM, so this equals id 4.12 restricted to the same participants (4.12 itself keeps all fitted participants)) | 223221 | 223221 | YES | GUESS
+[3.02] tDDM 2 life expectancy later: summed WAIC (N = 171 participants with all three fits, participant 166 excluded: tDDM 2 entry time not identified (Supplementary Information, 'Participant exclusion from tDDM'); chains 4, iterations 4000) | 223089 | 223089 | YES | GUESS
+[3.03] tDDM 3 responsibility later: summed WAIC (N = 171 participants with all three fits, participant 166 excluded: tDDM 2 entry time not identified (Supplementary Information, 'Participant exclusion from tDDM'); chains 4, iterations 4000) | 222277 | 222277 | YES | GUESS
+    NOTE: participant 166 is excluded from this comparison and from every tDDM 2 result (171 participants, not 172): the entry time of life expectancy is
+    not identified for this participant (longest RT 3.31 s, fitted s at the end of the data; sampler stuck, R-hat about 1e12; reruns fail identically).
+    See the Supplementary Information (Participant exclusion from tDDM). The 161-participant sample does not contain 166.
+
+--- Effect sizes for the tDDM WAIC comparison, and the share of participants best fit by each tDDM ---
+[3.20] tDDM 2 (life expectancy later) vs tDDM 1: summed WAIC advantage (N = 171 participants with all three fits, participant 166 excluded: tDDM 2 entry time not identified (Supplementary Information, 'Participant exclusion from tDDM')) | 132.019 | n/a | no manuscript value | ANALYSIS
+[3.20se] tDDM 2 (life expectancy later) vs tDDM 1: SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 82.0722 | n/a | no manuscript value | ANALYSIS
+[3.20z] tDDM 2 (life expectancy later) vs tDDM 1: advantage / SE | 1.60857 | n/a | no manuscript value | ANALYSIS
+[3.20m] tDDM 2 (life expectancy later) vs tDDM 1: mean per-participant WAIC advantage (SD across participants = 6.276, n = 171) | 0.772039 | n/a | no manuscript value | ANALYSIS
+[3.20dz] tDDM 2 (life expectancy later) vs tDDM 1: standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.12301 | n/a | no manuscript value | ANALYSIS
+[3.20pc] tDDM 2 (life expectancy later) vs tDDM 1: participants whose WAIC favours the first model (%) (54 of 171) | 31.5789 | n/a | no manuscript value | ANALYSIS
+[3.21] tDDM 3 (responsibility later) vs tDDM 1: summed WAIC advantage (N = 171 participants with all three fits, participant 166 excluded: tDDM 2 entry time not identified (Supplementary Information, 'Participant exclusion from tDDM')) | 944.632 | 945 | YES | ANALYSIS
+[3.21se] tDDM 3 (responsibility later) vs tDDM 1: SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 179.114 | 179 | YES | ANALYSIS
+[3.21z] tDDM 3 (responsibility later) vs tDDM 1: advantage / SE | 5.27392 | n/a | no manuscript value | ANALYSIS
+[3.21m] tDDM 3 (responsibility later) vs tDDM 1: mean per-participant WAIC advantage (SD across participants = 13.7, n = 171) | 5.52417 | n/a | no manuscript value | ANALYSIS
+[3.21dz] tDDM 3 (responsibility later) vs tDDM 1: standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.403307 | n/a | no manuscript value | ANALYSIS
+[3.21pc] tDDM 3 (responsibility later) vs tDDM 1: participants whose WAIC favours the first model (%) (76 of 171) | 44.4444 | n/a | no manuscript value | ANALYSIS
+[3.22] tDDM 3 (responsibility later) vs tDDM 2 (life expectancy later): summed WAIC advantage (N = 171 participants with all three fits, participant 166 excluded: tDDM 2 entry time not identified (Supplementary Information, 'Participant exclusion from tDDM')) | 812.614 | 813 | YES | ANALYSIS
+[3.22se] tDDM 3 (responsibility later) vs tDDM 2 (life expectancy later): SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 210.587 | 211 | YES | ANALYSIS
+[3.22z] tDDM 3 (responsibility later) vs tDDM 2 (life expectancy later): advantage / SE | 3.8588 | n/a | no manuscript value | ANALYSIS
+[3.22m] tDDM 3 (responsibility later) vs tDDM 2 (life expectancy later): mean per-participant WAIC advantage (SD across participants = 16.1, n = 171) | 4.75213 | n/a | no manuscript value | ANALYSIS
+[3.22dz] tDDM 3 (responsibility later) vs tDDM 2 (life expectancy later): standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.295089 | n/a | no manuscript value | ANALYSIS
+[3.22pc] tDDM 3 (responsibility later) vs tDDM 2 (life expectancy later): participants whose WAIC favours the first model (%) (104 of 171) | 60.8187 | n/a | no manuscript value | ANALYSIS
+[3.23] tDDM 1: SE of the summed WAIC (sqrt(n) x SD across participants of the per-participant WAIC) | 3708.7 | n/a | no manuscript value | ANALYSIS
+[3.24] tDDM 2: SE of the summed WAIC (sqrt(n) x SD across participants of the per-participant WAIC) | 3702.42 | n/a | no manuscript value | ANALYSIS
+[3.25] tDDM 3: SE of the summed WAIC (sqrt(n) x SD across participants of the per-participant WAIC) | 3762.1 | n/a | no manuscript value | ANALYSIS
+[3.26] tDDM 1 (both attributes from the start): participants best fit by this model (%) (51 of 171 participants, lowest WAIC of 3 models) | 29.8246 | n/a | no manuscript value | ANALYSIS
+[3.26c] tDDM 1 (both attributes from the start): participants clearly best fit (WAIC lower by more than 2 than every other model) (%) (3 of 171) | 1.75439 | 2 | YES | ANALYSIS
+[3.26w] tDDM 1 (both attributes from the start): mean Akaike weight (per participant exp(-delta/2) normalised over the models in the set, then averaged) | 0.222115 | n/a | no manuscript value | ANALYSIS
+[3.27] tDDM 2 (life expectancy later): participants best fit by this model (%) (47 of 171 participants, lowest WAIC of 3 models) | 27.4854 | n/a | no manuscript value | ANALYSIS
+[3.27c] tDDM 2 (life expectancy later): participants clearly best fit (WAIC lower by more than 2 than every other model) (%) (35 of 171) | 20.4678 | 20 | YES | ANALYSIS
+[3.27w] tDDM 2 (life expectancy later): mean Akaike weight (per participant exp(-delta/2) normalised over the models in the set, then averaged) | 0.306566 | n/a | no manuscript value | ANALYSIS
+[3.28] tDDM 3 (responsibility later): participants best fit by this model (%) (73 of 171 participants, lowest WAIC of 3 models) | 42.6901 | n/a | no manuscript value | ANALYSIS
+[3.28c] tDDM 3 (responsibility later): participants clearly best fit (WAIC lower by more than 2 than every other model) (%) (60 of 171) | 35.0877 | 35 | YES | ANALYSIS
+[3.28w] tDDM 3 (responsibility later): mean Akaike weight (per participant exp(-delta/2) normalised over the models in the set, then averaged) | 0.471319 | n/a | no manuscript value | ANALYSIS
+    Effect sizes (added): standard errors treat participants as the independent units: SE = sqrt(n) x SD across participants of the per-participant WAIC (or of the per-participant difference).
+    Advantage of model A over B = WAIC_B - WAIC_A (positive = A better). dz = mean / SD of the per-participant advantage. Clearly best = WAIC lower by more than 2 than every other model in the set.
+
+--- Entry latency of the later attribute ---
+[3.04] Entry latency of responsibility after life expectancy (s): mean (N = 171; posterior mean of |s| per participant, tDDM 3) | 0.40363 | 0.40 | YES | GUESS
+[3.05] Entry latency: SD | 0.435302 | n/a | no manuscript value | GUESS
+[3.06] Entry latency: test against zero, P (one-sample t(170) = 12.125; |s| cannot be negative, so this test is of limited meaning) | 8.824e-25 | n/a | no manuscript value | GUESS
+[3.07] Entry latency of life expectancy in tDDM 2 (s): mean (N = 171, SD = 0.3491) | 0.248721 | n/a | no manuscript value | GUESS
+    The supplement reports the mean latency only. It gives no SD and no test against zero.
+    It is Table 2 in the manuscript and Table S3 in the supplement.
+
+--- Exploratory: is the attribute looked at first the attribute that enters first? (first gaze and entry latency) ---
+[3.08] First gaze: share of trials with responsibility looked at first, mean across participants (N = 171 participants (participant 166 excluded); first dwell on either attribute in the retained trials; exploratory) | 0.489983 | n/a | no manuscript value | GUESS
+[3.09] First gaze: share of trials with responsibility looked at first, SD across participants | 0.0474266 | n/a | no manuscript value | GUESS
+[3.10] First gaze: proportion of participants who look at responsibility first on most trials | 0.426901 | n/a | no manuscript value | GUESS
+[3.11] First gaze and entry-time difference (tDDM 3 minus tDDM 2): Spearman rho (N = 171 participants (participant 166 excluded); first dwell on either attribute in the retained trials; exploratory) | -0.348236 | -0.35 | YES | GUESS
+[3.11p] First gaze and entry-time difference (tDDM 3 minus tDDM 2): P | 3.052e-06 | n/a | no manuscript value | GUESS
+[3.11b] First gaze and entry-time difference (tDDM 3 minus tDDM 2): slope per SD of the share, adjusted for condition (t = -4.665, P = 6.28e-06) | -0.209598 | -0.21 | YES | GUESS
+[3.12] First gaze and WAIC advantage of tDDM 3 over tDDM 2: Spearman rho (N = 171 participants (participant 166 excluded); first dwell on either attribute in the retained trials; exploratory) | -0.35199 | n/a | no manuscript value | GUESS
+[3.12p] First gaze and WAIC advantage of tDDM 3 over tDDM 2: P | 2.346e-06 | n/a | no manuscript value | GUESS
+[3.12b] First gaze and WAIC advantage of tDDM 3 over tDDM 2: slope per SD of the share, adjusted for condition (t = -5.816, P = 2.98e-08) | -6.5643 | n/a | no manuscript value | GUESS
+[3.13] First gaze and entry time of responsibility in tDDM 3: Spearman rho (N = 171 participants (participant 166 excluded); first dwell on either attribute in the retained trials; exploratory) | -0.328964 | -0.33 | YES | GUESS
+[3.13p] First gaze and entry time of responsibility in tDDM 3: P | 1.117e-05 | n/a | no manuscript value | GUESS
+[3.13b] First gaze and entry time of responsibility in tDDM 3: slope per SD of the share, adjusted for condition (t = -3.526, P = 0.000544) | -0.114214 | n/a | no manuscript value | GUESS
+[3.14] First gaze and entry time of life expectancy in tDDM 2: Spearman rho (N = 171 participants (participant 166 excluded); first dwell on either attribute in the retained trials; exploratory) | 0.362441 | n/a | no manuscript value | GUESS
+[3.14p] First gaze and entry time of life expectancy in tDDM 2: P | 1.108e-06 | n/a | no manuscript value | GUESS
+[3.14b] First gaze and entry time of life expectancy in tDDM 2: slope per SD of the share, adjusted for condition (t = 3.681, P = 0.000312) | 0.0953833 | n/a | no manuscript value | GUESS
+[3.15] Entry times of tDDM 2 and tDDM 3 across participants: Spearman rho (the two entry times are negatively correlated, so the four tests above are not independent) | -0.561807 | -0.56 | YES | GUESS
+[3.16] Share of participants better fit by tDDM 3 (responsibility later) | 0.608187 | n/a | no manuscript value | GUESS
+[3.17] Agreement of the majority first-looked attribute with the better-fitting tDDM (share of participants) (chance level 0.5) | 0.614035 | n/a | no manuscript value | GUESS
+    Not preregistered. The tDDMs use no gaze. Per participant: share of retained trials whose first dwell on an attribute was on responsibility, against the entry times and WAIC of tDDM 2 and 3 (participant 166 excluded).
+    CAVEAT: the entry times of tDDM 2 and tDDM 3 are negatively correlated across participants (3.15), so the four tests are not independent. Per-participant values: first_gaze_vs_latency.csv in the tables folder.
+
+--- Supplementary Figs. S8 and S9 (posterior predictive checks) ---
+[6.70] PPC, tDDM 2 life expectancy later (Fig. S8): correlation of simulated with observed P(left) (N = 171 participants, 300 simulated datasets each; Euler step 2 ms; 0.04% of simulated trials unfinished after 30 s) | 0.923816 | n/a | no manuscript value | GUESS
+[6.71] PPC, tDDM 2 life expectancy later (Fig. S8): mean simulated minus observed P(left) | -0.00147982 | n/a | no manuscript value | GUESS
+[6.72] PPC, tDDM 2 life expectancy later (Fig. S8): correlation of simulated with observed median RT, left responses | 0.989 | n/a | no manuscript value | GUESS
+[6.73] PPC, tDDM 2 life expectancy later (Fig. S8): correlation of simulated with observed median RT, right responses | 0.989832 | n/a | no manuscript value | GUESS
+[6.80] PPC, tDDM 3 responsibility later (Fig. S9): correlation of simulated with observed P(left) (N = 172 participants, 300 simulated datasets each; Euler step 2 ms; 0.04% of simulated trials unfinished after 30 s) | 0.921819 | n/a | no manuscript value | GUESS
+[6.81] PPC, tDDM 3 responsibility later (Fig. S9): mean simulated minus observed P(left) | -0.00148826 | n/a | no manuscript value | GUESS
+[6.82] PPC, tDDM 3 responsibility later (Fig. S9): correlation of simulated with observed median RT, left responses | 0.98877 | n/a | no manuscript value | GUESS
+[6.83] PPC, tDDM 3 responsibility later (Fig. S9): correlation of simulated with observed median RT, right responses | 0.990115 | n/a | no manuscript value | GUESS
+    Figure written: paper_figs\figS8_tddm_life_later_ppc (.pdf and .png).
+    Figure written: paper_figs\figS9_tddm_prob_later_ppc (.pdf and .png).
+
+==============================================================================
+SECTION 4. PRESELECTION INFLUENCES THE DECISION PROCESS IN DIFFERENT WAYS ACROSS PARTICIPANTS
+==============================================================================
+
+--- Gaze on the preselected candidate: proportion of time, and effect on choice ---
+[4.01] Gaze proportion on preselected candidate minus 0.5: beta (intercept) (N = 12172 preselection trials, 172 participants; lmer, random intercept) | 0.0338521 | 0.034 | YES | RECONSTRUCTED
+[4.01se] Gaze proportion on preselected candidate minus 0.5: SE | 0.00629924 | n/a | no manuscript value | RECONSTRUCTED
+[4.01t] Gaze proportion on preselected candidate minus 0.5: t (Satterthwaite df = 165.0) | 5.37399 | n/a | no manuscript value | RECONSTRUCTED
+[4.02] Gaze proportion on preselected candidate minus 0.5: P | 2.590e-07 | 0.001 | YES | RECONSTRUCTED
+[4.03] Gaze proportion on preselected candidate by condition: beta | 0.00566515 | 0.006 | YES | RECONSTRUCTED
+[4.03se] Gaze proportion on preselected candidate by condition: SE | 0.00894067 | n/a | no manuscript value | RECONSTRUCTED
+[4.03t] Gaze proportion on preselected candidate by condition: t (Satterthwaite df = 163.7) | 0.633639 | n/a | no manuscript value | RECONSTRUCTED
+[4.04] Gaze proportion on preselected candidate by condition: P | 5.272e-01 | 0.53 | YES | RECONSTRUCTED
+[4.05] Choice of preselected candidate from gaze proportion: beta (N = 12172 preselection trials, 172 participants; glmer, random intercept and slope) | 2.35746 | 2.36 | YES | RECONSTRUCTED
+[4.05se] Choice of preselected candidate from gaze proportion: SE | 0.17988 | n/a | no manuscript value | RECONSTRUCTED
+[4.05z] Choice of preselected candidate from gaze proportion: z | 13.1058 | n/a | no manuscript value | RECONSTRUCTED
+[4.06] Choice of preselected candidate from gaze proportion: P | 3.052e-39 | 0.001 | YES | RECONSTRUCTED
+[4.07] Fig. 1b: mean gaze proportion on the preselected candidate, Blameworthy (N = 87, SD = 0.0651) | 0.533573 | n/a | no manuscript value | ANALYSIS
+[4.08] Fig. 1b: mean gaze proportion on the preselected candidate, Praiseworthy (N = 85, SD = 0.0541) | 0.539588 | n/a | no manuscript value | ANALYSIS
+    Figure: this is panel b of paper_figs\fig1_gaze (written in Section 1).
+    This is Fig. 1b in the manuscript.
+
+--- DDM comparison of preselection mechanisms: summed WAIC ---
+[4.09] Preselection DDM null (neither): summed WAIC (N = 172 participants with all four fits (172); chains 4, iterations 4000) | 226778 | n/a | no manuscript value | RECONSTRUCTED
+[4.10] Preselection DDM drift only: summed WAIC (N = 172 participants with all four fits (172); chains 4, iterations 4000) | 224404 | 224404 | YES | RECONSTRUCTED
+[4.11] Preselection DDM starting point only: summed WAIC (N = 172 participants with all four fits (172); chains 4, iterations 4000) | 224628 | 224628 | YES | RECONSTRUCTED
+[4.12] Preselection DDM both: summed WAIC (N = 172 participants with all four fits (172); chains 4, iterations 4000) | 223600 | 223600 | YES | RECONSTRUCTED
+[4.13] Exclusion sensitivity (4 participants removed) both: summed WAIC (N = 168; removed participants 43, 98, 113, 117 (four lowest catch-trial accuracy)) | 218573 | 218573 | YES | RECONSTRUCTED
+[4.14] Exclusion sensitivity (4 participants removed) drift only: summed WAIC | 219370 | 219370 | YES | RECONSTRUCTED
+[4.15] Exclusion sensitivity (4 participants removed) starting point only: summed WAIC | 219598 | 219598 | YES | RECONSTRUCTED
+    Figure written: paper_figs\figS23_preselection_model_comparison (.pdf and .png).
+
+--- Participant classification: no influence / drift only / starting point only / both ---
+[4.20] Classification: no influence (%) (66 of 172 participants; rule: lowest WAIC of the four models) | 38.3721 | 38 | YES | GUESS
+[4.22] Classification: drift only (%) (54 of 172 participants; rule: lowest WAIC of the four models) | 31.3953 | 31 | YES | GUESS
+[4.23] Classification: starting point only (%) (16 of 172 participants; rule: lowest WAIC of the four models) | 9.30233 | 9 | YES | GUESS
+[4.24] Classification: both (%) (36 of 172 participants; rule: lowest WAIC of the four models) | 20.9302 | 21 | YES | GUESS
+[4.21] Classification: any influence (%) (106 of 172 participants; rule: lowest WAIC of the four models) | 61.6279 | 62 | YES | GUESS
+[4.25] Derived: drift-influenced total = drift only + both (%) (90 of 172 participants; rule: lowest WAIC of the four models) | 52.3256 | n/a | no manuscript value | GUESS
+[4.26] Derived: starting point only (%) (16 of 172 participants; rule: lowest WAIC of the four models) | 9.30233 | n/a | no manuscript value | GUESS
+[4.27] Derived: starting-point-influenced total = starting point only + both (%) (52 of 172 participants; rule: lowest WAIC of the four models) | 30.2326 | n/a | no manuscript value | GUESS
+    Rule used: each participant is assigned to the model with the lowest WAIC (null, drift only, starting point
+    only, both). The manuscript does not state its rule. Counts are in the text after each percentage.
+    Arithmetic on the manuscript's own percentages: 30 + 12 + 19 = 61 (any influence), 39 + 61 = 100.
+    Drift-influenced total from the manuscript: 30 + 19 = 49%. Starting point only: 12%.
+    The text says drift was influenced for "more participants (30%)" than the starting point (12%); counting
+    the "both" group, the starting point was influenced for 12 + 19 = 31%.
+
+--- Effect sizes for the static DDM WAIC comparison (standard errors, standardised differences, share of participants) ---
+[4.40] Full vs null (static DDMs): summed WAIC advantage (N = 172 participants with all four fits) | 3177.79 | n/a | no manuscript value | ANALYSIS
+[4.40se] Full vs null (static DDMs): SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 664.511 | n/a | no manuscript value | ANALYSIS
+[4.40z] Full vs null (static DDMs): advantage / SE | 4.78214 | n/a | no manuscript value | ANALYSIS
+[4.40m] Full vs null (static DDMs): mean per-participant WAIC advantage (SD across participants = 50.67, n = 172) | 18.4755 | n/a | no manuscript value | ANALYSIS
+[4.40dz] Full vs null (static DDMs): standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.364635 | n/a | no manuscript value | ANALYSIS
+[4.40pc] Full vs null (static DDMs): participants whose WAIC favours the first model (%) (93 of 172) | 54.0698 | n/a | no manuscript value | ANALYSIS
+[4.41] Full vs drift only: summed WAIC advantage (N = 172 participants with all four fits) | 803.864 | 804 | YES | ANALYSIS
+[4.41se] Full vs drift only: SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 314.068 | 314 | YES | ANALYSIS
+[4.41z] Full vs drift only: advantage / SE | 2.55952 | n/a | no manuscript value | ANALYSIS
+[4.41m] Full vs drift only: mean per-participant WAIC advantage (SD across participants = 23.95, n = 172) | 4.67363 | n/a | no manuscript value | ANALYSIS
+[4.41dz] Full vs drift only: standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.195162 | n/a | no manuscript value | ANALYSIS
+[4.41pc] Full vs drift only: participants whose WAIC favours the first model (%) (54 of 172) | 31.3953 | n/a | no manuscript value | ANALYSIS
+[4.42] Full vs starting point only: summed WAIC advantage (N = 172 participants with all four fits) | 1027.84 | 1028 | YES | ANALYSIS
+[4.42se] Full vs starting point only: SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 190.431 | 190 | YES | ANALYSIS
+[4.42z] Full vs starting point only: advantage / SE | 5.39745 | n/a | no manuscript value | ANALYSIS
+[4.42m] Full vs starting point only: mean per-participant WAIC advantage (SD across participants = 14.52, n = 172) | 5.97584 | n/a | no manuscript value | ANALYSIS
+[4.42dz] Full vs starting point only: standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.411552 | n/a | no manuscript value | ANALYSIS
+[4.42pc] Full vs starting point only: participants whose WAIC favours the first model (%) (85 of 172) | 49.4186 | n/a | no manuscript value | ANALYSIS
+[4.43] Drift only vs null: summed WAIC advantage (N = 172 participants with all four fits) | 2373.92 | n/a | no manuscript value | ANALYSIS
+[4.43se] Drift only vs null: SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 411.091 | n/a | no manuscript value | ANALYSIS
+[4.43z] Drift only vs null: advantage / SE | 5.77468 | n/a | no manuscript value | ANALYSIS
+[4.43m] Drift only vs null: mean per-participant WAIC advantage (SD across participants = 31.35, n = 172) | 13.8019 | n/a | no manuscript value | ANALYSIS
+[4.43dz] Drift only vs null: standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.440316 | n/a | no manuscript value | ANALYSIS
+[4.43pc] Drift only vs null: participants whose WAIC favours the first model (%) (93 of 172) | 54.0698 | n/a | no manuscript value | ANALYSIS
+[4.44] Starting point only vs null: summed WAIC advantage (N = 172 participants with all four fits) | 2149.94 | n/a | no manuscript value | ANALYSIS
+[4.44se] Starting point only vs null: SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 623.682 | n/a | no manuscript value | ANALYSIS
+[4.44z] Starting point only vs null: advantage / SE | 3.44718 | n/a | no manuscript value | ANALYSIS
+[4.44m] Starting point only vs null: mean per-participant WAIC advantage (SD across participants = 47.56, n = 172) | 12.4997 | n/a | no manuscript value | ANALYSIS
+[4.44dz] Starting point only vs null: standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.262845 | n/a | no manuscript value | ANALYSIS
+[4.44pc] Starting point only vs null: participants whose WAIC favours the first model (%) (73 of 172) | 42.4419 | n/a | no manuscript value | ANALYSIS
+[4.45] Drift only vs starting point only: summed WAIC advantage (N = 172 participants with all four fits) | 223.98 | 224 | YES | ANALYSIS
+[4.45se] Drift only vs starting point only: SE of the summed advantage (sqrt(n) x SD across participants of the per-participant advantage) | 370.211 | 370 | YES | ANALYSIS
+[4.45z] Drift only vs starting point only: advantage / SE | 0.605007 | n/a | no manuscript value | ANALYSIS
+[4.45m] Drift only vs starting point only: mean per-participant WAIC advantage (SD across participants = 28.23, n = 172) | 1.30221 | n/a | no manuscript value | ANALYSIS
+[4.45dz] Drift only vs starting point only: standardised paired effect size dz (mean / SD of the per-participant advantage) | 0.0461313 | n/a | no manuscript value | ANALYSIS
+[4.45pc] Drift only vs starting point only: participants whose WAIC favours the first model (%) (104 of 172) | 60.4651 | n/a | no manuscript value | ANALYSIS
+[4.46] Preselection DDM null: SE of the summed WAIC (sqrt(n) x SD across participants of the per-participant WAIC) | 3860.61 | n/a | no manuscript value | ANALYSIS
+[4.47] Preselection DDM drift only: SE of the summed WAIC (sqrt(n) x SD across participants of the per-participant WAIC) | 3822.85 | n/a | no manuscript value | ANALYSIS
+[4.48] Preselection DDM starting point only: SE of the summed WAIC (sqrt(n) x SD across participants of the per-participant WAIC) | 3832.51 | n/a | no manuscript value | ANALYSIS
+[4.49] Preselection DDM both: SE of the summed WAIC (sqrt(n) x SD across participants of the per-participant WAIC) | 3822.63 | n/a | no manuscript value | ANALYSIS
+[4.51] Preselection DDM null: participants best fit by this model (%) (66 of 172 participants, lowest WAIC of 4 models) | 38.3721 | n/a | no manuscript value | ANALYSIS
+[4.51c] Preselection DDM null: participants clearly best fit (WAIC lower by more than 2 than every other model) (%) (3 of 172) | 1.74419 | 2 | YES | ANALYSIS
+[4.51w] Preselection DDM null: mean Akaike weight (per participant exp(-delta/2) normalised over the models in the set, then averaged) | 0.219287 | 0.22 | YES | ANALYSIS
+[4.52] Preselection DDM drift only: participants best fit by this model (%) (54 of 172 participants, lowest WAIC of 4 models) | 31.3953 | n/a | no manuscript value | ANALYSIS
+[4.52c] Preselection DDM drift only: participants clearly best fit (WAIC lower by more than 2 than every other model) (%) (9 of 172) | 5.23256 | 5 | YES | ANALYSIS
+[4.52w] Preselection DDM drift only: mean Akaike weight (per participant exp(-delta/2) normalised over the models in the set, then averaged) | 0.304591 | 0.30 | YES | ANALYSIS
+[4.53] Preselection DDM starting point only: participants best fit by this model (%) (16 of 172 participants, lowest WAIC of 4 models) | 9.30233 | n/a | no manuscript value | ANALYSIS
+[4.53c] Preselection DDM starting point only: participants clearly best fit (WAIC lower by more than 2 than every other model) (%) (3 of 172) | 1.74419 | 2 | YES | ANALYSIS
+[4.53w] Preselection DDM starting point only: mean Akaike weight (per participant exp(-delta/2) normalised over the models in the set, then averaged) | 0.179822 | 0.18 | YES | ANALYSIS
+[4.54] Preselection DDM both: participants best fit by this model (%) (36 of 172 participants, lowest WAIC of 4 models) | 20.9302 | n/a | no manuscript value | ANALYSIS
+[4.54c] Preselection DDM both: participants clearly best fit (WAIC lower by more than 2 than every other model) (%) (20 of 172) | 11.6279 | 12 | YES | ANALYSIS
+[4.54w] Preselection DDM both: mean Akaike weight (per participant exp(-delta/2) normalised over the models in the set, then averaged) | 0.2963 | 0.30 | YES | ANALYSIS
+    Effect sizes (added): standard errors treat participants as the independent units: SE = sqrt(n) x SD across participants of the per-participant WAIC (or of the per-participant difference).
+    Advantage of model A over B = WAIC_B - WAIC_A (positive = A better). dz = mean / SD of the per-participant advantage. Clearly best = WAIC lower by more than 2 than every other model in the set.
+
+--- First-look probability on the preselected candidate vs starting-point and drift parameters ---
+[4.28] First-look probability on preselected candidate: mean across participants (N = 172) | 0.501257 | n/a | no manuscript value | RECONSTRUCTED
+[4.29] First-look probability on preselected candidate: SD across participants | 0.0701888 | n/a | no manuscript value | RECONSTRUCTED
+[4.30] First-look probability and starting point: beta (N = 172, residual df = 169; lm(first-look probability ~ parameter + condition), full static DDM) | 0.0296821 | 0.030 | YES | GUESS
+[4.30t] First-look probability and starting point: t | 2.68548 | n/a | no manuscript value | GUESS
+[4.31] First-look probability and starting point: P | 7.965e-03 | 0.008 | YES | GUESS
+[4.32] First-look probability and drift rate: beta (N = 172, residual df = 169; lm(first-look probability ~ parameter + condition), full static DDM) | 0.0569921 | 0.057 | YES | GUESS
+[4.32t] First-look probability and drift rate: t | 2.8937 | n/a | no manuscript value | GUESS
+[4.33] First-look probability and drift rate: P | 4.309e-03 | 0.004 | YES | GUESS
+
+--- Supplementary Fig. S24 (full static DDM parameter distributions) ---
+    Estimates: static_DDM_full_stan_param_ests.csv from .\ddm\estimates. The plot is RECONSTRUCTED from the figure caption
+    (point = mean, line = one standard deviation).
+[4.61] Fig. S24, full static DDM, Boundary Separation (a): mean of the estimates (N = 172, SD = 0.8412) | 3.80076 | n/a | no manuscript value | ANALYSIS
+[4.62] Fig. S24, full static DDM, Non-Decision Time (t): mean of the estimates (N = 172, SD = 0.3607) | 0.841297 | n/a | no manuscript value | ANALYSIS
+[4.63] Fig. S24, full static DDM, Drift Intercept: mean of the estimates (N = 172, SD = 0.05825) | -0.00847758 | n/a | no manuscript value | ANALYSIS
+[4.64] Fig. S24, full static DDM, Drift: Life Expectancy: mean of the estimates (N = 172, SD = 0.04899) | 0.0907193 | n/a | no manuscript value | ANALYSIS
+[4.65] Fig. S24, full static DDM, Drift: Responsibility: mean of the estimates (N = 172, SD = 0.008003) | 0.0120784 | n/a | no manuscript value | ANALYSIS
+[4.66] Fig. S24, full static DDM, Drift: Preselection: mean of the estimates (N = 172, SD = 0.2543) | 0.169959 | n/a | no manuscript value | ANALYSIS
+[4.67] Fig. S24, full static DDM, Starting Point Intercept: mean of the estimates (N = 172, SD = 0.1104) | 0.00863655 | n/a | no manuscript value | ANALYSIS
+[4.68] Fig. S24, full static DDM, Starting Point: Preselection: mean of the estimates (N = 172, SD = 0.4549) | 0.0688888 | n/a | no manuscript value | ANALYSIS
+    Figure written: paper_figs\figS24_ddm_parameters (.pdf and .png).
+
+==============================================================================
+SECTION 5. CONSEQUENCES AND RESPONSIBILITY ARE COMBINED ADDITIVELY, WITH DIMINISHING RETURNS TO LIFE EXPECTANCY
+==============================================================================
+    Strategy-model fits in use: fitted by strategy/fit_strategy_models.R (.\strategy\estimates_final).
+    FITS IN USE (strategy/estimates_final): all 351 recorded trials per participant (catch trials and slow or fast responses included), 36 models x 172 participants, JAGS, burn-in 1,000 and 5,000 samples per chain.
+    The fits of the first runs (3 chains, dispersed starts) were checked chain by chain: in many fits of the weaker models some chains sit in a much worse local mode (deviance 100 or more above the best chain) and
+    the BIC, DIC and WAIC of such a fit are inflated because they average over all chains. Fits whose chains differ are refitted with a 12-chain pilot to find the better mode, 6 chains started there, chains more than 10 deviance
+    units above the best chain dropped, at least 3 chains kept. Details and counts: strategy/README.txt. The leading models are almost unaffected; weaker models improve (see below).
+    Fits by source: no-phi pass 1 (6 chains) 1840; no-phi rerun (informed start, 6 chains) 218; theta refit pass 1 (informed-start pilot, 6 chains) 2059; no-phi rerun 2 (informed start, 12 chains) 6; theta refit rerun (informed start) 5; original 1788; rerun pass 1 168; rerun pass 2 108;  1 fits still flagged (a chain in a worse mode and no refit passed the rule; all in weak models: RP1).
+    Leading models: fits (of 172) with deviance R-hat above 1.01, and summed BIC and DIC over 172 participants before and after the refits (before = the first 3-chain fits):
+    model  R-hat>1.01 BIC before  BIC after DIC before  DIC after
+    NA2            88      40199      39210      35678      35810
+    NA4             8      40219      39163      36523      36560
+    NA0             0      40314      39285      37367      37401
+    NA1            71      40365      39300      36595      36614
+    NA5            25      40769      39826      36256      36436
+    AA0            15      40892      39838      36813      36853
+    NA3            76      40779      39792      35479      35593
+    AA3            85      42445      42097      35618      36157
+    Summed BIC over 172 participants, lowest six after the refits: NA4 39163; NA2 39210; NA0 39285; NA1 39300; NA3 39792; NA5 39826.
+    Summed DIC over 172 participants, lowest six after the refits: NA3 35593; RA3 35673; NA2 35810; AA3 36157; AA2 36187; NA5 36436.
+    Summed WAIC over 172 participants, lowest six: NA3 35737; NA2 35935; RA3 35939; AA3 36333; AA2 36389; NA5 36551.
+    Differences between the leaders are small (about 0.1 BIC unit per participant between the best two); whether BIC can recover the generating model at this size is tested by the model recovery below (Supplementary Table S7; the paper's criterion is WAIC).
+
+--- 36 decision-strategy models: DIC and mean individual BIC per model per condition ---
+    Trials: all. DIC = Dbar + pD with pD = Dbar - D(posterior mean choice probabilities), summed over participants.
+    An alternative DIC (Dbar - min D) is in strategy_model_table.csv as DIC_alt. BIC = -2 LL + k log N.
+[5.W1.AA0] Model AA0, Blameworthy: summed WAIC (N = 87) | 18582.4 | 18582.4 | YES | ANALYSIS
+[5.81.AA0] Model AA0, Blameworthy: DIC (summed over participants; WAIC 18582.4) | 18494.3 | 18494.3 | YES | ANALYSIS
+[5.91.AA0] Model AA0, Blameworthy: mean individual BIC (N = 87) | 229.209 | 229.21 | YES | ANALYSIS
+[5.W2.AA0] Model AA0, Praiseworthy: summed WAIC (N = 85) | 18439.7 | 18439.7 | YES | ANALYSIS
+[5.82.AA0] Model AA0, Praiseworthy: DIC (summed over participants; WAIC 18439.7) | 18358.3 | 18358.3 | YES | ANALYSIS
+[5.92.AA0] Model AA0, Praiseworthy: mean individual BIC (N = 85) | 234.075 | 234.08 | YES | ANALYSIS
+[5.W1.AA1] Model AA1, Blameworthy: summed WAIC (N = 87) | 18377.7 | 18377.7 | YES | ANALYSIS
+[5.81.AA1] Model AA1, Blameworthy: DIC (summed over participants; WAIC 18377.7) | 18285.5 | 18285.5 | YES | ANALYSIS
+[5.91.AA1] Model AA1, Blameworthy: mean individual BIC (N = 87) | 232.82 | 232.82 | YES | ANALYSIS
+[5.W2.AA1] Model AA1, Praiseworthy: summed WAIC (N = 85) | 18275.7 | 18275.7 | YES | ANALYSIS
+[5.82.AA1] Model AA1, Praiseworthy: DIC (summed over participants; WAIC 18275.7) | 18195.6 | 18195.6 | YES | ANALYSIS
+[5.92.AA1] Model AA1, Praiseworthy: mean individual BIC (N = 85) | 238.182 | 238.18 | YES | ANALYSIS
+[5.W1.AA2] Model AA2, Blameworthy: summed WAIC (N = 87) | 18241.2 | 18241.2 | YES | ANALYSIS
+[5.81.AA2] Model AA2, Blameworthy: DIC (summed over participants; WAIC 18241.2) | 18133.4 | 18133.4 | YES | ANALYSIS
+[5.91.AA2] Model AA2, Blameworthy: mean individual BIC (N = 87) | 236.102 | 236.10 | YES | ANALYSIS
+[5.W2.AA2] Model AA2, Praiseworthy: summed WAIC (N = 85) | 18148.1 | 18148.1 | YES | ANALYSIS
+[5.82.AA2] Model AA2, Praiseworthy: DIC (summed over participants; WAIC 18148.1) | 18053.6 | 18053.6 | YES | ANALYSIS
+[5.92.AA2] Model AA2, Praiseworthy: mean individual BIC (N = 85) | 240.574 | 240.57 | YES | ANALYSIS
+[5.W1.AA3] Model AA3, Blameworthy: summed WAIC (N = 87) | 18190.4 | 18190.4 | YES | ANALYSIS
+[5.81.AA3] Model AA3, Blameworthy: DIC (summed over participants; WAIC 18190.4) | 18104.8 | 18104.8 | YES | ANALYSIS
+[5.91.AA3] Model AA3, Blameworthy: mean individual BIC (N = 87) | 242.75 | 242.75 | YES | ANALYSIS
+[5.W2.AA3] Model AA3, Praiseworthy: summed WAIC (N = 85) | 18142.9 | 18142.9 | YES | ANALYSIS
+[5.82.AA3] Model AA3, Praiseworthy: DIC (summed over participants; WAIC 18142.9) | 18052.4 | 18052.4 | YES | ANALYSIS
+[5.92.AA3] Model AA3, Praiseworthy: mean individual BIC (N = 85) | 246.802 | 246.80 | YES | ANALYSIS
+[5.W1.AA4] Model AA4, Blameworthy: summed WAIC (N = 87) | 18479.5 | 18479.5 | YES | ANALYSIS
+[5.81.AA4] Model AA4, Blameworthy: DIC (summed over participants; WAIC 18479.5) | 18372.3 | 18372.3 | YES | ANALYSIS
+[5.91.AA4] Model AA4, Blameworthy: mean individual BIC (N = 87) | 232.604 | 232.60 | YES | ANALYSIS
+[5.W2.AA4] Model AA4, Praiseworthy: summed WAIC (N = 85) | 18309.7 | 18309.7 | YES | ANALYSIS
+[5.82.AA4] Model AA4, Praiseworthy: DIC (summed over participants; WAIC 18309.7) | 18209.7 | 18209.7 | YES | ANALYSIS
+[5.92.AA4] Model AA4, Praiseworthy: mean individual BIC (N = 85) | 236.456 | 236.46 | YES | ANALYSIS
+[5.W1.AA5] Model AA5, Blameworthy: summed WAIC (N = 87) | 18440.5 | 18440.5 | YES | ANALYSIS
+[5.81.AA5] Model AA5, Blameworthy: DIC (summed over participants; WAIC 18440.5) | 18350.6 | 18350.6 | YES | ANALYSIS
+[5.91.AA5] Model AA5, Blameworthy: mean individual BIC (N = 87) | 239.15 | 239.15 | YES | ANALYSIS
+[5.W2.AA5] Model AA5, Praiseworthy: summed WAIC (N = 85) | 18314.4 | 18314.4 | YES | ANALYSIS
+[5.82.AA5] Model AA5, Praiseworthy: DIC (summed over participants; WAIC 18314.4) | 18220.3 | 18220.3 | YES | ANALYSIS
+[5.92.AA5] Model AA5, Praiseworthy: mean individual BIC (N = 85) | 242.833 | 242.83 | YES | ANALYSIS
+[5.W1.AP0] Model AP0, Blameworthy: summed WAIC (N = 87) | 23645.1 | 23645.1 | YES | ANALYSIS
+[5.81.AP0] Model AP0, Blameworthy: DIC (summed over participants; WAIC 23645.1) | 23571.9 | 23571.9 | YES | ANALYSIS
+[5.91.AP0] Model AP0, Blameworthy: mean individual BIC (N = 87) | 286.323 | 286.32 | YES | ANALYSIS
+[5.W2.AP0] Model AP0, Praiseworthy: summed WAIC (N = 85) | 24281.6 | 24281.6 | YES | ANALYSIS
+[5.82.AP0] Model AP0, Praiseworthy: DIC (summed over participants; WAIC 24281.6) | 24140.2 | 24140.2 | YES | ANALYSIS
+[5.92.AP0] Model AP0, Praiseworthy: mean individual BIC (N = 85) | 293.917 | 293.92 | YES | ANALYSIS
+[5.W1.AP1] Model AP1, Blameworthy: summed WAIC (N = 87) | 20927 | 20927.0 | YES | ANALYSIS
+[5.81.AP1] Model AP1, Blameworthy: DIC (summed over participants; WAIC 20927.0) | 20865.5 | 20865.5 | YES | ANALYSIS
+[5.91.AP1] Model AP1, Blameworthy: mean individual BIC (N = 87) | 260.497 | 260.50 | YES | ANALYSIS
+[5.W2.AP1] Model AP1, Praiseworthy: summed WAIC (N = 85) | 21613.7 | 21613.7 | YES | ANALYSIS
+[5.82.AP1] Model AP1, Praiseworthy: DIC (summed over participants; WAIC 21613.7) | 21536.4 | 21536.4 | YES | ANALYSIS
+[5.92.AP1] Model AP1, Praiseworthy: mean individual BIC (N = 85) | 273.494 | 273.49 | YES | ANALYSIS
+[5.W1.AP2] Model AP2, Blameworthy: summed WAIC (N = 87) | 20099.1 | 20099.1 | YES | ANALYSIS
+[5.81.AP2] Model AP2, Blameworthy: DIC (summed over participants; WAIC 20099.1) | 19839.9 | 19839.9 | YES | ANALYSIS
+[5.91.AP2] Model AP2, Blameworthy: mean individual BIC (N = 87) | 249.502 | 249.50 | YES | ANALYSIS
+[5.W2.AP2] Model AP2, Praiseworthy: summed WAIC (N = 85) | 19896.3 | 19896.3 | YES | ANALYSIS
+[5.82.AP2] Model AP2, Praiseworthy: DIC (summed over participants; WAIC 19896.3) | 19766.3 | 19766.3 | YES | ANALYSIS
+[5.92.AP2] Model AP2, Praiseworthy: mean individual BIC (N = 85) | 255.424 | 255.42 | YES | ANALYSIS
+[5.W1.AP3] Model AP3, Blameworthy: summed WAIC (N = 87) | 19923.3 | 19923.3 | YES | ANALYSIS
+[5.81.AP3] Model AP3, Blameworthy: DIC (summed over participants; WAIC 19923.3) | 19865.8 | 19865.8 | YES | ANALYSIS
+[5.91.AP3] Model AP3, Blameworthy: mean individual BIC (N = 87) | 260.517 | 260.52 | YES | ANALYSIS
+[5.W2.AP3] Model AP3, Praiseworthy: summed WAIC (N = 85) | 19996.4 | 19996.4 | YES | ANALYSIS
+[5.82.AP3] Model AP3, Praiseworthy: DIC (summed over participants; WAIC 19996.4) | 19902.8 | 19902.8 | YES | ANALYSIS
+[5.92.AP3] Model AP3, Praiseworthy: mean individual BIC (N = 85) | 264.279 | 264.28 | YES | ANALYSIS
+[5.W1.AP4] Model AP4, Blameworthy: summed WAIC (N = 87) | 21754.2 | 21754.2 | YES | ANALYSIS
+[5.81.AP4] Model AP4, Blameworthy: DIC (summed over participants; WAIC 21754.2) | 21673.2 | 21673.2 | YES | ANALYSIS
+[5.91.AP4] Model AP4, Blameworthy: mean individual BIC (N = 87) | 267.313 | 267.31 | YES | ANALYSIS
+[5.W2.AP4] Model AP4, Praiseworthy: summed WAIC (N = 85) | 21006.9 | 21006.9 | YES | ANALYSIS
+[5.82.AP4] Model AP4, Praiseworthy: DIC (summed over participants; WAIC 21006.9) | 20880.4 | 20880.4 | YES | ANALYSIS
+[5.92.AP4] Model AP4, Praiseworthy: mean individual BIC (N = 85) | 261.182 | 261.18 | YES | ANALYSIS
+[5.W1.AP5] Model AP5, Blameworthy: summed WAIC (N = 87) | 20587.9 | 20587.9 | YES | ANALYSIS
+[5.81.AP5] Model AP5, Blameworthy: DIC (summed over participants; WAIC 20587.9) | 20540.4 | 20540.4 | YES | ANALYSIS
+[5.91.AP5] Model AP5, Blameworthy: mean individual BIC (N = 87) | 263.167 | 263.17 | YES | ANALYSIS
+[5.W2.AP5] Model AP5, Praiseworthy: summed WAIC (N = 85) | 20753.9 | 20753.9 | YES | ANALYSIS
+[5.82.AP5] Model AP5, Praiseworthy: DIC (summed over participants; WAIC 20753.9) | 20676.8 | 20676.8 | YES | ANALYSIS
+[5.92.AP5] Model AP5, Praiseworthy: mean individual BIC (N = 85) | 268.267 | 268.27 | YES | ANALYSIS
+[5.W1.NA0] Model NA0, Blameworthy: summed WAIC (N = 87) | 18910.2 | 18910.2 | YES | ANALYSIS
+[5.81.NA0] Model NA0, Blameworthy: DIC (summed over participants; WAIC 18910.2) | 18878.8 | 18878.8 | YES | ANALYSIS
+[5.91.NA0] Model NA0, Blameworthy: mean individual BIC (N = 87) | 227.951 | 227.95 | YES | ANALYSIS
+[5.W2.NA0] Model NA0, Praiseworthy: summed WAIC (N = 85) | 18559.1 | 18559.1 | YES | ANALYSIS
+[5.82.NA0] Model NA0, Praiseworthy: DIC (summed over participants; WAIC 18559.1) | 18522.5 | 18522.5 | YES | ANALYSIS
+[5.92.NA0] Model NA0, Praiseworthy: mean individual BIC (N = 85) | 228.858 | 228.86 | YES | ANALYSIS
+[5.W1.NA1] Model NA1, Blameworthy: summed WAIC (N = 87) | 18413.9 | 18413.9 | YES | ANALYSIS
+[5.81.NA1] Model NA1, Blameworthy: DIC (summed over participants; WAIC 18413.9) | 18370.5 | 18370.5 | YES | ANALYSIS
+[5.91.NA1] Model NA1, Blameworthy: mean individual BIC (N = 87) | 226.942 | 226.94 | YES | ANALYSIS
+[5.W2.NA1] Model NA1, Praiseworthy: summed WAIC (N = 85) | 18292.2 | 18292.2 | YES | ANALYSIS
+[5.82.NA1] Model NA1, Praiseworthy: DIC (summed over participants; WAIC 18292.2) | 18243.4 | 18243.4 | YES | ANALYSIS
+[5.92.NA1] Model NA1, Praiseworthy: mean individual BIC (N = 85) | 230.069 | 230.07 | YES | ANALYSIS
+[5.W1.NA2] Model NA2, Blameworthy: summed WAIC (N = 87) | 18306.8 | 18306.8 | YES | ANALYSIS
+[5.81.NA2] Model NA2, Blameworthy: DIC (summed over participants; WAIC 18306.8) | 18244.7 | 18244.7 | YES | ANALYSIS
+[5.91.NA2] Model NA2, Blameworthy: mean individual BIC (N = 87) | 229.732 | 229.73 | YES | ANALYSIS
+[5.W2.NA2] Model NA2, Praiseworthy: summed WAIC (N = 85) | 17628.6 | 17628.6 | YES | ANALYSIS
+[5.82.NA2] Model NA2, Praiseworthy: DIC (summed over participants; WAIC 17628.6) | 17564.9 | 17564.9 | YES | ANALYSIS
+[5.92.NA2] Model NA2, Praiseworthy: mean individual BIC (N = 85) | 226.161 | 226.16 | YES | ANALYSIS
+[5.W1.NA3] Model NA3, Blameworthy: summed WAIC (N = 87) | 18180.6 | 18180.6 | YES | ANALYSIS
+[5.81.NA3] Model NA3, Blameworthy: DIC (summed over participants; WAIC 18180.6) | 18117.4 | 18117.4 | YES | ANALYSIS
+[5.91.NA3] Model NA3, Blameworthy: mean individual BIC (N = 87) | 233.154 | 233.15 | YES | ANALYSIS
+[5.W2.NA3] Model NA3, Praiseworthy: summed WAIC (N = 85) | 17556 | 17556.0 | YES | ANALYSIS
+[5.82.NA3] Model NA3, Praiseworthy: DIC (summed over participants; WAIC 17556.0) | 17475.3 | 17475.3 | YES | ANALYSIS
+[5.92.NA3] Model NA3, Praiseworthy: mean individual BIC (N = 85) | 229.497 | 229.50 | YES | ANALYSIS
+[5.W1.NA4] Model NA4, Blameworthy: summed WAIC (N = 87) | 18773.6 | 18773.6 | YES | ANALYSIS
+[5.81.NA4] Model NA4, Blameworthy: DIC (summed over participants; WAIC 18773.6) | 18725.2 | 18725.2 | YES | ANALYSIS
+[5.91.NA4] Model NA4, Blameworthy: mean individual BIC (N = 87) | 230.428 | 230.43 | YES | ANALYSIS
+[5.W2.NA4] Model NA4, Praiseworthy: summed WAIC (N = 85) | 17885.1 | 17885.1 | YES | ANALYSIS
+[5.82.NA4] Model NA4, Praiseworthy: DIC (summed over participants; WAIC 17885.1) | 17835.2 | 17835.2 | YES | ANALYSIS
+[5.92.NA4] Model NA4, Praiseworthy: mean individual BIC (N = 85) | 224.889 | 224.89 | YES | ANALYSIS
+[5.W1.NA5] Model NA5, Blameworthy: summed WAIC (N = 87) | 18692.8 | 18692.8 | YES | ANALYSIS
+[5.81.NA5] Model NA5, Blameworthy: DIC (summed over participants; WAIC 18692.8) | 18645.2 | 18645.2 | YES | ANALYSIS
+[5.91.NA5] Model NA5, Blameworthy: mean individual BIC (N = 87) | 234.363 | 234.36 | YES | ANALYSIS
+[5.W2.NA5] Model NA5, Praiseworthy: summed WAIC (N = 85) | 17858.1 | 17858.1 | YES | ANALYSIS
+[5.82.NA5] Model NA5, Praiseworthy: DIC (summed over participants; WAIC 17858.1) | 17790.5 | 17790.5 | YES | ANALYSIS
+[5.92.NA5] Model NA5, Praiseworthy: mean individual BIC (N = 85) | 228.662 | 228.66 | YES | ANALYSIS
+[5.W1.NP0] Model NP0, Blameworthy: summed WAIC (N = 87) | 28398.3 | 28398.3 | YES | ANALYSIS
+[5.81.NP0] Model NP0, Blameworthy: DIC (summed over participants; WAIC 28398.3) | 28388.4 | 28388.4 | YES | ANALYSIS
+[5.91.NP0] Model NP0, Blameworthy: mean individual BIC (N = 87) | 333.985 | 333.98 | YES | ANALYSIS
+[5.W2.NP0] Model NP0, Praiseworthy: summed WAIC (N = 85) | 31822.4 | 31822.4 | YES | ANALYSIS
+[5.82.NP0] Model NP0, Praiseworthy: DIC (summed over participants; WAIC 31822.4) | 31815.7 | 31815.7 | YES | ANALYSIS
+[5.92.NP0] Model NP0, Praiseworthy: mean individual BIC (N = 85) | 382.549 | 382.55 | YES | ANALYSIS
+[5.W1.NP1] Model NP1, Blameworthy: summed WAIC (N = 87) | 22978.2 | 22978.2 | YES | ANALYSIS
+[5.81.NP1] Model NP1, Blameworthy: DIC (summed over participants; WAIC 22978.2) | 22950.5 | 22950.5 | YES | ANALYSIS
+[5.91.NP1] Model NP1, Blameworthy: mean individual BIC (N = 87) | 275.153 | 275.15 | YES | ANALYSIS
+[5.W2.NP1] Model NP1, Praiseworthy: summed WAIC (N = 85) | 26014.1 | 26014.1 | YES | ANALYSIS
+[5.82.NP1] Model NP1, Praiseworthy: DIC (summed over participants; WAIC 26014.1) | 25986.8 | 25986.8 | YES | ANALYSIS
+[5.92.NP1] Model NP1, Praiseworthy: mean individual BIC (N = 85) | 317.229 | 317.23 | YES | ANALYSIS
+[5.W1.NP2] Model NP2, Blameworthy: summed WAIC (N = 87) | 20653.7 | 20653.7 | YES | ANALYSIS
+[5.81.NP2] Model NP2, Blameworthy: DIC (summed over participants; WAIC 20653.7) | 20597.2 | 20597.2 | YES | ANALYSIS
+[5.91.NP2] Model NP2, Blameworthy: mean individual BIC (N = 87) | 251.006 | 251.01 | YES | ANALYSIS
+[5.W2.NP2] Model NP2, Praiseworthy: summed WAIC (N = 85) | 19973.1 | 19973.1 | YES | ANALYSIS
+[5.82.NP2] Model NP2, Praiseworthy: DIC (summed over participants; WAIC 19973.1) | 19925.2 | 19925.2 | YES | ANALYSIS
+[5.92.NP2] Model NP2, Praiseworthy: mean individual BIC (N = 85) | 249.587 | 249.59 | YES | ANALYSIS
+[5.W1.NP3] Model NP3, Blameworthy: summed WAIC (N = 87) | 19915.6 | 19915.6 | YES | ANALYSIS
+[5.81.NP3] Model NP3, Blameworthy: DIC (summed over participants; WAIC 19915.6) | 19877 | 19877.0 | YES | ANALYSIS
+[5.91.NP3] Model NP3, Blameworthy: mean individual BIC (N = 87) | 250.219 | 250.22 | YES | ANALYSIS
+[5.W2.NP3] Model NP3, Praiseworthy: summed WAIC (N = 85) | 20186.7 | 20186.7 | YES | ANALYSIS
+[5.82.NP3] Model NP3, Praiseworthy: DIC (summed over participants; WAIC 20186.7) | 20145.9 | 20145.9 | YES | ANALYSIS
+[5.92.NP3] Model NP3, Praiseworthy: mean individual BIC (N = 85) | 258.514 | 258.51 | YES | ANALYSIS
+[5.W1.NP4] Model NP4, Blameworthy: summed WAIC (N = 87) | 24149.9 | 24149.9 | YES | ANALYSIS
+[5.81.NP4] Model NP4, Blameworthy: DIC (summed over participants; WAIC 24149.9) | 24118.6 | 24118.6 | YES | ANALYSIS
+[5.91.NP4] Model NP4, Blameworthy: mean individual BIC (N = 87) | 287.531 | 287.53 | YES | ANALYSIS
+[5.W2.NP4] Model NP4, Praiseworthy: summed WAIC (N = 85) | 22573 | 22573.0 | YES | ANALYSIS
+[5.82.NP4] Model NP4, Praiseworthy: DIC (summed over participants; WAIC 22573.0) | 22548.2 | 22548.2 | YES | ANALYSIS
+[5.92.NP4] Model NP4, Praiseworthy: mean individual BIC (N = 85) | 276.39 | 276.39 | YES | ANALYSIS
+[5.W1.NP5] Model NP5, Blameworthy: summed WAIC (N = 87) | 20568.9 | 20568.9 | YES | ANALYSIS
+[5.81.NP5] Model NP5, Blameworthy: DIC (summed over participants; WAIC 20568.9) | 20538.6 | 20538.6 | YES | ANALYSIS
+[5.91.NP5] Model NP5, Blameworthy: mean individual BIC (N = 87) | 252.642 | 252.64 | YES | ANALYSIS
+[5.W2.NP5] Model NP5, Praiseworthy: summed WAIC (N = 85) | 20953.2 | 20953.2 | YES | ANALYSIS
+[5.82.NP5] Model NP5, Praiseworthy: DIC (summed over participants; WAIC 20953.2) | 20912.5 | 20912.5 | YES | ANALYSIS
+[5.92.NP5] Model NP5, Praiseworthy: mean individual BIC (N = 85) | 262.215 | 262.21 | YES | ANALYSIS
+[5.W1.RA0] Model RA0, Blameworthy: summed WAIC (N = 87) | 19472.3 | 19472.3 | YES | ANALYSIS
+[5.81.RA0] Model RA0, Blameworthy: DIC (summed over participants; WAIC 19472.3) | 19370.7 | 19370.7 | YES | ANALYSIS
+[5.91.RA0] Model RA0, Blameworthy: mean individual BIC (N = 87) | 239.161 | 239.16 | YES | ANALYSIS
+[5.W2.RA0] Model RA0, Praiseworthy: summed WAIC (N = 85) | 18602.7 | 18602.7 | YES | ANALYSIS
+[5.82.RA0] Model RA0, Praiseworthy: DIC (summed over participants; WAIC 18602.7) | 18491.6 | 18491.6 | YES | ANALYSIS
+[5.92.RA0] Model RA0, Praiseworthy: mean individual BIC (N = 85) | 234.071 | 234.07 | YES | ANALYSIS
+[5.W1.RA1] Model RA1, Blameworthy: summed WAIC (N = 87) | 18965.9 | 18965.9 | YES | ANALYSIS
+[5.81.RA1] Model RA1, Blameworthy: DIC (summed over participants; WAIC 18965.9) | 18859 | 18859.0 | YES | ANALYSIS
+[5.91.RA1] Model RA1, Blameworthy: mean individual BIC (N = 87) | 237.556 | 237.56 | YES | ANALYSIS
+[5.W2.RA1] Model RA1, Praiseworthy: summed WAIC (N = 85) | 18806.1 | 18806.1 | YES | ANALYSIS
+[5.82.RA1] Model RA1, Praiseworthy: DIC (summed over participants; WAIC 18806.1) | 18708.2 | 18708.2 | YES | ANALYSIS
+[5.92.RA1] Model RA1, Praiseworthy: mean individual BIC (N = 85) | 241.205 | 241.20 | YES | ANALYSIS
+[5.W1.RA2] Model RA2, Blameworthy: summed WAIC (N = 87) | 19277.9 | 19277.9 | YES | ANALYSIS
+[5.81.RA2] Model RA2, Blameworthy: DIC (summed over participants; WAIC 19277.9) | 19175.5 | 19175.5 | YES | ANALYSIS
+[5.91.RA2] Model RA2, Blameworthy: mean individual BIC (N = 87) | 245.971 | 245.97 | YES | ANALYSIS
+[5.W2.RA2] Model RA2, Praiseworthy: summed WAIC (N = 85) | 18489.7 | 18489.7 | YES | ANALYSIS
+[5.82.RA2] Model RA2, Praiseworthy: DIC (summed over participants; WAIC 18489.7) | 18364.6 | 18364.6 | YES | ANALYSIS
+[5.92.RA2] Model RA2, Praiseworthy: mean individual BIC (N = 85) | 241.661 | 241.66 | YES | ANALYSIS
+[5.W1.RA3] Model RA3, Blameworthy: summed WAIC (N = 87) | 18271.4 | 18271.4 | YES | ANALYSIS
+[5.81.RA3] Model RA3, Blameworthy: DIC (summed over participants; WAIC 18271.4) | 18158.2 | 18158.2 | YES | ANALYSIS
+[5.91.RA3] Model RA3, Blameworthy: mean individual BIC (N = 87) | 240.157 | 240.16 | YES | ANALYSIS
+[5.W2.RA3] Model RA3, Praiseworthy: summed WAIC (N = 85) | 17668 | 17668.0 | YES | ANALYSIS
+[5.82.RA3] Model RA3, Praiseworthy: DIC (summed over participants; WAIC 17668.0) | 17515.2 | 17515.2 | YES | ANALYSIS
+[5.92.RA3] Model RA3, Praiseworthy: mean individual BIC (N = 85) | 237.786 | 237.79 | YES | ANALYSIS
+[5.W1.RA4] Model RA4, Blameworthy: summed WAIC (N = 87) | 19332.1 | 19332.1 | YES | ANALYSIS
+[5.81.RA4] Model RA4, Blameworthy: DIC (summed over participants; WAIC 19332.1) | 19201.7 | 19201.7 | YES | ANALYSIS
+[5.91.RA4] Model RA4, Blameworthy: mean individual BIC (N = 87) | 241.68 | 241.68 | YES | ANALYSIS
+[5.W2.RA4] Model RA4, Praiseworthy: summed WAIC (N = 85) | 18922.9 | 18922.9 | YES | ANALYSIS
+[5.82.RA4] Model RA4, Praiseworthy: DIC (summed over participants; WAIC 18922.9) | 18794.6 | 18794.6 | YES | ANALYSIS
+[5.92.RA4] Model RA4, Praiseworthy: mean individual BIC (N = 85) | 240.31 | 240.31 | YES | ANALYSIS
+[5.W1.RA5] Model RA5, Blameworthy: summed WAIC (N = 87) | 18607.4 | 18607.4 | YES | ANALYSIS
+[5.81.RA5] Model RA5, Blameworthy: DIC (summed over participants; WAIC 18607.4) | 18487.8 | 18487.8 | YES | ANALYSIS
+[5.91.RA5] Model RA5, Blameworthy: mean individual BIC (N = 87) | 238.752 | 238.75 | YES | ANALYSIS
+[5.W2.RA5] Model RA5, Praiseworthy: summed WAIC (N = 85) | 18331.4 | 18331.4 | YES | ANALYSIS
+[5.82.RA5] Model RA5, Praiseworthy: DIC (summed over participants; WAIC 18331.4) | 18177.7 | 18177.7 | YES | ANALYSIS
+[5.92.RA5] Model RA5, Praiseworthy: mean individual BIC (N = 85) | 238.272 | 238.27 | YES | ANALYSIS
+[5.W1.RP0] Model RP0, Blameworthy: summed WAIC (N = 87) | 25976.5 | 25976.5 | YES | ANALYSIS
+[5.81.RP0] Model RP0, Blameworthy: DIC (summed over participants; WAIC 25976.5) | 25691.1 | 25691.1 | YES | ANALYSIS
+[5.91.RP0] Model RP0, Blameworthy: mean individual BIC (N = 87) | 301.416 | 301.42 | YES | ANALYSIS
+[5.W2.RP0] Model RP0, Praiseworthy: summed WAIC (N = 85) | 25725.7 | 25725.7 | YES | ANALYSIS
+[5.82.RP0] Model RP0, Praiseworthy: DIC (summed over participants; WAIC 25725.7) | 24925.8 | 24925.8 | YES | ANALYSIS
+[5.92.RP0] Model RP0, Praiseworthy: mean individual BIC (N = 85) | 295.787 | 295.79 | YES | ANALYSIS
+[5.W1.RP1] Model RP1, Blameworthy: summed WAIC (N = 87) | 24832.3 | 24832.3 | YES | ANALYSIS
+[5.81.RP1] Model RP1, Blameworthy: DIC (summed over participants; WAIC 24832.3) | 24655.7 | 24655.7 | YES | ANALYSIS
+[5.91.RP1] Model RP1, Blameworthy: mean individual BIC (N = 87) | 296.109 | 296.11 | YES | ANALYSIS
+[5.W2.RP1] Model RP1, Praiseworthy: summed WAIC (N = 85) | 23041.9 | 23041.9 | YES | ANALYSIS
+[5.82.RP1] Model RP1, Praiseworthy: DIC (summed over participants; WAIC 23041.9) | 22906.4 | 22906.4 | YES | ANALYSIS
+[5.92.RP1] Model RP1, Praiseworthy: mean individual BIC (N = 85) | 284.84 | 284.84 | YES | ANALYSIS
+[5.W1.RP2] Model RP2, Blameworthy: summed WAIC (N = 87) | 23891.3 | 23891.3 | YES | ANALYSIS
+[5.81.RP2] Model RP2, Blameworthy: DIC (summed over participants; WAIC 23891.3) | 23788.7 | 23788.7 | YES | ANALYSIS
+[5.91.RP2] Model RP2, Blameworthy: mean individual BIC (N = 87) | 294.319 | 294.32 | YES | ANALYSIS
+[5.W2.RP2] Model RP2, Praiseworthy: summed WAIC (N = 85) | 22276.1 | 22276.1 | YES | ANALYSIS
+[5.82.RP2] Model RP2, Praiseworthy: DIC (summed over participants; WAIC 22276.1) | 22172.7 | 22172.7 | YES | ANALYSIS
+[5.92.RP2] Model RP2, Praiseworthy: mean individual BIC (N = 85) | 283.127 | 283.13 | YES | ANALYSIS
+[5.W1.RP3] Model RP3, Blameworthy: summed WAIC (N = 87) | 20090.9 | 20090.9 | YES | ANALYSIS
+[5.81.RP3] Model RP3, Blameworthy: DIC (summed over participants; WAIC 20090.9) | 19986.2 | 19986.2 | YES | ANALYSIS
+[5.91.RP3] Model RP3, Blameworthy: mean individual BIC (N = 87) | 259.307 | 259.31 | YES | ANALYSIS
+[5.W2.RP3] Model RP3, Praiseworthy: summed WAIC (N = 85) | 19630.9 | 19630.9 | YES | ANALYSIS
+[5.82.RP3] Model RP3, Praiseworthy: DIC (summed over participants; WAIC 19630.9) | 19508.6 | 19508.6 | YES | ANALYSIS
+[5.92.RP3] Model RP3, Praiseworthy: mean individual BIC (N = 85) | 256.705 | 256.71 | YES | ANALYSIS
+[5.W1.RP4] Model RP4, Blameworthy: summed WAIC (N = 87) | 26034.8 | 26034.8 | YES | ANALYSIS
+[5.81.RP4] Model RP4, Blameworthy: DIC (summed over participants; WAIC 26034.8) | 25610.5 | 25610.5 | YES | ANALYSIS
+[5.91.RP4] Model RP4, Blameworthy: mean individual BIC (N = 87) | 304.649 | 304.65 | YES | ANALYSIS
+[5.W2.RP4] Model RP4, Praiseworthy: summed WAIC (N = 85) | 24741.6 | 24741.6 | YES | ANALYSIS
+[5.82.RP4] Model RP4, Praiseworthy: DIC (summed over participants; WAIC 24741.6) | 24218.9 | 24218.9 | YES | ANALYSIS
+[5.92.RP4] Model RP4, Praiseworthy: mean individual BIC (N = 85) | 295.043 | 295.04 | YES | ANALYSIS
+[5.W1.RP5] Model RP5, Blameworthy: summed WAIC (N = 87) | 21878.7 | 21878.7 | YES | ANALYSIS
+[5.81.RP5] Model RP5, Blameworthy: DIC (summed over participants; WAIC 21878.7) | 21746.5 | 21746.5 | YES | ANALYSIS
+[5.91.RP5] Model RP5, Blameworthy: mean individual BIC (N = 87) | 273.756 | 273.76 | YES | ANALYSIS
+[5.W2.RP5] Model RP5, Praiseworthy: summed WAIC (N = 85) | 20801 | 20801.0 | YES | ANALYSIS
+[5.82.RP5] Model RP5, Praiseworthy: DIC (summed over participants; WAIC 20801.0) | 20554.4 | 20554.4 | YES | ANALYSIS
+[5.92.RP5] Model RP5, Praiseworthy: mean individual BIC (N = 85) | 262.476 | 262.48 | YES | ANALYSIS
+
+--- Model ranking: five lowest summed WAIC per condition (WAIC is the criterion of the paper; BIC and DIC are reported in the tables only) ---
+    Blameworthy rank 1: model NA3, summed WAIC 18180.6
+    Blameworthy rank 2: model AA3, summed WAIC 18190.4
+    Blameworthy rank 3: model AA2, summed WAIC 18241.2
+    Blameworthy rank 4: model RA3, summed WAIC 18271.4
+    Blameworthy rank 5: model NA2, summed WAIC 18306.8
+    Praiseworthy rank 1: model NA3, summed WAIC 17556.0
+    Praiseworthy rank 2: model NA2, summed WAIC 17628.6
+    Praiseworthy rank 3: model RA3, summed WAIC 17668.0
+    Praiseworthy rank 4: model NA5, summed WAIC 17858.1
+    Praiseworthy rank 5: model NA4, summed WAIC 17885.1
+
+--- For the tables: five lowest mean individual BIC per condition ---
+    Blameworthy rank 1: model NA1, mean BIC 226.94
+    Blameworthy rank 2: model NA0, mean BIC 227.95
+    Blameworthy rank 3: model AA0, mean BIC 229.21
+    Blameworthy rank 4: model NA2, mean BIC 229.73
+    Blameworthy rank 5: model NA4, mean BIC 230.43
+    Praiseworthy rank 1: model NA4, mean BIC 224.89
+    Praiseworthy rank 2: model NA2, mean BIC 226.16
+    Praiseworthy rank 3: model NA5, mean BIC 228.66
+    Praiseworthy rank 4: model NA0, mean BIC 228.86
+    Praiseworthy rank 5: model NA3, mean BIC 229.50
+[5.01] Blameworthy: mean BIC of model NA4 (assuming the Addition variant) | 230.428 | 230.43 | YES | ANALYSIS
+[5.02] Blameworthy: mean BIC of model AA0 (assuming the Addition variant) | 229.209 | 229.21 | YES | ANALYSIS
+[5.03] Blameworthy: mean BIC of model NA2 (assuming the Addition variant) | 229.732 | 229.73 | YES | ANALYSIS
+[5.04] Praiseworthy: mean BIC of model NA4 (assuming the Addition variant) | 224.889 | 224.89 | YES | ANALYSIS
+[5.05] Praiseworthy: mean BIC of model NA2 (assuming the Addition variant) | 226.161 | 226.16 | YES | ANALYSIS
+[5.06] Praiseworthy: mean BIC of model NA5 (assuming the Addition variant) | 228.662 | 228.66 | YES | ANALYSIS
+
+--- Table 2: parameters of the selected model (N.3, Addition; code name NA3; phi-free, final fits) ---
+    Blameworthy: parameters of NA3 from the final fits (strategy/estimates_final).
+    Praiseworthy: parameters of NA3 from the final fits (strategy/estimates_final).
+[5.10] Table 2: rho blame mean (N = 87) | 24.026 | 24.0 | YES | RECONSTRUCTED
+[5.11] Table 2: rho blame SD | 18.7259 | 18.7 | YES | RECONSTRUCTED
+[5.12] Table 2: rho praise mean (N = 85) | 18.8444 | 18.8 | YES | RECONSTRUCTED
+[5.13] Table 2: rho praise SD | 16.0187 | 16.0 | YES | RECONSTRUCTED
+[5.14] Table 2: q blame mean (N = 87) | 45.3411 | 45.3 | YES | RECONSTRUCTED
+[5.15] Table 2: q blame SD | 55.6552 | 55.7 | YES | RECONSTRUCTED
+[5.16] Table 2: q praise mean (N = 85) | 24.8868 | 24.9 | YES | RECONSTRUCTED
+[5.17] Table 2: q praise SD | 36.4308 | 36.4 | YES | RECONSTRUCTED
+[5.18] Table 2: alpha blame mean (N = 87) | 0.444165 | 0.44 | YES | RECONSTRUCTED
+[5.19] Table 2: alpha blame SD | 0.513842 | 0.51 | YES | RECONSTRUCTED
+[5.35.alpha] Table 2: alpha blame vs unbiased value 1: P (one-sample t(86) = -10.090) | 2.998e-16 | n/a | no manuscript value | RECONSTRUCTED
+[5.20] Table 2: alpha praise mean (N = 85) | 0.423344 | 0.42 | YES | RECONSTRUCTED
+[5.21] Table 2: alpha praise SD | 0.31048 | 0.31 | YES | RECONSTRUCTED
+[5.36.alpha] Table 2: alpha praise vs unbiased value 1: P (one-sample t(84) = -17.124) | 3.934e-29 | n/a | no manuscript value | RECONSTRUCTED
+[5.22] Table 2: beta blame mean (N = 87) | 1.77151 | 1.77 | YES | RECONSTRUCTED
+[5.23] Table 2: beta blame SD | 0.799207 | 0.80 | YES | RECONSTRUCTED
+[5.35.beta] Table 2: beta blame vs unbiased value 1: P (one-sample t(86) = 9.004) | 4.828e-14 | n/a | no manuscript value | RECONSTRUCTED
+[5.24] Table 2: beta praise mean (N = 85) | 1.54134 | 1.54 | YES | RECONSTRUCTED
+[5.25] Table 2: beta praise SD | 0.66446 | 0.66 | YES | RECONSTRUCTED
+[5.34] Table 2: beta praise vs unbiased value 1: P (one-sample t(84) = 7.511) | 5.716e-11 | 0.001 | YES | RECONSTRUCTED
+[5.100] Table 2: theta blame mean (N = 87) | 0.691792 | 0.69 | YES | RECONSTRUCTED
+[5.101] Table 2: theta blame SD | 0.173284 | 0.17 | YES | RECONSTRUCTED
+[5.102] Table 2: theta praise mean (N = 85) | 0.70247 | 0.70 | YES | RECONSTRUCTED
+[5.103] Table 2: theta praise SD | 0.159882 | 0.16 | YES | RECONSTRUCTED
+[5.26] Table 2: tau blame mean (N = 87) | 2.72925 | 2.73 | YES | RECONSTRUCTED
+[5.27] Table 2: tau blame SD | 6.02895 | 6.03 | YES | RECONSTRUCTED
+[5.35.tau] Table 2: tau blame vs unbiased value 0: P (one-sample t(86) = 4.222) | 5.978e-05 | n/a | no manuscript value | RECONSTRUCTED
+[5.28] Table 2: tau praise mean (N = 85) | 2.06452 | 2.06 | YES | RECONSTRUCTED
+[5.29] Table 2: tau praise SD | 4.77176 | 4.77 | YES | RECONSTRUCTED
+[5.36.tau] Table 2: tau praise vs unbiased value 0: P (one-sample t(84) = 3.989) | 1.412e-04 | n/a | no manuscript value | RECONSTRUCTED
+
+--- Convergence of the selected model (the supplement states that all R values were below 1.01) ---
+[5.75] Model NA3, Blameworthy: largest R-hat over the participant-level parameters (261 of 522 values below 1.01; R-hat as returned by the fitting code) | 2.53165 | 2.53 | YES | ANALYSIS
+[5.76] Model NA3, Praiseworthy: largest R-hat over the participant-level parameters (284 of 510 values below 1.01; R-hat as returned by the fitting code) | 2.14139 | 2.14 | YES | ANALYSIS
+
+--- theta of NA3 at or near its bounds (maximum-likelihood estimates; Supplementary Methods, parameter recovery) ---
+[5.T1] NA3 maximum-likelihood fits: participants with theta below 0.02 or above 0.98 (of 172) (5 below 0.02, 113 above 0.98) | 118 | 118 | YES | ANALYSIS
+[5.T2] NA3 maximum-likelihood fits: percentage of participants with theta below 0.02 or above 0.98 | 68.6047 | 69 | YES | ANALYSIS
+[5.T3] NA3 maximum-likelihood fits: participants with theta exactly at the upper bound of 1 | 113 | 113 | YES | ANALYSIS
+
+--- Between-condition parameter comparisons (blame minus praise) ---
+    The manuscript reports b, s.e. and t(170); a two-sample t test with pooled variance gives the same quantities.
+[5.40] Blame vs praise rho: b | 5.18164 | 5.2 | YES | RECONSTRUCTED
+[5.41] Blame vs praise rho: SE | 2.65988 | 2.7 | YES | RECONSTRUCTED
+[5.42] Blame vs praise rho: t (df = 170) | 1.94807 | 1.95 | YES | RECONSTRUCTED
+[5.43] Blame vs praise rho: df | 170 | 170 | YES | RECONSTRUCTED
+[5.44] Blame vs praise rho: P | 5.305e-02 | 0.053 | YES | RECONSTRUCTED
+[5.45] Blame vs praise q: b | 20.4543 | 20.5 | YES | RECONSTRUCTED
+[5.46] Blame vs praise q: SE | 7.19022 | 7.2 | YES | RECONSTRUCTED
+[5.47] Blame vs praise q: t (df = 170) | 2.84475 | 2.84 | YES | RECONSTRUCTED
+[5.48] Blame vs praise q: P | 4.991e-03 | 0.005 | YES | RECONSTRUCTED
+[5.53] Blame vs praise alpha: b | 0.0208215 | 0.02 | YES | RECONSTRUCTED
+[5.54] Blame vs praise alpha: SE | 0.0649197 | 0.06 | YES | RECONSTRUCTED
+[5.55] Blame vs praise alpha: t (df = 170) | 0.320727 | 0.32 | YES | RECONSTRUCTED
+[5.56] Blame vs praise alpha: P | 7.488e-01 | 0.75 | YES | RECONSTRUCTED
+[5.49] Blame vs praise beta: b | 0.230164 | 0.23 | YES | RECONSTRUCTED
+[5.50] Blame vs praise beta: SE | 0.112203 | 0.11 | YES | RECONSTRUCTED
+[5.51] Blame vs praise beta: t (df = 170) | 2.05131 | 2.05 | YES | RECONSTRUCTED
+[5.52] Blame vs praise beta: P | 4.177e-02 | 0.042 | YES | RECONSTRUCTED
+[5.104] Blame vs praise theta: b | -0.0106778 | -0.01 | YES | RECONSTRUCTED
+[5.105] Blame vs praise theta: SE | 0.0254379 | 0.03 | YES | RECONSTRUCTED
+[5.106] Blame vs praise theta: t (df = 170) | -0.419759 | -0.42 | YES | RECONSTRUCTED
+[5.107] Blame vs praise theta: P | 6.752e-01 | 0.68 | YES | RECONSTRUCTED
+[5.57] Blame vs praise tau: b | 0.664729 | 0.66 | YES | RECONSTRUCTED
+[5.58] Blame vs praise tau: SE | 0.830282 | 0.83 | YES | RECONSTRUCTED
+[5.59] Blame vs praise tau: t (df = 170) | 0.800606 | 0.80 | YES | RECONSTRUCTED
+[5.60] Blame vs praise tau: P | 4.245e-01 | 0.42 | YES | RECONSTRUCTED
+
+--- Recovery checks for the strategy models (Supplementary Tables S6, S7) ---
+    Parameter recovery for N.3 (the selected model), N.2 and N.4, and model recovery for seven generating models (N.0 to N.5 and A.3), each compared with eight models (N.0 to N.5, A.3, A.0) by WAIC.
+    Datasets are simulated from the generating model's per-participant maximum-likelihood parameters, with that participant's own trials (all 351 recorded), and refitted with the final protocol
+    (pilot chains for informed starts, 6 chains, chains more than 10 deviance units above the best dropped). 20 source participants (10 blame, 10 praise; the same as for the DDM recovery).
+    Parameter recovery: 10 datasets per participant; model recovery: 2 datasets per participant.
+    Columns: r = correlation of the recovered with the source value across source participants (recovered value = mean over a participant's datasets); slope; bias/SD = mean (recovered - source) in source SDs; RMSE;
+    cover95 = share of refits with the source value within posterior mean +- 1.96 posterior sd (approximate: the cache keeps mean and sd); post sd = mean posterior sd; spread = mean SD of the recovered values across a participant's datasets.
+    The additive models are phi-free (p, q, r are on the log-odds scale); sources are per-participant maximum-likelihood parameters (strategy/make_recovery_sources_ml.R), not posterior means.
+     
+    Strategy model NA2: 200 recovery fits from 20 source participants; deviance R-hat above 1.01 in 121 fits; chains kept per fit: minimum 6.
+    parameter      r   slope  bias/SD      RMSE  cover95   post sd    spread
+    alpha      0.876   0.780   -0.609    0.2531    0.780    0.2077    0.2176
+    beta       0.786   1.000   +0.725      0.34    0.970    0.4804    0.3352
+    p          0.649   0.256   +0.212     44.89    0.935     28.42     18.35
+    q          0.542   1.064   +0.635     19.46    0.980     32.18     11.13
+    r          0.999   0.994   +0.069    0.2584    0.960    0.5184    0.4376
+     
+    Strategy model NA3: 200 recovery fits from 20 source participants; deviance R-hat above 1.01 in 103 fits; chains kept per fit: minimum 6.
+    parameter      r   slope  bias/SD      RMSE  cover95   post sd    spread
+    alpha      0.880   0.751   -0.533    0.2383    0.815    0.2078    0.1825
+    beta       0.417   0.216   -0.190     1.144    0.890     0.788    0.5064
+    p          0.646   0.324   +0.385      18.6    0.950     14.35     8.708
+    q          0.615   0.645   +0.397     28.17    0.945     39.63     17.19
+    r          0.999   0.975   +0.083    0.2845    0.945    0.4935    0.3994
+    theta      0.203   0.100   -1.011    0.3501    0.815    0.2041   0.08471
+     
+    Strategy model NA4: 200 recovery fits from 20 source participants; deviance R-hat above 1.01 in 18 fits; chains kept per fit: minimum 6.
+    parameter      r   slope  bias/SD      RMSE  cover95   post sd    spread
+    beta       0.904   0.917   +0.436    0.2846    0.950    0.4904    0.3295
+    p          0.997   1.102   +0.143   0.06803    0.935    0.1044    0.1082
+    q          0.304   1.207   +1.606     45.51    0.990     25.07     11.94
+    r          0.997   1.124   +0.110     0.483    0.950     0.497    0.4705
+     
+    Model recovery: share of simulated datasets won by each model (lowest WAIC, the paper's rule). Rows: generating model; correct = share won by the generating model; margin>2 = share won with a WAIC advantage over the best rival above 2.
+    generated datasets    AA0    AA3    NA0    NA1    NA2    NA3    NA4    NA5  correct  margin>2 median margin
+    AA3             40  0.100  0.125  0.075  0.175  0.075  0.175  0.050  0.225    0.125     0.000        -1.41
+    NA0             40  0.175  0.000  0.275  0.125  0.025  0.000  0.225  0.175    0.275     0.025        -0.81
+    NA1             40  0.050  0.050  0.175  0.325  0.050  0.050  0.225  0.075    0.325     0.075        -0.97
+    NA2             40  0.025  0.000  0.100  0.300  0.125  0.050  0.325  0.075    0.125     0.025        -2.23
+    NA3             40  0.125  0.075  0.100  0.075  0.050  0.300  0.075  0.200    0.300     0.000        -1.17
+    NA4             40  0.150  0.000  0.250  0.100  0.100  0.000  0.275  0.125    0.275     0.075        -0.65
+    NA5             40  0.200  0.025  0.075  0.100  0.025  0.025  0.100  0.450    0.450     0.200        -0.13
+    Population level (WAIC summed over the source participants, one comparison per dataset index): the generating model has the lowest summed WAIC in 13 of 14 comparisons.
+    Share of datasets won by the generating model with BIC: AA3 0.00; NA0 1.00; NA1 0.25; NA2 0.00; NA3 0.07; NA4 0.25; NA5 0.17.
+    Share of datasets won by the generating model with DIC: AA3 0.12; NA0 0.25; NA1 0.28; NA2 0.15; NA3 0.28; NA4 0.33; NA5 0.45.
+    NA2 against NA4 on datasets generated by NA2: NA2 has the lower WAIC in 0.42 of 40 datasets (median WAIC difference NA4 minus NA2: -0.6).
+    NA2 against NA4 on datasets generated by NA4: NA2 has the lower WAIC in 0.20 of 40 datasets (median WAIC difference NA4 minus NA2: -2.2).
+    Figure written: paper_figs\figS6_strategy_param_recovery_NA2 (.pdf and .png).
+    Figure written: paper_figs\figS7_strategy_param_recovery_NA4 (.pdf and .png).
+    Figure written: paper_figs\figS5_strategy_param_recovery_NA3 (.pdf and .png).
+    Figure written: paper_figs\figS20_strategy_model_recovery (.pdf and .png).
+
+--- Is phi identified? Recovery with phi rescaled and p, q, tau rescaled inversely (Supplementary Methods: reason phi was removed) ---
+[5.D3] Ordinary recovery of NA2 with phi: r of recovered phi with its source value (20 participants, 200 fits; stored result, fits not included) | 0.990005 | 0.99 | YES | ANALYSIS
+    In NA2 the choice probability depends on phi only through the products phi x p, phi x q, phi x tau. Data were simulated for the source participants with phi multiplied by 0.5, 2 or 4 and p, q, tau divided by the same factor, so the data distribution is unchanged.
+    If phi were identified, log(recovered phi / source phi) would rise one for one with log(multiplier). 20 source participants, 100 NA2 fits.
+[5.D1] Decoupled recovery of NA2: slope of log(recovered phi / source phi) on log(multiplier) (1 = identified, 0 = not identified) | 0.196639 | 0.20 | YES | ANALYSIS
+[5.D2] Decoupled recovery of NA2: SE of the slope | 0.10735 | 0.11 | YES | ANALYSIS
+    Correlation (log scale) of the recovered phi with the new phi: 0.900; with the source phi: 0.971. phi is not recovered as an independent parameter; the identified products are.
+    Figure written: paper_figs\phi_decoupled_recovery (.pdf and .png).
+
+--- Checklist item e: bounds on beta in the strategy models ---
+[5.70] Upper bound of beta in the selected model file (kidney_decisions_IND_NA2.txt) (prior in code: beta[j] ~ dunif(0,5)) | 5 | 5 | YES | DOCUMENT
+[5.71] Model files that contain beta | 24 | n/a | no manuscript value | DOCUMENT
+[5.72] Model files whose beta prior is dunif(0,5) | 24 | n/a | no manuscript value | DOCUMENT
+    The prior on beta in the model files is dunif(0,5), as stated in the Supplementary Information.
+
+--- Supplementary Fig. S2 (model comparison) ---
+    Fig. 3 written: paper_figs\fig3_strategy_waic (.pdf and .png): summed WAIC of the 18 additive (filled circles) and 18 multiplicative (open squares) models, matched pairs joined.
+    The dashed line marks the best multiplicative model in each condition. RECONSTRUCTED from the caption.
+    Figure written: paper_figs\figS2_model_comparison (.pdf and .png). RECONSTRUCTED from the caption.
+    Fig. S3 parameters: maximum-likelihood estimates of model NA3.
+
+--- Hierarchical strategy models NA0 to NA5 (Supplementary Information: model comparison under partial pooling) ---
+    Positive elpd differences favour NA3. SE: trial-level standard error of the difference (as loo_compare). Ratio = difference / SE. Share = participants whose summed elpd favours NA3.
+    Several fits have divergences, R-hat above 1.01 or low ESS (ids 5.H9): the differences are large relative to this noise, but individual elpd values are approximate.
+[5.H1.NA0] Hierarchical model NA0: elpd_loo (SE 147.8; N = 60372 trials, 172 participants, 400 thinned posterior draws) | -18400 | n/a | no manuscript value | ANALYSIS
+[5.H8.NA0] Hierarchical model NA0: share of participants for whom it is the best of the six models (%) (21 of 172) | 12.2093 | n/a | no manuscript value | ANALYSIS
+[5.H9.NA0] Hierarchical model NA0: divergences / max R-hat (max R-hat 1.145; min bulk ESS 22; max-treedepth hits 0; Pareto k > 0.7 for 897 of 60372 trials) | 0 | n/a | no manuscript value | ANALYSIS
+[5.H2.NA0] Hierarchical NA3 minus NA0: elpd_loo difference (positive favours NA3) | 657.003 | n/a | no manuscript value | ANALYSIS
+[5.H3.NA0] Hierarchical NA3 minus NA0: SE of the difference | 42.6106 | n/a | no manuscript value | ANALYSIS
+[5.H4.NA0] Hierarchical NA3 minus NA0: difference / SE | 15.4188 | n/a | no manuscript value | ANALYSIS
+[5.H5.NA0] Hierarchical NA3 vs NA0: share of participants whose summed elpd favours NA3 (%) (108 of 172) | 62.7907 | n/a | no manuscript value | ANALYSIS
+[5.H6.NA0] Hierarchical NA3 minus NA0: mean elpd difference per participant (SD in extra) (SD 7.24; per-participant dz 0.53) | 3.81978 | n/a | no manuscript value | ANALYSIS
+[5.H1.NA1] Hierarchical model NA1: elpd_loo (SE 149.3; N = 60372 trials, 172 participants, 400 thinned posterior draws) | -17999.1 | n/a | no manuscript value | ANALYSIS
+[5.H8.NA1] Hierarchical model NA1: share of participants for whom it is the best of the six models (%) (30 of 172) | 17.4419 | n/a | no manuscript value | ANALYSIS
+[5.H9.NA1] Hierarchical model NA1: divergences / max R-hat (max R-hat 1.048; min bulk ESS 119; max-treedepth hits 0; Pareto k > 0.7 for 1723 of 60372 trials) | 41 | n/a | no manuscript value | ANALYSIS
+[5.H2.NA1] Hierarchical NA3 minus NA1: elpd_loo difference (positive favours NA3) | 256.155 | n/a | no manuscript value | ANALYSIS
+[5.H3.NA1] Hierarchical NA3 minus NA1: SE of the difference | 31.0496 | n/a | no manuscript value | ANALYSIS
+[5.H4.NA1] Hierarchical NA3 minus NA1: difference / SE | 8.24988 | n/a | no manuscript value | ANALYSIS
+[5.H5.NA1] Hierarchical NA3 vs NA1: share of participants whose summed elpd favours NA3 (%) (82 of 172) | 47.6744 | n/a | no manuscript value | ANALYSIS
+[5.H6.NA1] Hierarchical NA3 minus NA1: mean elpd difference per participant (SD in extra) (SD 5.97; per-participant dz 0.25) | 1.48928 | n/a | no manuscript value | ANALYSIS
+[5.H1.NA2] Hierarchical model NA2: elpd_loo (SE 149.1; N = 60372 trials, 172 participants, 400 thinned posterior draws) | -17878.5 | n/a | no manuscript value | ANALYSIS
+[5.H8.NA2] Hierarchical model NA2: share of participants for whom it is the best of the six models (%) (33 of 172) | 19.186 | n/a | no manuscript value | ANALYSIS
+[5.H9.NA2] Hierarchical model NA2: divergences / max R-hat (max R-hat 1.356; min bulk ESS 9; max-treedepth hits 2; Pareto k > 0.7 for 1970 of 60372 trials) | 35 | n/a | no manuscript value | ANALYSIS
+[5.H2.NA2] Hierarchical NA3 minus NA2: elpd_loo difference (positive favours NA3) | 135.516 | n/a | no manuscript value | ANALYSIS
+[5.H3.NA2] Hierarchical NA3 minus NA2: SE of the difference | 31.4799 | n/a | no manuscript value | ANALYSIS
+[5.H4.NA2] Hierarchical NA3 minus NA2: difference / SE | 4.30484 | n/a | no manuscript value | ANALYSIS
+[5.H5.NA2] Hierarchical NA3 vs NA2: share of participants whose summed elpd favours NA3 (%) (78 of 172) | 45.3488 | n/a | no manuscript value | ANALYSIS
+[5.H6.NA2] Hierarchical NA3 minus NA2: mean elpd difference per participant (SD in extra) (SD 5.46; per-participant dz 0.14) | 0.787883 | n/a | no manuscript value | ANALYSIS
+[5.H1.NA3] Hierarchical model NA3: elpd_loo (SE 149.8; N = 60372 trials, 172 participants, 400 thinned posterior draws) | -17743 | n/a | no manuscript value | ANALYSIS
+[5.H8.NA3] Hierarchical model NA3: share of participants for whom it is the best of the six models (%) (52 of 172) | 30.2326 | n/a | no manuscript value | ANALYSIS
+[5.H9.NA3] Hierarchical model NA3: divergences / max R-hat (max R-hat 1.018; min bulk ESS 76; max-treedepth hits 0; Pareto k > 0.7 for 1956 of 60372 trials) | 98 | n/a | no manuscript value | ANALYSIS
+[5.H1.NA4] Hierarchical model NA4: elpd_loo (SE 148.0; N = 60372 trials, 172 participants, 400 thinned posterior draws) | -18290.8 | n/a | no manuscript value | ANALYSIS
+[5.H8.NA4] Hierarchical model NA4: share of participants for whom it is the best of the six models (%) (15 of 172) | 8.72093 | n/a | no manuscript value | ANALYSIS
+[5.H9.NA4] Hierarchical model NA4: divergences / max R-hat (max R-hat 1.361; min bulk ESS 9; max-treedepth hits 0; Pareto k > 0.7 for 963 of 60372 trials) | 0 | n/a | no manuscript value | ANALYSIS
+[5.H2.NA4] Hierarchical NA3 minus NA4: elpd_loo difference (positive favours NA3) | 547.834 | n/a | no manuscript value | ANALYSIS
+[5.H3.NA4] Hierarchical NA3 minus NA4: SE of the difference | 43.3526 | n/a | no manuscript value | ANALYSIS
+[5.H4.NA4] Hierarchical NA3 minus NA4: difference / SE | 12.6367 | n/a | no manuscript value | ANALYSIS
+[5.H5.NA4] Hierarchical NA3 vs NA4: share of participants whose summed elpd favours NA3 (%) (109 of 172) | 63.3721 | n/a | no manuscript value | ANALYSIS
+[5.H6.NA4] Hierarchical NA3 minus NA4: mean elpd difference per participant (SD in extra) (SD 6.64; per-participant dz 0.48) | 3.18508 | n/a | no manuscript value | ANALYSIS
+[5.H1.NA5] Hierarchical model NA5: elpd_loo (SE 148.2; N = 60372 trials, 172 participants, 400 thinned posterior draws) | -18177.3 | n/a | no manuscript value | ANALYSIS
+[5.H8.NA5] Hierarchical model NA5: share of participants for whom it is the best of the six models (%) (21 of 172) | 12.2093 | n/a | no manuscript value | ANALYSIS
+[5.H9.NA5] Hierarchical model NA5: divergences / max R-hat (max R-hat 1.036; min bulk ESS 100; max-treedepth hits 0; Pareto k > 0.7 for 941 of 60372 trials) | 0 | n/a | no manuscript value | ANALYSIS
+[5.H2.NA5] Hierarchical NA3 minus NA5: elpd_loo difference (positive favours NA3) | 434.312 | n/a | no manuscript value | ANALYSIS
+[5.H3.NA5] Hierarchical NA3 minus NA5: SE of the difference | 30.8388 | n/a | no manuscript value | ANALYSIS
+[5.H4.NA5] Hierarchical NA3 minus NA5: difference / SE | 14.0833 | n/a | no manuscript value | ANALYSIS
+[5.H5.NA5] Hierarchical NA3 vs NA5: share of participants whose summed elpd favours NA3 (%) (114 of 172) | 66.2791 | n/a | no manuscript value | ANALYSIS
+[5.H6.NA5] Hierarchical NA3 minus NA5: mean elpd difference per participant (SD in extra) (SD 4.02; per-participant dz 0.63) | 2.52507 | n/a | no manuscript value | ANALYSIS
+[5.H7] Hierarchical: smallest elpd difference of NA3 over the other models, in SE units (vs NA2) | 4.30484 | n/a | no manuscript value | ANALYSIS
+
+--- Does the hierarchical model shrink extreme individuals? Simulation (Supplementary Information) ---
+    Quantities: Rlife and Rresp (contribution of the full life-expectancy and responsibility ranges to V), lratio (log of their ratio), sens (SD of V_left - V_right), r (preselection boost).
+    Kept = median over the 10 percent most extreme true values of |estimate - median(truth)| / |truth - median(truth)| (1 = full size, below 1 = shrunk toward the middle). Slope 1 = unbiased.
+    Ids: 5.S1 Spearman, 5.S2 slope, 5.S3 kept, 5.S4 and 5.S5 mean estimate in the highest and lowest true decile, 5.S6 and 5.S7 interval coverage (all, extreme 10 percent), 5.S8 and 5.S9 per-participant ML, 5.S0 sampler divergences, 5.S10 nu.
+[5.S0.w_normal] Simulation, winsorised truth, normal population: divergences of the hierarchical fit (max-treedepth hits 889; max R-hat 1.038; min bulk ESS 184; 86 simulated participants) | 109 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_normal.Rlife] Simulation, winsorised truth, normal population, Rlife: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.966162 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_normal.Rlife] Simulation, winsorised truth, normal population, Rlife: slope of estimate on truth, hierarchical (scale: raw) | 0.0412871 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_normal.Rlife] Simulation, winsorised truth, normal population, Rlife: extremes kept (1 = full size), hierarchical (scale: raw) | 0.981624 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_normal.Rlife] Simulation, winsorised truth, normal population, Rlife: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 1309.13) | 97.2877 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_normal.Rlife] Simulation, winsorised truth, normal population, Rlife: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth 2.71) | 2.65381 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_normal.Rlife] Simulation, winsorised truth, normal population, Rlife: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.906977 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_normal.Rlife] Simulation, winsorised truth, normal population, Rlife: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.777778 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_normal.Rlife] Simulation, winsorised truth, normal population, Rlife: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.967921 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_normal.Rlife] Simulation, winsorised truth, normal population, Rlife: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 34442.71) | 1.32209 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_normal.Rresp] Simulation, winsorised truth, normal population, Rresp: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.961154 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_normal.Rresp] Simulation, winsorised truth, normal population, Rresp: slope of estimate on truth, hierarchical (scale: raw) | 0.18819 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_normal.Rresp] Simulation, winsorised truth, normal population, Rresp: extremes kept (1 = full size), hierarchical (scale: raw) | 0.36589 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_normal.Rresp] Simulation, winsorised truth, normal population, Rresp: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 59.70) | 20.9733 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_normal.Rresp] Simulation, winsorised truth, normal population, Rresp: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth -0.62) | -0.825287 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_normal.Rresp] Simulation, winsorised truth, normal population, Rresp: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.837209 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_normal.Rresp] Simulation, winsorised truth, normal population, Rresp: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.222222 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_normal.Rresp] Simulation, winsorised truth, normal population, Rresp: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.955521 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_normal.Rresp] Simulation, winsorised truth, normal population, Rresp: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 6.13) | 0.991112 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_normal.lratio] Simulation, winsorised truth, normal population, lratio: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.985754 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_normal.lratio] Simulation, winsorised truth, normal population, lratio: slope of estimate on truth, hierarchical (scale: raw) | 0.731152 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_normal.lratio] Simulation, winsorised truth, normal population, lratio: extremes kept (1 = full size), hierarchical (scale: raw) | 0.774713 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_normal.lratio] Simulation, winsorised truth, normal population, lratio: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 2.39) | 1.52274 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_normal.lratio] Simulation, winsorised truth, normal population, lratio: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth -3.11) | -2.79472 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_normal.lratio] Simulation, winsorised truth, normal population, lratio: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.802326 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_normal.lratio] Simulation, winsorised truth, normal population, lratio: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.555556 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_normal.lratio] Simulation, winsorised truth, normal population, lratio: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.954658 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_normal.lratio] Simulation, winsorised truth, normal population, lratio: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 1.08) | 0.870802 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_normal.sens] Simulation, winsorised truth, normal population, sens: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.963357 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_normal.sens] Simulation, winsorised truth, normal population, sens: slope of estimate on truth, hierarchical (scale: raw) | 0.0408068 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_normal.sens] Simulation, winsorised truth, normal population, sens: extremes kept (1 = full size), hierarchical (scale: raw) | 0.817264 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_normal.sens] Simulation, winsorised truth, normal population, sens: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 534.57) | 39.3194 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_normal.sens] Simulation, winsorised truth, normal population, sens: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth 1.79) | 1.75172 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_normal.sens] Simulation, winsorised truth, normal population, sens: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.94186 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_normal.sens] Simulation, winsorised truth, normal population, sens: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.777778 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_normal.sens] Simulation, winsorised truth, normal population, sens: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.965074 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_normal.sens] Simulation, winsorised truth, normal population, sens: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 33757.94) | 1.3556 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_normal.r] Simulation, winsorised truth, normal population, r: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.882858 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_normal.r] Simulation, winsorised truth, normal population, r: slope of estimate on truth, hierarchical (scale: raw) | 0.696067 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_normal.r] Simulation, winsorised truth, normal population, r: extremes kept (1 = full size), hierarchical (scale: raw) | 0.891962 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_normal.r] Simulation, winsorised truth, normal population, r: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 6.83) | 5.1025 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_normal.r] Simulation, winsorised truth, normal population, r: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth 0.00) | 0.194482 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_normal.r] Simulation, winsorised truth, normal population, r: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.813953 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_normal.r] Simulation, winsorised truth, normal population, r: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.777778 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_normal.r] Simulation, winsorised truth, normal population, r: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.903244 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_normal.r] Simulation, winsorised truth, normal population, r: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 1.72) | 1.04129 | n/a | no manuscript value | ANALYSIS
+[5.S0.w_t] Simulation, winsorised truth, t population: divergences of the hierarchical fit (max-treedepth hits 1833; max R-hat 1.140; min bulk ESS 22; 86 simulated participants) | 159 | n/a | no manuscript value | ANALYSIS
+[5.S10.w_t] Simulation, winsorised truth, t population: degrees of freedom nu of the t population (median) (90% interval 4.2 to 35.6) | 10.4965 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_t.Rlife] Simulation, winsorised truth, t population, Rlife: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.968398 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_t.Rlife] Simulation, winsorised truth, t population, Rlife: slope of estimate on truth, hierarchical (scale: raw) | 0.0506762 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_t.Rlife] Simulation, winsorised truth, t population, Rlife: extremes kept (1 = full size), hierarchical (scale: raw) | 0.95045 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_t.Rlife] Simulation, winsorised truth, t population, Rlife: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 1309.13) | 117.515 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_t.Rlife] Simulation, winsorised truth, t population, Rlife: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth 2.71) | 2.65125 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_t.Rlife] Simulation, winsorised truth, t population, Rlife: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.94186 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_t.Rlife] Simulation, winsorised truth, t population, Rlife: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.888889 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_t.Rlife] Simulation, winsorised truth, t population, Rlife: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.967921 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_t.Rlife] Simulation, winsorised truth, t population, Rlife: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 34442.71) | 1.32209 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_t.Rresp] Simulation, winsorised truth, t population, Rresp: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.962342 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_t.Rresp] Simulation, winsorised truth, t population, Rresp: slope of estimate on truth, hierarchical (scale: raw) | 0.19978 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_t.Rresp] Simulation, winsorised truth, t population, Rresp: extremes kept (1 = full size), hierarchical (scale: raw) | 0.411603 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_t.Rresp] Simulation, winsorised truth, t population, Rresp: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 59.70) | 21.5798 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_t.Rresp] Simulation, winsorised truth, t population, Rresp: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth -0.62) | -0.834532 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_t.Rresp] Simulation, winsorised truth, t population, Rresp: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.813953 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_t.Rresp] Simulation, winsorised truth, t population, Rresp: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.222222 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_t.Rresp] Simulation, winsorised truth, t population, Rresp: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.955521 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_t.Rresp] Simulation, winsorised truth, t population, Rresp: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 6.13) | 0.991112 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_t.lratio] Simulation, winsorised truth, t population, lratio: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.986735 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_t.lratio] Simulation, winsorised truth, t population, lratio: slope of estimate on truth, hierarchical (scale: raw) | 0.743492 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_t.lratio] Simulation, winsorised truth, t population, lratio: extremes kept (1 = full size), hierarchical (scale: raw) | 0.788904 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_t.lratio] Simulation, winsorised truth, t population, lratio: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 2.39) | 1.53996 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_t.lratio] Simulation, winsorised truth, t population, lratio: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth -3.11) | -2.85827 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_t.lratio] Simulation, winsorised truth, t population, lratio: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.77907 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_t.lratio] Simulation, winsorised truth, t population, lratio: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.555556 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_t.lratio] Simulation, winsorised truth, t population, lratio: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.954658 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_t.lratio] Simulation, winsorised truth, t population, lratio: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 1.08) | 0.870802 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_t.sens] Simulation, winsorised truth, t population, sens: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.964979 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_t.sens] Simulation, winsorised truth, t population, sens: slope of estimate on truth, hierarchical (scale: raw) | 0.0501017 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_t.sens] Simulation, winsorised truth, t population, sens: extremes kept (1 = full size), hierarchical (scale: raw) | 0.820945 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_t.sens] Simulation, winsorised truth, t population, sens: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 534.57) | 47.5695 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_t.sens] Simulation, winsorised truth, t population, sens: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth 1.79) | 1.74716 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_t.sens] Simulation, winsorised truth, t population, sens: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.953488 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_t.sens] Simulation, winsorised truth, t population, sens: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.888889 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_t.sens] Simulation, winsorised truth, t population, sens: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.965074 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_t.sens] Simulation, winsorised truth, t population, sens: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 33757.94) | 1.3556 | n/a | no manuscript value | ANALYSIS
+[5.S1.w_t.r] Simulation, winsorised truth, t population, r: Spearman correlation with the truth, hierarchical (scale: raw) (n = 86) | 0.896634 | n/a | no manuscript value | ANALYSIS
+[5.S2.w_t.r] Simulation, winsorised truth, t population, r: slope of estimate on truth, hierarchical (scale: raw) | 0.704308 | n/a | no manuscript value | ANALYSIS
+[5.S3.w_t.r] Simulation, winsorised truth, t population, r: extremes kept (1 = full size), hierarchical (scale: raw) | 0.877289 | n/a | no manuscript value | ANALYSIS
+[5.S4.w_t.r] Simulation, winsorised truth, t population, r: mean estimate in the highest true decile, hierarchical (scale: raw) (mean truth 6.83) | 5.13062 | n/a | no manuscript value | ANALYSIS
+[5.S5.w_t.r] Simulation, winsorised truth, t population, r: mean estimate in the lowest true decile, hierarchical (scale: raw) (mean truth 0.00) | 0.17154 | n/a | no manuscript value | ANALYSIS
+[5.S6.w_t.r] Simulation, winsorised truth, t population, r: 95% interval coverage of the truth, all participants, hierarchical (scale: raw) | 0.790698 | n/a | no manuscript value | ANALYSIS
+[5.S7.w_t.r] Simulation, winsorised truth, t population, r: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: raw) | 0.777778 | n/a | no manuscript value | ANALYSIS
+[5.S8.w_t.r] Simulation, winsorised truth, t population, r: Spearman correlation with the truth, per-participant ML (scale: raw) | 0.903244 | n/a | no manuscript value | ANALYSIS
+[5.S9.w_t.r] Simulation, winsorised truth, t population, r: extremes kept (1 = full size), per-participant ML (scale: raw) (slope 1.72) | 1.04129 | n/a | no manuscript value | ANALYSIS
+[5.S0.ml_normal] Simulation, raw ML truth, normal population: divergences of the hierarchical fit (max-treedepth hits 99; max R-hat 1.014; min bulk ESS 153; 86 simulated participants) | 105 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_normal.Rlife] Simulation, raw ML truth, normal population, Rlife: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 86) | 0.967734 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_normal.Rlife] Simulation, raw ML truth, normal population, Rlife: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.315284 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_normal.Rlife] Simulation, raw ML truth, normal population, Rlife: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.928615 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_normal.Rlife] Simulation, raw ML truth, normal population, Rlife: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 6.14) | 3.90947 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_normal.Rlife] Simulation, raw ML truth, normal population, Rlife: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 0.69) | 0.779006 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_normal.Rlife] Simulation, raw ML truth, normal population, Rlife: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.872093 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_normal.Rlife] Simulation, raw ML truth, normal population, Rlife: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 0.666667 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_normal.Rlife] Simulation, raw ML truth, normal population, Rlife: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.966465 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_normal.Rlife] Simulation, raw ML truth, normal population, Rlife: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.17) | 1.01029 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_normal.Rresp] Simulation, raw ML truth, normal population, Rresp: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 86) | 0.946092 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_normal.Rresp] Simulation, raw ML truth, normal population, Rresp: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.739906 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_normal.Rresp] Simulation, raw ML truth, normal population, Rresp: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.959457 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_normal.Rresp] Simulation, raw ML truth, normal population, Rresp: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 4.02) | 2.71964 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_normal.Rresp] Simulation, raw ML truth, normal population, Rresp: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth -0.83) | -0.87713 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_normal.Rresp] Simulation, raw ML truth, normal population, Rresp: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.837209 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_normal.Rresp] Simulation, raw ML truth, normal population, Rresp: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 0.777778 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_normal.Rresp] Simulation, raw ML truth, normal population, Rresp: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.967734 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_normal.Rresp] Simulation, raw ML truth, normal population, Rresp: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.13) | 1.08948 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_normal.lratio] Simulation, raw ML truth, normal population, lratio: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 85) | 0.97608 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_normal.lratio] Simulation, raw ML truth, normal population, lratio: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.545821 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_normal.lratio] Simulation, raw ML truth, normal population, lratio: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.919799 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_normal.lratio] Simulation, raw ML truth, normal population, lratio: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 2.08) | 1.69573 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_normal.lratio] Simulation, raw ML truth, normal population, lratio: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth -4.30) | -3.0043 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_normal.lratio] Simulation, raw ML truth, normal population, lratio: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.894118 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_normal.lratio] Simulation, raw ML truth, normal population, lratio: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 0.777778 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_normal.lratio] Simulation, raw ML truth, normal population, lratio: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.960836 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_normal.lratio] Simulation, raw ML truth, normal population, lratio: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.02) | 0.91951 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_normal.sens] Simulation, raw ML truth, normal population, sens: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 86) | 0.947318 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_normal.sens] Simulation, raw ML truth, normal population, sens: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.245512 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_normal.sens] Simulation, raw ML truth, normal population, sens: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.927411 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_normal.sens] Simulation, raw ML truth, normal population, sens: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 5.43) | 3.13125 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_normal.sens] Simulation, raw ML truth, normal population, sens: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 0.96) | 0.971856 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_normal.sens] Simulation, raw ML truth, normal population, sens: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.872093 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_normal.sens] Simulation, raw ML truth, normal population, sens: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 0.777778 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_normal.sens] Simulation, raw ML truth, normal population, sens: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.950073 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_normal.sens] Simulation, raw ML truth, normal population, sens: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.19) | 1.03332 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_normal.r] Simulation, raw ML truth, normal population, r: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 86) | 0.900803 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_normal.r] Simulation, raw ML truth, normal population, r: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.787685 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_normal.r] Simulation, raw ML truth, normal population, r: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.928695 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_normal.r] Simulation, raw ML truth, normal population, r: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 2.62) | 2.23807 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_normal.r] Simulation, raw ML truth, normal population, r: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 0.00) | 0.134138 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_normal.r] Simulation, raw ML truth, normal population, r: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.790698 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_normal.r] Simulation, raw ML truth, normal population, r: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 0.777778 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_normal.r] Simulation, raw ML truth, normal population, r: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.912721 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_normal.r] Simulation, raw ML truth, normal population, r: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.01) | 1 | n/a | no manuscript value | ANALYSIS
+[5.S0.ml_t] Simulation, raw ML truth, t population: divergences of the hierarchical fit (max-treedepth hits 438; max R-hat 1.059; min bulk ESS 79; 86 simulated participants) | 485 | n/a | no manuscript value | ANALYSIS
+[5.S10.ml_t] Simulation, raw ML truth, t population: degrees of freedom nu of the t population (median) (90% interval 2.6 to 12.3) | 4.66735 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_t.Rlife] Simulation, raw ML truth, t population, Rlife: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 86) | 0.970282 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_t.Rlife] Simulation, raw ML truth, t population, Rlife: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.372549 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_t.Rlife] Simulation, raw ML truth, t population, Rlife: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.921515 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_t.Rlife] Simulation, raw ML truth, t population, Rlife: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 6.14) | 4.12294 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_t.Rlife] Simulation, raw ML truth, t population, Rlife: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 0.69) | 0.831868 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_t.Rlife] Simulation, raw ML truth, t population, Rlife: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.895349 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_t.Rlife] Simulation, raw ML truth, t population, Rlife: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 0.888889 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_t.Rlife] Simulation, raw ML truth, t population, Rlife: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.966465 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_t.Rlife] Simulation, raw ML truth, t population, Rlife: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.17) | 1.01029 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_t.Rresp] Simulation, raw ML truth, t population, Rresp: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 86) | 0.960904 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_t.Rresp] Simulation, raw ML truth, t population, Rresp: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.766923 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_t.Rresp] Simulation, raw ML truth, t population, Rresp: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.959928 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_t.Rresp] Simulation, raw ML truth, t population, Rresp: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 4.02) | 2.85516 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_t.Rresp] Simulation, raw ML truth, t population, Rresp: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth -0.83) | -0.90154 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_t.Rresp] Simulation, raw ML truth, t population, Rresp: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.883721 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_t.Rresp] Simulation, raw ML truth, t population, Rresp: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 0.777778 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_t.Rresp] Simulation, raw ML truth, t population, Rresp: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.967734 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_t.Rresp] Simulation, raw ML truth, t population, Rresp: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.13) | 1.08948 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_t.lratio] Simulation, raw ML truth, t population, lratio: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 85) | 0.977252 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_t.lratio] Simulation, raw ML truth, t population, lratio: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.586382 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_t.lratio] Simulation, raw ML truth, t population, lratio: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.901816 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_t.lratio] Simulation, raw ML truth, t population, lratio: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 2.08) | 1.70246 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_t.lratio] Simulation, raw ML truth, t population, lratio: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth -4.30) | -3.14491 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_t.lratio] Simulation, raw ML truth, t population, lratio: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.905882 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_t.lratio] Simulation, raw ML truth, t population, lratio: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 0.888889 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_t.lratio] Simulation, raw ML truth, t population, lratio: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.960836 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_t.lratio] Simulation, raw ML truth, t population, lratio: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.02) | 0.91951 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_t.sens] Simulation, raw ML truth, t population, sens: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 86) | 0.95296 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_t.sens] Simulation, raw ML truth, t population, sens: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.31476 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_t.sens] Simulation, raw ML truth, t population, sens: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.92982 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_t.sens] Simulation, raw ML truth, t population, sens: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 5.43) | 3.44018 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_t.sens] Simulation, raw ML truth, t population, sens: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 0.96) | 0.97471 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_t.sens] Simulation, raw ML truth, t population, sens: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.930233 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_t.sens] Simulation, raw ML truth, t population, sens: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 1 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_t.sens] Simulation, raw ML truth, t population, sens: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.950073 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_t.sens] Simulation, raw ML truth, t population, sens: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.19) | 1.03332 | n/a | no manuscript value | ANALYSIS
+[5.S1.ml_t.r] Simulation, raw ML truth, t population, r: Spearman correlation with the truth, hierarchical (scale: signed log (lratio raw)) (n = 86) | 0.911534 | n/a | no manuscript value | ANALYSIS
+[5.S2.ml_t.r] Simulation, raw ML truth, t population, r: slope of estimate on truth, hierarchical (scale: signed log (lratio raw)) | 0.863352 | n/a | no manuscript value | ANALYSIS
+[5.S3.ml_t.r] Simulation, raw ML truth, t population, r: extremes kept (1 = full size), hierarchical (scale: signed log (lratio raw)) | 0.924187 | n/a | no manuscript value | ANALYSIS
+[5.S4.ml_t.r] Simulation, raw ML truth, t population, r: mean estimate in the highest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 2.62) | 2.42253 | n/a | no manuscript value | ANALYSIS
+[5.S5.ml_t.r] Simulation, raw ML truth, t population, r: mean estimate in the lowest true decile, hierarchical (scale: signed log (lratio raw)) (mean truth 0.00) | 0.142796 | n/a | no manuscript value | ANALYSIS
+[5.S6.ml_t.r] Simulation, raw ML truth, t population, r: 95% interval coverage of the truth, all participants, hierarchical (scale: signed log (lratio raw)) | 0.813953 | n/a | no manuscript value | ANALYSIS
+[5.S7.ml_t.r] Simulation, raw ML truth, t population, r: 95% interval coverage of the truth, most extreme 10%, hierarchical (scale: signed log (lratio raw)) | 1 | n/a | no manuscript value | ANALYSIS
+[5.S8.ml_t.r] Simulation, raw ML truth, t population, r: Spearman correlation with the truth, per-participant ML (scale: signed log (lratio raw)) | 0.912721 | n/a | no manuscript value | ANALYSIS
+[5.S9.ml_t.r] Simulation, raw ML truth, t population, r: extremes kept (1 = full size), per-participant ML (scale: signed log (lratio raw)) (slope 1.01) | 1 | n/a | no manuscript value | ANALYSIS
+
+--- Condition differences in the parameters of NA3: Supplementary Table S13 and the Condition Test (Supplementary Information) ---
+    Table S13 (ids 5.C): blameworthy minus praiseworthy; two-stage b, t(170) and P from the JAGS posterior means (pooled-variance t test); hierarchical b and 95
+    Condition Test (ids 5.K): praiseworthy minus blameworthy; hier = hierarchical, jags = two-stage JAGS, ml = two-stage ML. 5.K1 correlation, 5.K2 slope and 5.K3 RMSE of the estimated against the true difference over the 5 replicates;
+    5.K4 tests declaring a difference among the 24 with permuted labels (Welch P < .05, or credible interval excluding 0 for hier); 5.K5 the P of the jags test that did.
+[5.C1.b] Table S13: p, two-stage difference (blame minus praise; 87 vs 85 participants) | 5.18164 | 5.18 | YES | ANALYSIS
+[5.C1.t] Table S13: p, two-stage t(170) | 1.94807 | 1.95 | YES | ANALYSIS
+[5.C1.P] Table S13: p, two-stage P | 5.305e-02 | 0.053 | YES | ANALYSIS
+[5.C2.b] Table S13: q, two-stage difference (blame minus praise; 87 vs 85 participants) | 20.4543 | 20.45 | YES | ANALYSIS
+[5.C2.t] Table S13: q, two-stage t(170) | 2.84475 | 2.84 | YES | ANALYSIS
+[5.C2.P] Table S13: q, two-stage P | 4.991e-03 | 0.005 | YES | ANALYSIS
+[5.C3.b] Table S13: alpha, two-stage difference (blame minus praise; 87 vs 85 participants) | 0.0208215 | 0.02 | YES | ANALYSIS
+[5.C3.t] Table S13: alpha, two-stage t(170) | 0.320727 | 0.32 | YES | ANALYSIS
+[5.C3.P] Table S13: alpha, two-stage P | 7.488e-01 | 0.75 | YES | ANALYSIS
+[5.C4.b] Table S13: beta, two-stage difference (blame minus praise; 87 vs 85 participants) | 0.230164 | 0.23 | YES | ANALYSIS
+[5.C4.t] Table S13: beta, two-stage t(170) | 2.05131 | 2.05 | YES | ANALYSIS
+[5.C4.P] Table S13: beta, two-stage P | 4.177e-02 | 0.042 | YES | ANALYSIS
+[5.C5.b] Table S13: theta, two-stage difference (blame minus praise; 87 vs 85 participants) | -0.0106778 | -0.01 | YES | ANALYSIS
+[5.C5.t] Table S13: theta, two-stage t(170) | -0.419759 | -0.42 | YES | ANALYSIS
+[5.C5.P] Table S13: theta, two-stage P | 6.752e-01 | 0.68 | YES | ANALYSIS
+[5.C6.b] Table S13: tau (r), two-stage difference (blame minus praise; 87 vs 85 participants) | 0.664729 | 0.66 | YES | ANALYSIS
+[5.C6.t] Table S13: tau (r), two-stage t(170) | 0.800606 | 0.80 | YES | ANALYSIS
+[5.C6.P] Table S13: tau (r), two-stage P | 4.245e-01 | 0.42 | YES | ANALYSIS
+[5.C1.hb] Table S13: p, hierarchical population difference (blame minus praise) | 1.0997 | 1.10 | YES | ANALYSIS
+[5.C1.lo] Table S13: p, hierarchical 95% credible interval, lower | -0.1616 | -0.16 | YES | ANALYSIS
+[5.C1.hi] Table S13: p, hierarchical 95% credible interval, upper | 2.5234 | 2.52 | YES | ANALYSIS
+[5.C2.hb] Table S13: q, hierarchical population difference (blame minus praise) | 1.4857 | 1.49 | YES | ANALYSIS
+[5.C2.lo] Table S13: q, hierarchical 95% credible interval, lower | -2.2022 | -2.20 | YES | ANALYSIS
+[5.C2.hi] Table S13: q, hierarchical 95% credible interval, upper | 4.9972 | 5.00 | YES | ANALYSIS
+[5.C3.hb] Table S13: alpha, hierarchical population difference (blame minus praise) | -0.0767 | -0.08 | YES | ANALYSIS
+[5.C3.lo] Table S13: alpha, hierarchical 95% credible interval, lower | -0.179 | -0.18 | YES | ANALYSIS
+[5.C3.hi] Table S13: alpha, hierarchical 95% credible interval, upper | 0.0243 | 0.02 | YES | ANALYSIS
+[5.C4.hb] Table S13: beta, hierarchical population difference (blame minus praise) | 0.3469 | 0.35 | YES | ANALYSIS
+[5.C4.lo] Table S13: beta, hierarchical 95% credible interval, lower | 0.1897 | 0.19 | YES | ANALYSIS
+[5.C4.hi] Table S13: beta, hierarchical 95% credible interval, upper | 0.4915 | 0.49 | YES | ANALYSIS
+[5.C5.hb] Table S13: theta, hierarchical population difference (blame minus praise) | -0.0252 | -0.03 | YES | ANALYSIS
+[5.C5.lo] Table S13: theta, hierarchical 95% credible interval, lower | -0.0932 | -0.09 | YES | ANALYSIS
+[5.C5.hi] Table S13: theta, hierarchical 95% credible interval, upper | 0.044 | 0.04 | YES | ANALYSIS
+[5.C6.hb] Table S13: tau (r), hierarchical population difference (blame minus praise) | 0.3836 | 0.38 | YES | ANALYSIS
+[5.C6.lo] Table S13: tau (r), hierarchical 95% credible interval, lower | -0.8343 | -0.83 | YES | ANALYSIS
+[5.C6.hi] Table S13: tau (r), hierarchical 95% credible interval, upper | 1.9847 | 1.98 | YES | ANALYSIS
+[5.C0.n] Table S13: parameters whose hierarchical 95% credible interval excludes zero (the SI: only beta) (beta) | 1 | 1 | YES | ANALYSIS
+[5.K1.p.hier] Condition Test, p, hier: correlation of the estimated with the true difference (5 replicates) | 0.738338 | 0.74 | YES | ANALYSIS
+[5.K2.p.hier] Condition Test, p, hier: slope of the estimated on the true difference (5 replicates) | 0.0345934 | n/a | no manuscript value | ANALYSIS
+[5.K3.p.hier] Condition Test, p, hier: root mean squared error (5 replicates) (bias -2.234) | 8.654 | n/a | no manuscript value | ANALYSIS
+[5.K1.p.jags] Condition Test, p, jags: correlation of the estimated with the true difference (5 replicates) | 0.406317 | n/a | no manuscript value | ANALYSIS
+[5.K2.p.jags] Condition Test, p, jags: slope of the estimated on the true difference (5 replicates) | 0.192473 | n/a | no manuscript value | ANALYSIS
+[5.K3.p.jags] Condition Test, p, jags: root mean squared error (5 replicates) (bias -1.140) | 8.01197 | n/a | no manuscript value | ANALYSIS
+[5.K1.p.ml] Condition Test, p, ml: correlation of the estimated with the true difference (5 replicates) | 0.0713133 | n/a | no manuscript value | ANALYSIS
+[5.K2.p.ml] Condition Test, p, ml: slope of the estimated on the true difference (5 replicates) | 0.0494959 | n/a | no manuscript value | ANALYSIS
+[5.K3.p.ml] Condition Test, p, ml: root mean squared error (5 replicates) (bias -0.896) | 10.2175 | n/a | no manuscript value | ANALYSIS
+[5.K1.q.hier] Condition Test, q, hier: correlation of the estimated with the true difference (5 replicates) | 0.919226 | 0.92 | YES | ANALYSIS
+[5.K2.q.hier] Condition Test, q, hier: slope of the estimated on the true difference (5 replicates) | 0.154034 | 0.15 | YES | ANALYSIS
+[5.K3.q.hier] Condition Test, q, hier: root mean squared error (5 replicates) (bias -0.455) | 8.37458 | 8.4 | YES | ANALYSIS
+[5.K1.q.jags] Condition Test, q, jags: correlation of the estimated with the true difference (5 replicates) | 0.908762 | 0.91 | YES | ANALYSIS
+[5.K2.q.jags] Condition Test, q, jags: slope of the estimated on the true difference (5 replicates) | 2.49462 | 2.5 | YES | ANALYSIS
+[5.K3.q.jags] Condition Test, q, jags: root mean squared error (5 replicates) (bias 3.104) | 18.8158 | 18.8 | YES | ANALYSIS
+[5.K1.q.ml] Condition Test, q, ml: correlation of the estimated with the true difference (5 replicates) | 0.707523 | n/a | no manuscript value | ANALYSIS
+[5.K2.q.ml] Condition Test, q, ml: slope of the estimated on the true difference (5 replicates) | 7.30102 | n/a | no manuscript value | ANALYSIS
+[5.K3.q.ml] Condition Test, q, ml: root mean squared error (5 replicates) (bias 27.671) | 98.9256 | n/a | no manuscript value | ANALYSIS
+[5.K1.alpha.hier] Condition Test, alpha, hier: correlation of the estimated with the true difference (5 replicates) | 0.603118 | 0.60 | YES | ANALYSIS
+[5.K2.alpha.hier] Condition Test, alpha, hier: slope of the estimated on the true difference (5 replicates) | 0.657693 | n/a | no manuscript value | ANALYSIS
+[5.K3.alpha.hier] Condition Test, alpha, hier: root mean squared error (5 replicates) (bias -0.021) | 0.0692259 | n/a | no manuscript value | ANALYSIS
+[5.K1.alpha.jags] Condition Test, alpha, jags: correlation of the estimated with the true difference (5 replicates) | 0.714899 | n/a | no manuscript value | ANALYSIS
+[5.K2.alpha.jags] Condition Test, alpha, jags: slope of the estimated on the true difference (5 replicates) | 0.987902 | n/a | no manuscript value | ANALYSIS
+[5.K3.alpha.jags] Condition Test, alpha, jags: root mean squared error (5 replicates) (bias 0.006) | 0.0684927 | n/a | no manuscript value | ANALYSIS
+[5.K1.alpha.ml] Condition Test, alpha, ml: correlation of the estimated with the true difference (5 replicates) | 0.773861 | 0.77 | YES | ANALYSIS
+[5.K2.alpha.ml] Condition Test, alpha, ml: slope of the estimated on the true difference (5 replicates) | 0.751263 | n/a | no manuscript value | ANALYSIS
+[5.K3.alpha.ml] Condition Test, alpha, ml: root mean squared error (5 replicates) (bias -0.012) | 0.0484378 | n/a | no manuscript value | ANALYSIS
+[5.K1.beta.hier] Condition Test, beta, hier: correlation of the estimated with the true difference (5 replicates) | 0.753877 | 0.75 | YES | ANALYSIS
+[5.K2.beta.hier] Condition Test, beta, hier: slope of the estimated on the true difference (5 replicates) | 0.60971 | 0.61 | YES | ANALYSIS
+[5.K3.beta.hier] Condition Test, beta, hier: root mean squared error (5 replicates) (bias -0.024) | 0.117665 | n/a | no manuscript value | ANALYSIS
+[5.K1.beta.jags] Condition Test, beta, jags: correlation of the estimated with the true difference (5 replicates) | -0.0937421 | -0.09 | YES | ANALYSIS
+[5.K2.beta.jags] Condition Test, beta, jags: slope of the estimated on the true difference (5 replicates) | -0.028386 | n/a | no manuscript value | ANALYSIS
+[5.K3.beta.jags] Condition Test, beta, jags: root mean squared error (5 replicates) (bias -0.031) | 0.189846 | n/a | no manuscript value | ANALYSIS
+[5.K1.beta.ml] Condition Test, beta, ml: correlation of the estimated with the true difference (5 replicates) | -0.938592 | -0.94 | YES | ANALYSIS
+[5.K2.beta.ml] Condition Test, beta, ml: slope of the estimated on the true difference (5 replicates) | -0.48824 | n/a | no manuscript value | ANALYSIS
+[5.K3.beta.ml] Condition Test, beta, ml: root mean squared error (5 replicates) (bias -0.196) | 0.327428 | n/a | no manuscript value | ANALYSIS
+[5.K1.theta.hier] Condition Test, theta, hier: correlation of the estimated with the true difference (5 replicates) | 0.886881 | 0.89 | YES | ANALYSIS
+[5.K2.theta.hier] Condition Test, theta, hier: slope of the estimated on the true difference (5 replicates) | 0.85727 | 0.86 | YES | ANALYSIS
+[5.K3.theta.hier] Condition Test, theta, hier: root mean squared error (5 replicates) (bias -0.012) | 0.0310917 | n/a | no manuscript value | ANALYSIS
+[5.K1.theta.jags] Condition Test, theta, jags: correlation of the estimated with the true difference (5 replicates) | 0.763306 | n/a | no manuscript value | ANALYSIS
+[5.K2.theta.jags] Condition Test, theta, jags: slope of the estimated on the true difference (5 replicates) | 0.223526 | n/a | no manuscript value | ANALYSIS
+[5.K3.theta.jags] Condition Test, theta, jags: root mean squared error (5 replicates) (bias -0.006) | 0.0489469 | n/a | no manuscript value | ANALYSIS
+[5.K1.theta.ml] Condition Test, theta, ml: correlation of the estimated with the true difference (5 replicates) | 0.638916 | n/a | no manuscript value | ANALYSIS
+[5.K2.theta.ml] Condition Test, theta, ml: slope of the estimated on the true difference (5 replicates) | 0.460001 | n/a | no manuscript value | ANALYSIS
+[5.K3.theta.ml] Condition Test, theta, ml: root mean squared error (5 replicates) (bias 0.033) | 0.0574136 | n/a | no manuscript value | ANALYSIS
+[5.K1.r.hier] Condition Test, tau (r), hier: correlation of the estimated with the true difference (5 replicates) | 0.00362084 | 0.00 | YES | ANALYSIS
+[5.K2.r.hier] Condition Test, tau (r), hier: slope of the estimated on the true difference (5 replicates) | 0.00513757 | n/a | no manuscript value | ANALYSIS
+[5.K3.r.hier] Condition Test, tau (r), hier: root mean squared error (5 replicates) (bias -0.199) | 0.380995 | n/a | no manuscript value | ANALYSIS
+[5.K1.r.jags] Condition Test, tau (r), jags: correlation of the estimated with the true difference (5 replicates) | 0.716971 | 0.72 | YES | ANALYSIS
+[5.K2.r.jags] Condition Test, tau (r), jags: slope of the estimated on the true difference (5 replicates) | 2.99174 | 3.0 | YES | ANALYSIS
+[5.K3.r.jags] Condition Test, tau (r), jags: root mean squared error (5 replicates) (bias 0.135) | 0.674227 | n/a | no manuscript value | ANALYSIS
+[5.K1.r.ml] Condition Test, tau (r), ml: correlation of the estimated with the true difference (5 replicates) | 0.85451 | 0.85 | YES | ANALYSIS
+[5.K2.r.ml] Condition Test, tau (r), ml: slope of the estimated on the true difference (5 replicates) | 5.45768 | 5.5 | YES | ANALYSIS
+[5.K3.r.ml] Condition Test, tau (r), ml: root mean squared error (5 replicates) (bias 0.167) | 1.05452 | n/a | no manuscript value | ANALYSIS
+[5.K4.hier] Condition Test, permuted labels, hier: tests declaring a difference (of 24) | 0 | 0 | YES | ANALYSIS
+[5.K4.jags] Condition Test, permuted labels, jags: tests declaring a difference (of 24) (q (replicate 3)) | 1 | 1 | YES | ANALYSIS
+[5.K4.ml] Condition Test, permuted labels, ml: tests declaring a difference (of 24) | 0 | 0 | YES | ANALYSIS
+[5.K5.1] Condition Test, permuted labels, jags: P of the test declaring a difference (q, replicate 3) | 4.465e-02 | 0.045 | YES | ANALYSIS
+
+==============================================================================
+SECTION 6. MODEL VALIDATION (SUPPLEMENTARY INFORMATION)
+==============================================================================
+
+--- Odd/even cross-validation: parameters from odd trials vs choices on even trials ---
+[6.01] Odd/even: drift weight on preselection vs choosing preselected: r (N = 172 participants; chains 4, iterations 4000) | 0.525997 | 0.526 | YES | RECONSTRUCTED
+[6.02] Odd/even: drift weight on preselection vs choosing preselected: df | 170 | 170 | YES | RECONSTRUCTED
+[6.03] Odd/even: drift weight on preselection vs choosing preselected: P | 1.265e-13 | 1e-13 | YES | RECONSTRUCTED
+[6.04] Odd/even: starting-point weight on preselection vs choosing preselected: r (N = 172 participants; chains 4, iterations 4000) | 0.298943 | 0.299 | YES | RECONSTRUCTED
+[6.05] Odd/even: starting-point weight on preselection vs choosing preselected: df | 170 | 170 | YES | RECONSTRUCTED
+[6.06] Odd/even: starting-point weight on preselection vs choosing preselected: P | 6.791e-05 | 7e-5 | YES | RECONSTRUCTED
+[6.07] Odd/even maDDM: drift weight on life expectancy: beta (N = 172 participants; chains 4, iterations 4000; lm(P(choose candidate with the higher life expectancy on even trials) ~ drift weight + attentional discount), residual df = 169) | 3.10059 | 3.10 | YES | RECONSTRUCTED
+[6.08] Odd/even maDDM: drift weight on life expectancy: P upper bound | 1.018e-27 | 1e-16 | YES | RECONSTRUCTED
+[6.09] Odd/even maDDM: attentional discount on life expectancy: beta | 0.0993947 | 0.099 | YES | RECONSTRUCTED
+[6.10] Odd/even maDDM: attentional discount on life expectancy: P | 1.366e-01 | 0.14 | YES | RECONSTRUCTED
+[6.11] Odd/even maDDM: drift weight on responsibility: beta (N = 172 participants; chains 4, iterations 4000; lm(P(choose candidate with the higher responsibility value on even trials) ~ drift weight + attentional discount), residual df = 169) | 15.4656 | 15.5 | YES | RECONSTRUCTED
+[6.12] Odd/even maDDM: drift weight on responsibility: P upper bound | 3.034e-30 | 1e-16 | YES | RECONSTRUCTED
+[6.13] Odd/even maDDM: attentional discount on responsibility: beta | 0.244378 | 0.244 | YES | RECONSTRUCTED
+[6.14] Odd/even maDDM: attentional discount on responsibility: P | 6.097e-05 | 6e-5 | YES | RECONSTRUCTED
+    Odd and even are counted over each participant's retained trials in presentation order (Block, then Trial).
+    The manuscript does not say how trials were numbered. Preselected-choice rate uses even preselection trials;
+    the "higher" candidate rates use even trials on which the two candidates differ on that attribute.
+    Figure written: paper_figs\figS26_odd_even_validation (.pdf and .png).
+
+--- Parameter recovery (Fig. S10 and extensions) ---
+[6.40] Parameter recovery, a: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 0.969, bias 0.000413 source SD, RMSE 0.04449, 95% interval coverage 0.970) | 0.999418 | n/a | no manuscript value | RECONSTRUCTED
+[6.41] Parameter recovery, t: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 1.014, bias 0.0383 source SD, RMSE 0.02839, 95% interval coverage 0.955) | 0.9989 | n/a | no manuscript value | RECONSTRUCTED
+[6.42] Parameter recovery, theta_life: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 1.009, bias -0.221 source SD, RMSE 0.04725, 95% interval coverage 0.970) | 0.971535 | n/a | no manuscript value | RECONSTRUCTED
+[6.43] Parameter recovery, theta_prob: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 0.963, bias -0.357 source SD, RMSE 0.08128, 95% interval coverage 0.995) | 0.945495 | n/a | no manuscript value | RECONSTRUCTED
+[6.44] Parameter recovery, v0: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 1.042, bias 0.0301 source SD, RMSE 0.01297, 95% interval coverage 0.945) | 0.979659 | n/a | no manuscript value | RECONSTRUCTED
+[6.45] Parameter recovery, v_life: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 0.998, bias 0.0617 source SD, RMSE 0.003804, 95% interval coverage 0.960) | 0.99798 | n/a | no manuscript value | RECONSTRUCTED
+[6.46] Parameter recovery, v_prob: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 1.040, bias 0.0279 source SD, RMSE 0.000789, 95% interval coverage 0.970) | 0.997165 | n/a | no manuscript value | RECONSTRUCTED
+[6.47] Parameter recovery, v_default: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 0.995, bias -0.104 source SD, RMSE 0.03638, 95% interval coverage 0.940) | 0.986186 | n/a | no manuscript value | RECONSTRUCTED
+[6.48] Parameter recovery, z_beta_1: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 0.987, bias -0.0176 source SD, RMSE 0.02652, 95% interval coverage 0.950) | 0.958485 | n/a | no manuscript value | RECONSTRUCTED
+[6.49] Parameter recovery, z_beta_2: correlation of recovered with source value (20 source participants, up to 10 simulated datasets each (200 fits); slope 0.940, bias -0.00495 source SD, RMSE 0.05085, 95% interval coverage 0.950) | 0.98097 | n/a | no manuscript value | RECONSTRUCTED
+    Reported in Supplementary Table S5 and Figs. S10 to S19: recovered against source value for the aDDM (Fig. S10), the full static DDM (= tDDM 1), tDDM 2 and tDDM 3 (Figs. S11 to S13) and the other DDMs, and for every model and parameter the correlation, slope, bias,
+    RMSE, 95% interval coverage of the source value and the convergence of the refits. Recovered value = mean over a source participant's simulated datasets; the tDDM entry time is compared as |s| (the model uses |s|).
+    Source values: the DDM estimates (.\ddm\estimates). Datasets are simulated with each source participant's own trials and gaze proportions (Euler scheme, step 0.5 ms, checked against the exact
+    first-passage distribution in ddm/recovery_simulator_check.R) and refitted with the same Stan file and settings as the main fits (4 chains, 4,000 iterations, 2,000 warm-up).
+    Design run here: every Set A model fitted to participant data. 20 source participants x 10 datasets for the two-theta and one-theta aDDM, the four static DDMs (null, v-only, z-only, full = tDDM 1) and the odd-trial fits of the full static DDM and the two-theta aDDM (odd-trial design, odd-trial estimates as source);
+    10 source participants x 10 datasets for tDDM 2 and 3. Participants fixed in advance: the 10 of the clamp sensitivity check (1, 20, 39, 58, 77, 96, 115, 134, 153, 173), plus 10 more (10, 29, 48, 67, 86, 105, 124, 143, 162, 172).
+    Columns: r = correlation of recovered with source (across source participants); slope = regression of recovered on source; bias/SD = mean (recovered - source) in units of the SD of the source values;
+    RMSE; cover95 = share of refits whose 95% interval contains the source value; post sd = mean posterior sd of the refits; spread = mean SD of the recovered values across a participant's datasets (equals post sd when the posterior is calibrated).
+     
+    addm_2theta_att_full_stan: 200 recovery fits from 20 source participants; R-hat >= 1.01 in 0 fits, divergent transitions in 0 fits, largest R-hat 1.003
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.999   0.969   +0.000   0.04449    0.970    0.1317    0.1207
+    t             0.999   1.014   +0.038   0.02839    0.955   0.05676   0.05741
+    theta_life    0.972   1.009   -0.221   0.04725    0.970   0.09853   0.07178
+    theta_prob    0.945   0.963   -0.357   0.08128    0.995    0.1778    0.1078
+    v0            0.980   1.042   +0.030   0.01297    0.945   0.04484   0.04473
+    v_life        0.998   0.998   +0.062  0.003804    0.960  0.009951  0.009127
+    v_prob        0.997   1.040   +0.028  0.000789    0.970  0.001893   0.00167
+    v_default     0.986   0.995   -0.104   0.03638    0.940   0.09585   0.09323
+    z_beta[1]     0.958   0.987   -0.018   0.02652    0.950   0.07719   0.07589
+    z_beta[2]     0.981   0.940   -0.005   0.05085    0.950    0.1641    0.1592
+     
+    static_DDM_full_stan: 200 recovery fits from 20 source participants; R-hat >= 1.01 in 0 fits, divergent transitions in 0 fits, largest R-hat 1.002
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.999   0.985   +0.025   0.05344    0.950    0.1313    0.1265
+    t             0.999   1.003   +0.018   0.02309    0.960   0.05748   0.05488
+    v_beta[1]     0.965   1.102   +0.049   0.01726    0.960   0.04367    0.0424
+    v_beta[2]     0.998   1.013   +0.021  0.002585    0.940  0.007918  0.007904
+    v_beta[3]     0.999   1.011   +0.006 0.0004083    0.970   0.00126  0.001207
+    v_beta[4]     0.989   1.082   +0.057   0.03877    0.925   0.09507   0.09331
+    z_beta[1]     0.970   1.002   -0.054   0.02375    0.960   0.07719   0.07493
+    z_beta[2]     0.976   0.956   -0.117   0.06643    0.955    0.1645    0.1453
+     
+    tddm_life_later_stan: 100 recovery fits from 10 source participants; R-hat >= 1.01 in 2 fits, divergent transitions in 2 fits, largest R-hat 30.570
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.994   1.006   +0.047    0.1309    0.930    0.2144    0.2259
+    t             0.998   1.010   +0.010    0.0289    0.950   0.06984   0.06815
+    v_beta[1]     0.974   1.044   -0.047   0.01297    0.970   0.04103    0.0389
+    v_beta[2]     0.997   1.062   +0.137  0.005564    0.950  0.009619  0.008692
+    v_beta[3]     0.997   1.018   +0.049 0.0004376    0.990  0.001307  0.001169
+    v_beta[4]     0.984   0.978   +0.089   0.03283    0.960   0.09028   0.08254
+    z_beta[1]     0.965   0.985   -0.102   0.02705    0.920   0.07742   0.07599
+    z_beta[2]     0.984   0.947   -0.077   0.05844    0.950    0.1637    0.1557
+    s             0.950   0.879   +0.464   0.08078    0.980    0.1038   0.07539
+     
+    tddm_prob_later_stan: 100 recovery fits from 10 source participants; R-hat >= 1.01 in 0 fits, divergent transitions in 2 fits, largest R-hat 1.006
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.998   0.955   +0.007   0.07263    0.940    0.1365    0.1362
+    t             0.999   1.029   +0.035   0.03106    0.940   0.06215   0.05878
+    v_beta[1]     0.973   1.035   -0.030   0.01107    0.960   0.04096    0.0387
+    v_beta[2]     0.999   1.073   +0.044   0.00353    0.930   0.00753  0.007779
+    v_beta[3]     0.993   0.990   +0.075 0.0006834    0.950  0.001498  0.001499
+    v_beta[4]     0.979   1.000   -0.024   0.03411    0.910   0.09002    0.1044
+    z_beta[1]     0.974   0.939   -0.109   0.02476    0.920   0.07576   0.07385
+    z_beta[2]     0.994   0.958   -0.064   0.04007    0.970    0.1613    0.1578
+    s             0.978   0.833   +0.115   0.07705    0.990    0.2237    0.1503
+     
+    static_DDM_null_stan: 200 recovery fits from 20 source participants; R-hat >= 1.01 in 0 fits, divergent transitions in 0 fits, largest R-hat 1.003
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.999   0.985   +0.022   0.04621    0.935    0.1296     0.128
+    t             1.000   0.999   +0.007   0.01375    0.950    0.0571   0.05408
+    v_beta[1]     0.974   1.133   +0.051   0.01787    0.950    0.0436   0.04414
+    v_beta[2]     0.998   0.994   +0.001  0.002411    0.925  0.007861  0.008443
+    v_beta[3]     0.999   1.015   +0.025 0.0004119    0.925  0.001257  0.001352
+    z_raw         0.968   1.002   -0.058   0.02451    0.945   0.07712   0.07905
+     
+    static_DDM_vonly_stan: 200 recovery fits from 20 source participants; R-hat >= 1.01 in 0 fits, divergent transitions in 0 fits, largest R-hat 1.002
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.999   0.983   +0.019   0.05278    0.970    0.1309    0.1254
+    t             0.999   1.000   +0.014   0.01647    0.930   0.05704   0.05734
+    v_beta[1]     0.974   1.093   +0.061   0.01515    0.920   0.04367   0.04465
+    v_beta[2]     0.998   1.022   +0.022  0.002952    0.940  0.007902  0.008001
+    v_beta[3]     0.999   1.025   -0.003 0.0004541    0.950  0.001261  0.001187
+    v_beta[4]     0.993   0.998   +0.019   0.02285    0.930   0.07545   0.08361
+    z_raw         0.970   0.963   -0.064   0.02332    0.950   0.07698   0.08125
+     
+    static_DDM_zonly_stan: 200 recovery fits from 20 source participants; R-hat >= 1.01 in 0 fits, divergent transitions in 0 fits, largest R-hat 1.002
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.999   0.983   +0.011    0.0444    0.970    0.1294    0.1226
+    t             0.999   1.002   +0.018   0.01715    0.930    0.0566   0.06055
+    v_beta[1]     0.987   1.102   +0.023   0.01177    0.935   0.04356   0.04457
+    v_beta[2]     0.997   0.988   +0.019  0.003104    0.935  0.007907  0.007559
+    v_beta[3]     0.998   1.019   +0.014 0.0004805    0.920   0.00126  0.001337
+    z_beta[1]     0.973   0.976   -0.001   0.02096    0.935   0.07671   0.08127
+    z_beta[2]     0.987   0.961   -0.014   0.03764    0.950    0.1303     0.125
+     
+    addm_1theta_stan_full: 200 recovery fits from 20 source participants; R-hat >= 1.01 in 0 fits, divergent transitions in 0 fits, largest R-hat 1.002
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.999   0.966   +0.008    0.0606    0.945    0.1322    0.1181
+    t             0.998   1.017   +0.029   0.03187    0.960    0.0573   0.05913
+    theta         0.981   0.931   -0.118   0.03515    0.945   0.07585   0.07026
+    v0            0.971   1.013   +0.050   0.01507    0.955   0.04455   0.04429
+    v_life        0.998   1.027   +0.042  0.003575    0.950  0.009184  0.008829
+    v_prob        0.998   1.031   +0.019 0.0006296    0.930   0.00153  0.001591
+    v_default     0.991   0.972   +0.027   0.02516    0.955   0.09606   0.09208
+    z_beta[1]     0.966   1.024   -0.051   0.02545    0.950   0.07717   0.07749
+    z_beta[2]     0.966   0.895   -0.099   0.07272    0.930    0.1642     0.156
+     
+    static_DDM_full_stan_odd: 200 recovery fits from 20 source participants; R-hat >= 1.01 in 0 fits, divergent transitions in 0 fits, largest R-hat 1.002
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.998   1.007   +0.056   0.07749    0.935    0.1847    0.1789
+    t             0.999   0.983   -0.007   0.02161    0.955   0.08233   0.07701
+    v_beta[1]     0.967   0.935   -0.054   0.01983    0.955   0.06345   0.06013
+    v_beta[2]     0.999   1.011   +0.034  0.002618    0.935   0.01152   0.01066
+    v_beta[3]     0.996   1.017   -0.013  0.000653    0.945  0.001784   0.00161
+    v_beta[4]     0.988   0.998   +0.076   0.04409    0.945    0.1379    0.1366
+    z_beta[1]     0.970   0.917   +0.069   0.03566    0.935    0.1107    0.1138
+    z_beta[2]     0.974   1.021   -0.102   0.06371    0.960    0.2357    0.2323
+     
+    addm_2theta_att_full_stan_odd: 200 recovery fits from 20 source participants; R-hat >= 1.01 in 0 fits, divergent transitions in 0 fits, largest R-hat 1.002
+    parameter         r   slope  bias/SD      RMSE  cover95   post sd    spread
+    a             0.997   0.966   +0.010   0.07781    0.960    0.1839    0.1638
+    t             0.999   0.994   +0.012   0.02799    0.965   0.08071   0.06765
+    theta_life    0.946   0.930   -0.261   0.06462    0.990    0.1173   0.07837
+    theta_prob    0.877   0.853   -0.312   0.09492    1.000    0.2018   0.09199
+    v0            0.968   1.001   +0.020   0.01998    0.985   0.06522   0.05851
+    v_life        0.995   1.004   +0.057  0.005079    0.970   0.01384   0.01265
+    v_prob        0.997   1.087   +0.019  0.001055    0.970  0.002548  0.002303
+    v_default     0.984   0.963   +0.062   0.04363    0.955    0.1404    0.1441
+    z_beta[1]     0.981   0.955   +0.019   0.02649    0.955    0.1105    0.1097
+    z_beta[2]     0.965   1.056   -0.130   0.07756    0.950    0.2349    0.2248
+    Figure written: paper_figs\figS10_addm_parameter_recovery (.pdf and .png).
+    Figure written: paper_figs\figS11_static_ddm_recovery (.pdf and .png).
+    Figure written: paper_figs\figS12_tddm2_recovery (.pdf and .png).
+    Figure written: paper_figs\figS13_tddm3_recovery (.pdf and .png).
+    Figure written: paper_figs\figS14_static_null_recovery (.pdf and .png).
+    Figure written: paper_figs\figS15_static_vonly_recovery (.pdf and .png).
+    Figure written: paper_figs\figS16_static_zonly_recovery (.pdf and .png).
+    Figure written: paper_figs\figS17_addm_1theta_recovery (.pdf and .png).
+    Figure written: paper_figs\figS18_static_full_odd_recovery (.pdf and .png).
+    Figure written: paper_figs\figS19_addm_2theta_odd_recovery (.pdf and .png).
+
+--- Model recovery (not in the paper) ---
+    Datasets are simulated from one model's estimates (a source participant's own design and gaze) and every rival of its family is fitted to the same datasets; the model with the lowest WAIC wins,
+    the rule the paper uses to classify participants. Rows: generating model. Columns: share of simulated datasets won by each model; correct = share won by the generating model; margin>2 = share won by it with a WAIC
+    advantage over its best rival above 2; median margin = median WAIC advantage of the generating model over its best rival. Families: preselection (null, v-only, z-only, full), attention (full, one-theta aDDM,
+    two-theta aDDM), timing (full = tDDM 1, tDDM 2, tDDM 3). 2 datasets per source participant; 20 source participants (10 where a tDDM is involved).
+     
+    Family preselection
+    generated datasets     null   v-only   z-only     full  correct  margin>2 median margin
+    null            40    0.800    0.150    0.050    0.000    0.800     0.125         1.28
+    v-only          40    0.550    0.300    0.075    0.075    0.300     0.100        -1.20
+    z-only          40    0.500    0.075    0.325    0.100    0.325     0.025        -1.19
+    full            40    0.350    0.275    0.150    0.225    0.225     0.175        -1.54
+    Population level (WAIC summed over participants, one summed comparison per dataset index; the paper sums WAIC the same way): the generating model has the lowest summed WAIC in 8 of 8 comparisons.
+     
+    Family attention
+    generated datasets     full   aDDM-1   aDDM-2  correct  margin>2 median margin
+    full            40    0.875    0.025    0.100    0.875     0.025         1.30
+    aDDM-1          40    0.250    0.525    0.225    0.525     0.025         0.08
+    aDDM-2          40    0.225    0.500    0.275    0.275     0.075        -0.59
+    Population level (WAIC summed over participants, one summed comparison per dataset index; the paper sums WAIC the same way): the generating model has the lowest summed WAIC in 4 of 6 comparisons.
+     
+    Family timing
+    generated datasets     full   tDDM-2   tDDM-3  correct  margin>2 median margin
+    full            20    0.650    0.150    0.200    0.650     0.000         0.98
+    tDDM-2          20    0.650    0.150    0.200    0.150     0.100        -1.44
+    tDDM-3          20    0.350    0.000    0.650    0.650     0.400         0.66
+    Population level (WAIC summed over participants, one summed comparison per dataset index; the paper sums WAIC the same way): the generating model has the lowest summed WAIC in 5 of 6 comparisons.
+     
+    Per-comparison detail (winner and summed WAIC differences) is in model_recovery_population.csv, per dataset in model_recovery_fits.csv (both in the output folder).
+
+--- Posterior predictive checks (Figs. S21 and S22) ---
+[6.50] PPC, full static DDM (Fig. S21): correlation of simulated with observed P(left) (N = 172 participants, 300 simulated datasets each; Euler step 2 ms; 0.05% of simulated trials unfinished after 30 s) | 0.924612 | n/a | no manuscript value | RECONSTRUCTED
+[6.51] PPC, full static DDM (Fig. S21): mean simulated minus observed P(left) | -0.00115794 | n/a | no manuscript value | RECONSTRUCTED
+[6.52] PPC, full static DDM (Fig. S21): correlation of simulated with observed median RT, left responses | 0.988541 | n/a | no manuscript value | RECONSTRUCTED
+[6.53] PPC, full static DDM (Fig. S21): correlation of simulated with observed median RT, right responses | 0.98949 | n/a | no manuscript value | RECONSTRUCTED
+[6.60] PPC, two-theta aDDM (Fig. S22): correlation of simulated with observed P(left) (N = 172 participants, 300 simulated datasets each; Euler step 2 ms; 0.05% of simulated trials unfinished after 30 s) | 0.923963 | n/a | no manuscript value | RECONSTRUCTED
+[6.61] PPC, two-theta aDDM (Fig. S22): mean simulated minus observed P(left) | -0.00245404 | n/a | no manuscript value | RECONSTRUCTED
+[6.62] PPC, two-theta aDDM (Fig. S22): correlation of simulated with observed median RT, left responses | 0.988715 | n/a | no manuscript value | RECONSTRUCTED
+[6.63] PPC, two-theta aDDM (Fig. S22): correlation of simulated with observed median RT, right responses | 0.99022 | n/a | no manuscript value | RECONSTRUCTED
+    Simulated datasets per participant: 300 (the supplement uses 300).
+    Figure written: paper_figs\figS21_ddm_ppc (.pdf and .png).
+    Figure written: paper_figs\figS22_addm_ppc (.pdf and .png).
+    Figs. S8 and S9 (tDDM checks) are listed in Section 3.
+
+--- Convergence of the DDM fits (the supplement states that all R-hat values were below 1.01) ---
+[6.9.addm_1theta_stan_full] Convergence, addm_1theta_stan_full: largest R-hat over parameters and fits (172 of 172 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.00217 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.addm_2theta_att_full_stan_odd] Convergence, addm_2theta_att_full_stan_odd: largest R-hat over parameters and fits (172 of 172 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.0017 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.addm_2theta_att_full_stan_recovery] Convergence, addm_2theta_att_full_stan_recovery: largest R-hat over parameters and fits (200 of 200 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.0025 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.addm_2theta_att_full_stan] Convergence, addm_2theta_att_full_stan: largest R-hat over parameters and fits (172 of 172 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.00529 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.static_DDM_full_stan_odd] Convergence, static_DDM_full_stan_odd: largest R-hat over parameters and fits (172 of 172 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.00225 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.static_DDM_full_stan] Convergence, static_DDM_full_stan: largest R-hat over parameters and fits (172 of 172 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.00225 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.static_DDM_null_stan] Convergence, static_DDM_null_stan: largest R-hat over parameters and fits (172 of 172 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.00196 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.static_DDM_vonly_stan] Convergence, static_DDM_vonly_stan: largest R-hat over parameters and fits (172 of 172 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.00151 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.static_DDM_zonly_stan] Convergence, static_DDM_zonly_stan: largest R-hat over parameters and fits (172 of 172 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.00177 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.tddm_life_later_stan] Convergence, tddm_life_later_stan: largest R-hat over parameters and fits (169 of 171 fits have every R-hat below 1.01; chains 4, iterations 4000; participant 166 excluded: tDDM 2 entry time not identified (Supplementary Information, 'Participant exclusion from tDDM') (its own largest R-hat was 9.15e+12)) | 1.02505 | n/a | no manuscript value | RECONSTRUCTED
+[6.9.tddm_prob_later_stan] Convergence, tddm_prob_later_stan: largest R-hat over parameters and fits (172 of 172 fits have every R-hat below 1.01; chains 4, iterations 4000) | 1.00408 | n/a | no manuscript value | RECONSTRUCTED
+
+--- Gaze validations from the pre-registration: gaze cascade, last fixation, first fixation (Figs. S32 and S33) ---
+    Chosen-candidate gaze uses whole candidates (icon, life expectancy, responsibility and the check box with the preselection tick). Last and first fixation are the very last and very first dwell; dwells end at the response.
+    Cascade: likelihood of gaze on the chosen candidate in 25 ms bins over the last 2.5 s before the response (also trial-normalised, 100 bins, and the first 2.5 s of the trial), participant means then across participants.
+    Difficulty = |relative value| from each participant's logistic fit on the two attribute differences, split at the participant's median. Last and first fixation enter the main choice regression as the side (+0.5 left, -0.5 right).
+[6.G01] Pre-registered gaze analyses: trials | 53661 | n/a | no manuscript value | DATA
+[6.G02] Pre-registered gaze analyses: participants | 172 | n/a | no manuscript value | DATA
+[6.G10] Gaze cascade: likelihood of gaze on the chosen candidate in the last 0.5 s before the response (response-aligned, whole-candidate gaze; participant means; N = 172 participants) | 0.624819 | 0.625 | YES | RECONSTRUCTED
+[6.G11] Gaze cascade: likelihood of gaze on the chosen candidate, 2.5 to 2.0 s before the response | 0.511973 | 0.512 | YES | RECONSTRUCTED
+[6.G12] Gaze cascade: last 0.5 s against 0.5, t (df = 171) | 18.3488 | 18.35 | YES | RECONSTRUCTED
+[6.G12p] Gaze cascade: last 0.5 s against 0.5, P | 2.924e-42 | n/a | no manuscript value | RECONSTRUCTED
+[6.G13] Gaze cascade: last 0.5 s minus 2.5 to 2.0 s earlier | 0.112846 | 0.113 | YES | RECONSTRUCTED
+[6.G14] Gaze cascade: last 0.5 s minus earlier window, paired t (df = 171) | 16.5166 | 16.52 | YES | RECONSTRUCTED
+[6.G14p] Gaze cascade: last 0.5 s minus earlier window, paired P | 2.990e-37 | n/a | no manuscript value | RECONSTRUCTED
+[6.G15] Gaze cascade, blameworthy: likelihood in the last 0.5 s | 0.614682 | 0.615 | YES | RECONSTRUCTED
+[6.G16] Gaze cascade, praiseworthy: likelihood in the last 0.5 s | 0.635194 | 0.635 | YES | RECONSTRUCTED
+[6.G17] Gaze cascade, blameworthy: last 0.5 s minus earlier window | 0.103684 | 0.104 | YES | RECONSTRUCTED
+[6.G18] Gaze cascade, praiseworthy: last 0.5 s minus earlier window | 0.122224 | 0.122 | YES | RECONSTRUCTED
+[6.G19] Gaze cascade size, blameworthy minus praiseworthy: Welch t (df = 168.7) | -1.36186 | -1.36 | YES | RECONSTRUCTED
+[6.G19p] Gaze cascade size, blameworthy minus praiseworthy: P | 1.751e-01 | 0.175 | YES | RECONSTRUCTED
+[6.G20] Gaze cascade size, hard minus easy trials (hard 0.119, easy 0.107; difficulty = |relative value| above/below each participant's median) | 0.0115732 | n/a | no manuscript value | RECONSTRUCTED
+[6.G20t] Gaze cascade size, hard minus easy trials: paired t (df = 170) | 1.48652 | 1.49 | YES | RECONSTRUCTED
+[6.G20p] Gaze cascade size, hard minus easy trials: P | 1.390e-01 | 0.139 | YES | RECONSTRUCTED
+[6.G21] Gaze cascade, preselected trials, last 0.5 s: likelihood when the chosen candidate was the preselected one | 0.632809 | 0.633 | YES | RECONSTRUCTED
+[6.G21b] Gaze cascade, preselected trials, last 0.5 s: likelihood when the chosen candidate was the new one | 0.614437 | 0.614 | YES | RECONSTRUCTED
+[6.G21p] Gaze cascade, preselected trials: chosen preselected vs chosen new, paired P (t(168) = 1.45) | 1.490e-01 | 0.149 | YES | RECONSTRUCTED
+[6.G22] Gaze cascade control, aligned to the start of the trial: likelihood 0 to 0.5 s | 0.503909 | 0.504 | YES | RECONSTRUCTED
+[6.G23] Gaze cascade control, aligned to the start of the trial: likelihood 2.0 to 2.5 s | 0.542081 | 0.542 | YES | RECONSTRUCTED
+[6.G30] Last fixation: share of trials whose last dwell is on the chosen candidate (%) | 64.4211 | 64.4 | YES | DATA
+[6.G31] Last fixation: participant mean share on the chosen candidate (SD = 0.094) | 0.640071 | 0.640 | YES | RECONSTRUCTED
+[6.G32] Last fixation: share on the chosen candidate against 0.5, t (df = 171) | 19.4857 | 19.49 | YES | RECONSTRUCTED
+[6.G32p] Last fixation: share on the chosen candidate against 0.5, P | 2.741e-45 | n/a | no manuscript value | RECONSTRUCTED
+[6.G33] Last fixation, blameworthy: share on the chosen candidate | 0.624488 | 0.624 | YES | RECONSTRUCTED
+[6.G34] Last fixation, praiseworthy: share on the chosen candidate | 0.656021 | 0.656 | YES | RECONSTRUCTED
+[6.G35] Last fixation, blameworthy vs praiseworthy: Welch P (t(167.8) = -2.22) | 2.764e-02 | 0.028 | YES | RECONSTRUCTED
+[6.G36] Last fixation: choice regression, last dwell on the left, beta (N = 53661 trials; main regression (random intercept and slopes by participant) plus the side of the last dwell (+0.5 left, -0.5 right)) | 1.21205 | 1.212 | YES | RECONSTRUCTED
+[6.G36s] Last fixation: choice regression, last dwell on the left, SE | 0.0295931 | 0.030 | YES | RECONSTRUCTED
+[6.G36p] Last fixation: choice regression, last dwell on the left, P (z = 40.96) | < 1e-300 (below machine precision) | n/a | no manuscript value | RECONSTRUCTED
+[6.G37] Last fixation: odds ratio for choosing the left candidate, last dwell left vs right | 3.36038 | 3.36 | YES | RECONSTRUCTED
+[6.G38] Last fixation: AIC of the main regression | 33850.5 | 33850.5 | YES | RECONSTRUCTED
+[6.G39] Last fixation: AIC with the last-dwell term | 32072.1 | 32072.1 | YES | RECONSTRUCTED
+[6.G39y] Last fixation: last-dwell coefficient in years of life expectancy (beta_last / beta_life) | 1.96473 | 1.96 | YES | RECONSTRUCTED
+[6.G40] Last fixation x condition (praiseworthy minus blameworthy): beta (condition coded -0.5 blameworthy, +0.5 praiseworthy) | 0.287118 | 0.287 | YES | RECONSTRUCTED
+[6.G40p] Last fixation x condition: P | 1.266e-06 | n/a | no manuscript value | RECONSTRUCTED
+[6.G41] Last fixation x preselected trial: beta | 0.0871217 | 0.087 | YES | RECONSTRUCTED
+[6.G41p] Last fixation x preselected trial: P | 2.343e-01 | 0.234 | YES | RECONSTRUCTED
+[6.G50] First fixation: share of trials whose first dwell is on the left candidate (%) | 83.9604 | 84.0 | YES | DATA
+[6.G51] First fixation: participant mean share on the left candidate (SD = 0.190) | 0.830972 | 0.831 | YES | RECONSTRUCTED
+[6.G52] First fixation: share on the left candidate against 0.5, t (df = 171) | 22.7921 | 22.79 | YES | RECONSTRUCTED
+[6.G52p] First fixation: share on the left candidate against 0.5, P | 1.046e-53 | n/a | no manuscript value | RECONSTRUCTED
+[6.G53] First fixation: participants with more than half of first dwells on the left (of 172) | 161 | 161 | YES | DATA
+[6.G54] First fixation, blameworthy: share on the left candidate | 0.806998 | 0.807 | YES | RECONSTRUCTED
+[6.G55] First fixation, praiseworthy: share on the left candidate | 0.85551 | 0.856 | YES | RECONSTRUCTED
+[6.G55p] First fixation, blameworthy vs praiseworthy: Welch P (t(169.1) = -1.68) | 9.518e-02 | 0.095 | YES | RECONSTRUCTED
+[6.G56] First fixation: share of trials whose first dwell is on the chosen candidate (%) | 50.424 | 50.4 | YES | DATA
+[6.G56p] First fixation: share on the chosen candidate against 0.5, P (t(171) = 1.93) | 5.536e-02 | 0.055 | YES | RECONSTRUCTED
+[6.G57] First fixation: choice regression, first dwell on the left, beta (main regression plus the side of the first dwell (+0.5 left, -0.5 right)) | 0.151777 | 0.152 | YES | RECONSTRUCTED
+[6.G57p] First fixation: choice regression, first dwell on the left, P (z = 3.94) | 8.129e-05 | n/a | no manuscript value | RECONSTRUCTED
+[6.G57o] First fixation: odds ratio for choosing the left candidate, first dwell left vs right | 1.1639 | 1.16 | YES | RECONSTRUCTED
+[6.G58] First fixation, preselected trials: share of first dwells on the preselected candidate | 0.501257 | 0.501 | YES | RECONSTRUCTED
+[6.G58p] First fixation, preselected trials: share on the preselected candidate against 0.5, P (t(171) = 0.23) | 8.147e-01 | 0.815 | YES | RECONSTRUCTED
+    Figure written: paper_figs\figS32_gaze_cascade (.pdf and .png).
+    Figure written: paper_figs\figS33_last_fixation (.pdf and .png).
+
+--- Psychophysics (Fig. S3) ---
+    Figure written: paper_figs\figS3_psychophysics (.pdf and .png). RECONSTRUCTED from the caption.
+
+==============================================================================
+SECTION 7. REMAINING SUPPLEMENTARY ITEMS
+==============================================================================
+
+--- Table S2: left-candidate value function of each strategy model, as coded ---
+    Code names: first letter N / A / R = no, absolute, relative threshold; second letter A / P = Addition / Products;
+    digit 0 to 5 = value-function variant (Table S2). Vfa is the value of person A in the model file.
+    AA0  Vfa = p[j]*step(choiceAva[i,j]-le[j])*choiceAva[i,j] + q[j]*step(choiceAvb[i,j] - pct[j])*choiceAvb[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    AA1  Vfa = p[j]*step(choiceAva[i,j]-le[j])*vxa[i,j] + q[j]*step(choiceAvb[i,j] - pct[j])*choiceAvb[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); alpha ~ dunif(0,5); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    AA2  Vfa = p[j]*step(choiceAva[i,j]-le[j])*vxa[i,j] + q[j]*step(choiceAvb[i,j] - pct[j])*wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); alpha ~ dunif(0,5); beta ~ dunif(0,5); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    AA3  Vfa = p[j]*step(choiceAva[i,j]-le[j])*vxa[i,j] + q[j]*step(choiceAvb[i,j] - pct[j])*wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); alpha ~ dunif(0,5); beta ~ dunif(0,5); theta ~ dunif(0,1); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    AA4  Vfa = p[j]*step(choiceAva[i,j]-le[j])*choiceAva[i,j] + q[j]*step(choiceAvb[i,j] - pct[j])*wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); beta ~ dunif(0,5); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    AA5  Vfa = p[j]*step(choiceAva[i,j]-le[j])*choiceAva[i,j] + q[j]*step(choiceAvb[i,j] - pct[j])*wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); beta ~ dunif(0,5); theta ~ dunif(0,1); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    AP0  Vfa = pow(choiceAva[i,j],step(choiceAva[i,j]-le[j])) * pow(choiceAvb[i,j],step(choiceAvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); phi ~ dunif(0,5); r ~ dunif(0,10)
+    AP1  Vfa = pow(choiceAva[i,j],alpha[j]*step(choiceAva[i,j]-le[j])) * pow(choiceAvb[i,j],step(choiceAvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); alpha ~ dunif(0,5); phi ~ dunif(0,5); r ~ dunif(0,10)
+    AP2  Vfa = pow(choiceAva[i,j],alpha[j]*step(choiceAva[i,j]-le[j])) * pow(wxa[i,j],step(choiceAvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); alpha ~ dunif(0,5); beta ~ dunif(0,5); phi ~ dunif(0,5); r ~ dunif(0,10)
+    AP3  Vfa = pow(choiceAva[i,j],alpha[j]*step(choiceAva[i,j]-le[j])) * pow(wxa[i,j],step(choiceAvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); alpha ~ dunif(0,5); beta ~ dunif(0,5); theta ~ dunif(0,1); phi ~ dunif(0,5); r ~ dunif(0,10)
+    AP4  Vfa = pow(choiceAva[i,j],step(choiceAva[i,j]-le[j])) * pow(wxa[i,j],step(choiceAvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); beta ~ dunif(0,5); phi ~ dunif(0,5); r ~ dunif(0,10)
+    AP5  Vfa = pow(choiceAva[i,j],step(choiceAva[i,j]-le[j])) * pow(wxa[i,j],step(choiceAvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(0,19); pct ~ dunif(0,0.99); beta ~ dunif(0,5); theta ~ dunif(0,1); phi ~ dunif(0,5); r ~ dunif(0,10)
+    NA0  Vfa = p[j]*choiceAva[i,j] + q[j]*choiceAvb[i,j] + r[j]*pApreSlct[i,j]
+         priors: p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    NA1  Vfa = p[j]*vxa[i,j] + q[j]*choiceAvb[i,j] + r[j]*pApreSlct[i,j]
+         priors: p ~ dunif(0,50); q ~ dunif(0,500); alpha ~ dunif(0,5); r ~ dunif(0,50)
+    NA2  Vfa = p[j]*vxa[i,j] + q[j]*wxa[i,j] + r[j]*pApreSlct[i,j]
+         priors: p ~ dunif(-100,250); q ~ dunif(-500,500); alpha ~ dunif(0,5); beta ~ dunif(0,5); r ~ dunif(0,50)
+    NA3  Vfa = p[j]*vxa[i,j] + q[j]*wxa[i,j] + r[j]*pApreSlct[i,j]
+         priors: p ~ dunif(-100,100); q ~ dunif(-100,500); alpha ~ dunif(0,5); beta ~ dunif(0,5); theta ~ dunif(0,1); r ~ dunif(0,50)
+    NA4  Vfa = p[j]*choiceAva[i,j] + q[j]*wxa[i,j] + r[j]*pApreSlct[i,j]
+         priors: p ~ dunif(-100,100); q ~ dunif(-100,500); beta ~ dunif(0,5); r ~ dunif(0,50)
+    NA5  Vfa = p[j]*choiceAva[i,j] + q[j]*wxa[i,j] + r[j]*pApreSlct[i,j]
+         priors: p ~ dunif(-100,100); q ~ dunif(-100,500); beta ~ dunif(0,5); theta ~ dunif(0,1); r ~ dunif(0,50)
+    NP0  Vfa = choiceAva[i,j] * choiceAvb[i,j] + pApreSlct[i,j]*r[j]
+         priors: phi ~ dunif(0,5); r ~ dunif(0,10)
+    NP1  Vfa = vxa[i,j] * choiceAvb[i,j] + pApreSlct[i,j]*r[j]
+         priors: alpha ~ dunif(0,5); phi ~ dunif(0,5); r ~ dunif(0,10)
+    NP2  Vfa = vxa[i,j] * wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: alpha ~ dunif(0,5); beta ~ dunif(0,5); phi ~ dunif(0,5); r ~ dunif(0,10)
+    NP3  Vfa = vxa[i,j] * wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: alpha ~ dunif(0,5); beta ~ dunif(0,5); theta ~ dunif(0,1); phi ~ dunif(0,5); r ~ dunif(0,10)
+    NP4  Vfa = choiceAva[i,j] * wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: beta ~ dunif(0,5); phi ~ dunif(0,5); r ~ dunif(0,10)
+    NP5  Vfa = choiceAva[i,j] * wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: beta ~ dunif(0,5); theta ~ dunif(0,1); phi ~ dunif(0,5); r ~ dunif(0,10)
+    RA0  Vfa = p[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])*choiceAva[i,j] + q[j]*step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])*choiceAvb[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    RA1  Vfa = p[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])*vxa[i,j] + q[j]*step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])*choiceAvb[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); alpha ~ dunif(0,5); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    RA2  Vfa = p[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])*vxa[i,j] + q[j]*step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])*wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); alpha ~ dunif(0,5); beta ~ dunif(0,5); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    RA3  Vfa = p[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])*vxa[i,j] + q[j]*step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])*wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); alpha ~ dunif(0,5); beta ~ dunif(0,5); theta ~ dunif(0,1); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    RA4  Vfa = p[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])*choiceAva[i,j] + q[j]*step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])*wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); beta ~ dunif(0,5); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    RA5  Vfa = p[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])*choiceAva[i,j] + q[j]*step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])*wxa[i,j] + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); beta ~ dunif(0,5); theta ~ dunif(0,1); p ~ dunif(0,50); q ~ dunif(0,500); r ~ dunif(0,50)
+    RP0  Vfa = pow(choiceAva[i,j],step(choiceAva[i,j]-choiceBva[i,j]-le[j])) * pow(choiceAvb[i,j],step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); phi ~ dunif(0,5); r ~ dunif(0,10)
+    RP1  Vfa = pow(choiceAva[i,j],alpha[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])) * pow(choiceAvb[i,j],step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); alpha ~ dunif(0,5); phi ~ dunif(0,5); r ~ dunif(0,10)
+    RP2  Vfa = pow(choiceAva[i,j],alpha[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])) * pow(wxa[i,j],step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); alpha ~ dunif(0,5); beta ~ dunif(0,5); phi ~ dunif(0,5); r ~ dunif(0,10)
+    RP3  Vfa = pow(choiceAva[i,j],alpha[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])) * pow(wxa[i,j],step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); alpha ~ dunif(0,5); beta ~ dunif(0,5); theta ~ dunif(0,1); phi ~ dunif(0,5); r ~ dunif(0,10)
+    RP4  Vfa = pow(choiceAva[i,j],step(choiceAva[i,j]-choiceBva[i,j]-le[j])) * pow(wxa[i,j],step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); beta ~ dunif(0,5); phi ~ dunif(0,5); r ~ dunif(0,10)
+    RP5  Vfa = pow(choiceAva[i,j],step(choiceAva[i,j]-choiceBva[i,j]-le[j])) * pow(wxa[i,j],step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])) + pApreSlct[i,j]*r[j]
+         priors: le ~ dunif(-19,19); pct ~ dunif(-0.99,0.99); beta ~ dunif(0,5); theta ~ dunif(0,1); phi ~ dunif(0,5); r ~ dunif(0,10)
+[7.01] Strategy model files found | 36 | n/a | no manuscript value | DOCUMENT
+
+--- Exclusion counts ---
+    See Section 0. Recruited 173, behavioural sample 172, process-model sample 161; 53661 trials retained (11.12% removed, mean 312.0 per participant).
+
+==============================================================================
+MISMATCH SUMMARY
+==============================================================================
+Statistics that differ from the manuscript by more than rounding.
+Format: [id] label | computed | manuscript | source
+Lines marked NOT RUN or MISSING IN DOCX above are not repeated here.
+
+None.

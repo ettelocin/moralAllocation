@@ -1,0 +1,2 @@
+"scenario","divergences","treedepth_hits","rhat_max","ess_bulk_min","nu_median","nu_q5","nu_q95","n_participants"
+"ml_t",485,438,1.05935689235221,78.6473788300482,4.6673475,2.60146709,12.28138565,86

@@ -1,0 +1,72 @@
+participants 172 
+
+=== VALIDATION against the numbers in the manuscript ===
+$NA0
+        p         q 
+0.5447409 8.1091043 
+
+$NA1
+       p        q    alpha 
+3.706807 8.550177 0.602398 
+
+$NA3
+         p          q      alpha       beta      theta 
+ 4.0237068 15.6368007  0.5971861  1.6089958  1.0000000 
+
+
+extra years at R_B = 50% (rows L_B): computed / manuscript
+        NA0  NA1  NA3
+L_B=2  3.72 1.41 1.45
+L_B=10 3.72 2.50 2.59
+L_B=20 3.72 3.25 3.37
+L_B=40 3.72 4.23 4.40
+       NA0 NA1 NA3
+L_B=2  3.7 1.4 1.5
+L_B=10 3.7 2.5 2.6
+L_B=20 3.7 3.3 3.4
+L_B=40 3.7 4.2 4.4
+max abs difference: 0.1 
+
+extra years at L_B = 10 (rows R_B): computed / manuscript
+         NA0 NA1  NA3
+R_B=0.9 3.72 2.5 2.13
+R_B=0.5 3.72 2.5 2.59
+R_B=0.3 3.72 2.5 2.02
+        NA0 NA1 NA3
+R_B=0.9 3.7 2.5 2.1
+R_B=0.5 3.7 2.5 2.6
+R_B=0.3 3.7 2.5 2.0
+max abs difference: 0 
+
+replacement values inside the task range (R_B = 50%):
+        NA0  NA1  NA3
+L_B=3  3.72 1.62 1.67
+L_B=10 3.72 2.50 2.59
+L_B=19 3.72 3.19 3.30
+
+disagreement on 2,000 simulated conflict trials (extended range): NA3 vs NA0 8.4% (manuscript 8.4), NA3 vs NA1 3.6% (manuscript 3.6)
+
+n praise 85  n blame 87 
+
+panel a: shortfall (percentage points) at which P = 0.5, with 95% bootstrap interval (participants resampled, 2,000)
+                                     curve    x   lo   hi n_na
+                               Blameworthy 39.7 33.1 46.9    0
+                              Praiseworthy 53.3 42.1 66.5    0
+ Praiseworthy, only q moved to blameworthy 49.1 39.5 58.9    0
+difference praiseworthy minus blameworthy (points), bootstrap (paired resampling not possible: independent groups, resampled separately):
+Praiseworthy minus Blameworthy: 13.6  95% interval 0.6 28 
+Praiseworthy, only q moved to blameworthy minus Blameworthy: 9.4  95% interval -2.6 22 
+Praiseworthy minus q moved: 4.2  95% interval -10.8 20.9 
+share of the framing difference in crossing point that moving q alone reproduces: 31 %
+mean q: blame 47.96  praise 21.91 ; medians 14.39 18.12 
+
+per-participant NA3 trade-off: participants with an undefined price (no finite extra years below 1,000) in panel b grid: 16 of 172 ; at L_B = 10: 15 
+panel c grid: 17 of 172 with an undefined price somewhere; at R_B = 50%: 15 
+NA3 per-participant price at L_B = 10, R_B = 50%: quartiles 2.02 4.45 8.43 ; maximum 303.1 
+share of participant x grid cells undefined / above 40 years (b): 8.8 / 6.8 %
+same (c): 8.9 / 2.8 %
+median of per-participant prices vs price at median parameters, NA3 (b) at L_B = 3, 10, 19, 40:
+                       [,1] [,2] [,3] [,4]
+per_participant_median 2.54 4.45 6.05 8.01
+median_params          1.67 2.58 3.29 4.40
+IQR band for NA3 shown: FALSE 

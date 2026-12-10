@@ -1,0 +1,33 @@
+# Fits kidney decisions
+
+model
+
+{
+
+	for (j in 1:numSubject) #Subject-loop
+
+	{		
+		# We put group-level normal's on the individual parameters
+
+		p[j]    ~ dunif(0,10)
+        q[j]    ~ dunif(0,100)
+        phi[j] ~ dunif(0,5)
+        r[j]    ~ dunif(0,10)
+
+   		for (i in 1:numTrials) #Loop over trials
+
+   		{
+                # value of person A
+                Vfa[i,j] <- p[j]*choiceAva[i,j] + q[j]*choiceAvb[i,j] + r[j]*pApreSlct[i,j]
+
+                # value of person B
+                Vfb[i,j] <- p[j]*choiceBva[i,j] + q[j]*choiceBvb[i,j] + r[j]*pBpreSlct[i,j]
+
+                # convert values into choice probabilities
+                binval[i,j] <- (1)/(1+exp(phi[j]*(Vfb[i,j]-Vfa[i,j])))
+                choicedata[i,j] ~ dbern(binval[i,j])  
+                prdkdata[i,j] ~ dbern(binval[i,j])  
+
+   		}
+ 	}   
+}

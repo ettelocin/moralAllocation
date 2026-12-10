@@ -1,0 +1,7 @@
+Collected 2026-10-31 09:01:29
+R 4.6.1, rjags 4.17, JAGS 4.3.2
+Raw data: <project>/OSF/rawData. Model files: <project>/analysis/strategy/models_final.
+Setting: all_dispersed_b1000_s5000_t1 (trials, starting values, burn-in, samples, thinning), 6 chains.
+Trials: all recorded trials.
+Fits collected: 160 (8 models x up to 20 participants).
+R-hat below 1.01: all parameters in 68 fits; phi-weighted products in 0; deviance in 122.

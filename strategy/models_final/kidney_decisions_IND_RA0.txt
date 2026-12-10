@@ -1,0 +1,39 @@
+# Model RA0 WITHOUT the sensitivity phi (strategy/make_models_nophi.R, derived from strategy/models/kidney_decisions_IND_RA0.txt).
+# The choice probability depended on phi only through phi*p, phi*q, phi*r, so phi was removed and p, q, r now stand for those products;
+# their prior ranges are the original ranges times 5, the original upper bound of phi.
+# Fits kidney decisions
+
+model
+
+{
+
+	for (j in 1:numSubject) #Subject-loop
+
+	{		
+		# We put group-level normal's on the individual parameters
+
+        le[j] ~ dunif(-19,19) 
+        pct[j] ~ dunif(-0.99,0.99) 
+
+        p[j]    ~ dunif(0,50)
+        q[j]    ~ dunif(0,500)
+
+        r[j]     ~ dunif(0,50)
+
+   		for (i in 1:numTrials) #Loop over trials
+
+   		{
+                # overall subjective value of person A 
+      			Vfa[i,j]  <- p[j]*step(choiceAva[i,j]-choiceBva[i,j]-le[j])*choiceAva[i,j] + q[j]*step(choiceAvb[i,j] - choiceBvb[i,j] - pct[j])*choiceAvb[i,j] + pApreSlct[i,j]*r[j]
+
+                # overall subjective value of person B
+      			Vfb[i,j]  <- p[j]*step(choiceBva[i,j]-choiceAva[i,j]-le[j])*choiceBva[i,j] + q[j]*step(choiceBvb[i,j] - choiceAvb[i,j] - pct[j])*choiceBvb[i,j] + pBpreSlct[i,j]*r[j]
+
+                # convert values into choice probabilities
+                binval[i,j] <- (1)/(1+exp(Vfb[i,j]-Vfa[i,j]))
+                choicedata[i,j] ~ dbern(binval[i,j])  
+                prdkdata[i,j] ~ dbern(binval[i,j])  
+
+   		}
+ 	}   
+}

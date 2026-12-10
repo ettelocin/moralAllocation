@@ -1,0 +1,7 @@
+"model","subset","param_csv","gen_model","subjects","datasets"
+"static_DDM_null_stan","recovery","ddm/estimates/static_DDM_null_stan_param_ests.csv","","1;20;39;58;77;96;115;134;153;173;10;29;48;67;86;105;124;143;162;172",10
+"static_DDM_vonly_stan","recovery","ddm/estimates/static_DDM_vonly_stan_param_ests.csv","","1;20;39;58;77;96;115;134;153;173;10;29;48;67;86;105;124;143;162;172",10
+"static_DDM_zonly_stan","recovery","ddm/estimates/static_DDM_zonly_stan_param_ests.csv","","1;20;39;58;77;96;115;134;153;173;10;29;48;67;86;105;124;143;162;172",10
+"addm_1theta_stan_full","recovery","ddm/estimates/addm_1theta_stan_full_param_ests.csv","","1;20;39;58;77;96;115;134;153;173;10;29;48;67;86;105;124;143;162;172",10
+"static_DDM_full_stan","recovery_odd","ddm/estimates/static_DDM_full_stan_odd_param_ests.csv","","1;20;39;58;77;96;115;134;153;173;10;29;48;67;86;105;124;143;162;172",10
+"addm_2theta_att_full_stan","recovery_odd","ddm/estimates/addm_2theta_att_full_stan_odd_param_ests.csv","","1;20;39;58;77;96;115;134;153;173;10;29;48;67;86;105;124;143;162;172",10
